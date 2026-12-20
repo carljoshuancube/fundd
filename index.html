@@ -26,7 +26,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 </head>
 <body>
-<script>try{const t=localStorage.getItem('fundd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem('fundd-theme');if(t)document.documentElement.dataset.theme=t;if(localStorage.getItem('fundd-nav')==='on')document.documentElement.classList.add('navon')}catch(e){}</script>
 <style>
 :root{--sb:light-dark(#ECECEC,#221E1E);--sfg:light-dark(#151515,#EFEFEF);--sact:light-dark(#1E1A1A,#EDEDED);--sactfg:light-dark(#FFFFFF,#151515);--sline:light-dark(#D6D6D6,#3A3434);--sout:light-dark(#D92D20,#FF5A4E);--ssub:light-dark(#5b5b5b,#b9b2b2)}
 .side{position:fixed;z-index:45;left:12px;top:12px;bottom:12px;width:76px;background:var(--sb);color:var(--sfg);border-radius:24px;display:flex;flex-direction:column;padding:12px 10px;box-shadow:0 14px 34px rgba(14,26,28,.16);transition:width .28s cubic-bezier(.2,.8,.2,1),transform .32s cubic-bezier(.2,.8,.2,1);overflow:hidden}
@@ -45,6 +45,28 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .sbot{margin-top:auto;padding-top:10px;border-top:1px solid var(--sline);display:flex;flex-direction:column;gap:2px}
 .si.out{color:var(--sout)}
 .sback{position:fixed;inset:0;z-index:44;background:rgba(14,26,28,.32);opacity:0;pointer-events:none;transition:opacity .3s}
+
+/* menu toggles between a small icon and the full rail */
+.sfab{position:fixed;z-index:46;left:14px;top:10px;width:44px;height:44px;border-radius:50%;background:var(--sb);color:var(--sfg);box-shadow:0 12px 30px rgba(14,26,28,.22);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,box-shadow .2s;--fy:0px}
+.sfab:hover{box-shadow:0 14px 34px rgba(14,26,28,.3)}
+.sfab .bars{display:flex;flex-direction:column;gap:4px;width:22px}
+.sfab .bars i{display:block;height:2.4px;border-radius:2px;background:currentColor;transition:width .3s}
+.sfab .bars i:nth-child(2){width:15px;background:#FFCC2F}.sfab .bars i:nth-child(3){width:19px}
+.sfab:hover .bars i{width:22px}
+html.navon .sfab{opacity:0;transform:translateY(var(--fy)) scale(.3) rotate(-90deg);pointer-events:none}
+html:not(.navon) .sfab{transition-delay:.18s}
+.sclose{display:grid;place-items:center;width:100%;height:30px;border-radius:10px;color:var(--ssub);flex:none}
+.sclose:hover{color:var(--sfg);background:var(--sline)}
+.sclose svg{width:18px;height:18px}
+.side{clip-path:circle(150% at var(--cx,28px) var(--cy,calc(100% - 28px)));transition:width .28s cubic-bezier(.2,.8,.2,1),transform .32s cubic-bezier(.2,.8,.2,1),clip-path .55s cubic-bezier(.65,0,.25,1),opacity .3s,visibility 0s}
+html:not(.navon) .side{clip-path:circle(26px at var(--cx,28px) var(--cy,calc(100% - 28px)));opacity:0;visibility:hidden;pointer-events:none;transition:width .28s,transform .32s,clip-path .5s cubic-bezier(.65,0,.25,1),opacity .25s .28s,visibility 0s .55s}
+.side>*{transition:opacity .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+html:not(.navon) .side>*{opacity:0;transform:scale(.8)}
+html.navon .side>:nth-child(2){transition-delay:.06s}html.navon .side>:nth-child(3){transition-delay:.1s}html.navon .side>:nth-child(4){transition-delay:.14s}html.navon .side>:nth-child(n+5){transition-delay:.18s}
+@media(min-width:900px){body,.top{transition:padding-left .45s cubic-bezier(.2,.8,.2,1)}html:not(.navon) body{padding-left:0}html:not(.navon) .top{padding-left:66px}}
+@media(max-width:899px){.sfab{left:auto;right:12px;top:50%;width:50px;height:50px;--fy:-50%;transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.side,.sfab,.side>*{transition:none!important}}
+
 @media(min-width:900px){body{padding-left:100px}.top #navBtn{display:none}.sback{display:none}}
 @media(max-width:899px){.sback.on{opacity:1;pointer-events:auto}}
 
@@ -61,7 +83,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .si .bdg{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:var(--sout);color:#fff;font:700 11.5px/22px "Plus Jakarta Sans",sans-serif;text-align:center;padding:0 6px;opacity:0;transition:opacity .2s}
 .side.open .si .bdg,.side:hover .si .bdg{opacity:1}
 @media(max-width:899px){
- .side{left:auto;right:10px;top:50%;bottom:auto;width:60px;max-height:calc(100dvh - 110px);border-radius:24px;padding:8px 7px;transform:translateY(-50%);box-shadow:0 14px 36px rgba(14,26,28,.24);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .3s,top .3s,right .3s,border-radius .3s}
+ .side{left:auto;right:10px;top:50%;bottom:auto;width:60px;max-height:calc(100dvh - 110px);border-radius:24px;padding:8px 7px;transform:translateY(-50%);box-shadow:0 14px 36px rgba(14,26,28,.24);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .3s,top .3s,right .3s,border-radius .3s,clip-path .55s cubic-bezier(.65,0,.25,1),opacity .3s,visibility 0s}
+ html:not(.navon) .side{transition:transform .35s,width .3s,top .3s,right .3s,border-radius .3s,clip-path .5s cubic-bezier(.65,0,.25,1),opacity .25s .28s,visibility 0s .55s}
  .side .lb{opacity:0}
  .side .si{padding:0 11px;height:44px;gap:14px}
  .side .sprof{padding:4px 5px 10px}
@@ -92,6 +115,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cal .d.t2 time{background:var(--sun);color:#0E1A1C}
 </style>
 <aside class="side" id="side" aria-label="Main navigation">
+  <button class="sclose" id="sclose" aria-label="Hide menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="stog" id="stog" aria-label="Expand menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
   <button class="sprof" data-nav="profile"><span class="pa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.4c1.3-2.3 3.4-3.4 5.8-3.4s4.5 1.1 5.8 3.4"/></svg></span><span class="lb"><b id="pfName">Guest</b><small id="pfSub">Set your funding profile</small></span></button>
   <nav class="snav">
@@ -110,6 +134,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </div>
 </aside>
 <div class="sback" id="sback"></div>
+<button class="sfab" id="sfab" aria-label="Show menu" aria-expanded="false" aria-controls="side"><span class="bars"><i></i><i></i><i></i></span></button>
 
 <style>
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -175,6 +200,31 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .b-cls span{font-size:14px;font-weight:600;color:var(--mut)}
 .av{display:flex;margin-top:6px}.av>*{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);margin-left:-8px;object-fit:cover;background:var(--tag);font:800 9px/24px "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;text-align:center;color:var(--teald);overflow:hidden}.av>*:first-child{margin-left:0}
 </style>
+<style>
+.news{position:relative;height:calc(100dvh - 64px);min-height:520px;background:#050505;overflow:hidden}
+.nslides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.nslides::-webkit-scrollbar{display:none}
+.nslide{flex:0 0 100%;height:100%;scroll-snap-align:start;position:relative;color:#fff}
+.nslide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.nslide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.15) 30%,rgba(0,0,0,.7) 68%,rgba(0,0,0,.92) 100%)}
+.nslide .nx{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 24px calc(70px + env(safe-area-inset-bottom));max-width:860px}
+.nslide .nc{display:inline-block;font-size:12.5px;font-weight:700;background:var(--sun);color:#0E1A1C;padding:4px 10px;border-radius:9999px}
+.nslide h2{font-size:clamp(32px,6.5vw,60px);font-weight:800;letter-spacing:-.035em;line-height:1.04;margin:14px 0 0;color:#fff;text-wrap:balance}
+.nslide p{font-size:clamp(15.5px,2vw,18px);color:#d6d6d6;margin:12px 0 0;max-width:52ch}
+.nslide .rm{margin-top:20px;height:50px;border-radius:9999px;padding:0 22px;background:#fff;color:#0E1A1C;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.nslide .rm svg{width:18px}
+.ndots{position:absolute;z-index:2;left:24px;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;gap:6px}
+.ndots button{width:8px;height:8px;border-radius:8px;background:rgba(255,255,255,.4);padding:0;position:relative;transition:all .3s}
+.ndots button::after{content:"";position:absolute;inset:-16px -4px}
+.ndots button[aria-current=true]{width:30px;background:#fff}
+.narr{position:absolute;z-index:2;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));display:none;gap:8px}
+.narr button{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center}
+.narr svg{width:20px}
+.nlab{position:absolute;z-index:2;top:16px;left:24px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:9999px;backdrop-filter:blur(6px)}
+@media(min-width:720px){.narr{display:flex}.nslide .nx{padding-left:48px;padding-bottom:84px}.ndots{left:48px}.nlab{left:48px}}
+</style>
+<section class="news" id="news" aria-roledescription="carousel" aria-label="Latest articles"><span class="nlab">Latest · sample articles</span><div class="nslides" id="nslides" tabindex="0"></div><div class="ndots" id="ndots" role="group" aria-label="Choose article"></div><div class="narr"><button id="nPrev" aria-label="Previous article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><button id="nNext" aria-label="Next article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button></div></section>
+
 <section class="wrap bento" id="hero" aria-label="Welcome to FUNDD">
   <div class="tile b-hero" aria-roledescription="carousel">
     <div class="art" aria-hidden="true">
@@ -349,7 +399,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="runway"><div><b>T−30</b><i style="width:100%">Eligibility lock and gap check</i></div><div><b>T−21</b><i style="width:84%">Pull documents from your vault</i></div><div><b>T−14</b><i style="width:66%">Narrative and budget draft</i></div><div><b>T−7</b><i style="width:46%">Review gate</i></div><div><b>T−2</b><i class="y" style="width:28%">Submit</i></div></div></div>
     <div class="tile h-ph"><img src="img/advisory.jpg" alt="Two people reviewing a document together at a bright office table" loading="lazy"><div class="cap"><h3>Coach review at T−7</h3><p>Fix weak points before the final PDF.</p></div></div>
     <div class="tile h-img s3"><img src="img/pipeline.jpg" alt="Pipeline: data sources from government, embassies, banks, DFIs, NGOs and investors flow through ingest and parse, a human verification gate, live schema storage, and out to sector feeds and alerts" loading="lazy"><div class="cap"><h3>A human checks every listing before it goes live</h3><p>Sources are parsed, then a curator verifies eligibility, the exact deadline and a live link.</p></div></div>
-    <button class="tile h-plan" data-go="about"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></span><img src="img/i-bolt.png" alt="" style="width:44px;height:44px"><strong>From $0</strong><p>Starter, Builder and Studio plans. See what each includes.</p><span class="tiers"><span><b>Starter</b> $0</span><span><b>Builder</b> $15–29/mo</span><span><b>Studio</b> $69–129/mo</span></span></button>
+    <button class="tile h-plan" data-go="about"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></span><img src="img/i-bolt.png" alt="" style="width:44px;height:44px"><strong>From $10</strong><p>Starter, Builder and Studio plans. See what each includes.</p><span class="tiers"><span><b>Starter</b> $0</span><span><b>Builder</b> $15–29/mo</span><span><b>Studio</b> $69–129/mo</span></span></button>
   </div>
 </section>
 
@@ -483,6 +533,79 @@ footer nav button:hover{background:var(--card)}
 </style>
 <div class="mp" id="mp" role="dialog" aria-modal="true" aria-labelledby="mpT"></div>
 <div class="shot" id="shot" role="dialog" aria-modal="true" aria-label="Share image"><img id="shotImg" alt="Shareable image of this ministry profile"><div class="row"><button class="w" id="shotSave">Save JPEG</button><a id="shotWa" target="_blank" rel="noopener" style="background:#1F9D55">WhatsApp link</a><button id="shotClose">Close</button></div><small id="shotNote">Saved images include the FUNDD* logo.</small></div>
+<style>
+.art{position:fixed;inset:0;z-index:72;background:#fff;color:#0E1A1C;overflow-y:auto;overscroll-behavior:contain;opacity:0;pointer-events:none;transform:translateY(24px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=dark] .art{background:#0E1314;color:#EEF3F2}
+.art.on{opacity:1;pointer-events:auto;transform:none}
+.art .ban{position:relative;height:min(62vh,640px);background:#111}
+.art .ban img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block}
+.art .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%)}
+.art .atb{position:absolute;z-index:2;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between}
+.art .atb button{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center}.art .atb svg,.art .abar svg{position:static!important;inset:auto!important;transform:none!important}.art .atb svg{width:22px;height:22px}.art .card2{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:12px;border-radius:18px}.art .card2>span:last-child{display:flex;flex-direction:column;gap:2px}.art .card2 b{font-size:16px;line-height:1.3}
+.art .acol{max-width:720px;margin:0 auto;padding:28px 22px 130px}
+.art .meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--mut)}
+.art .meta b{background:var(--sun);color:#0E1A1C;padding:3px 10px;border-radius:9999px;font-size:12.5px}
+.art h1{font-size:clamp(32px,6vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:14px 0 0;text-wrap:balance}
+.art .lede{font-size:19px;line-height:1.5;color:var(--mut);margin:16px 0 0}
+.art .body p{font-size:17px;line-height:1.7;margin:18px 0 0;max-width:68ch}
+.art .body h3{font-size:21px;margin:30px 0 0;letter-spacing:-.02em}
+.art .abar{position:fixed;z-index:3;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,var(--bg) 35%)}
+.art .abar button{white-space:nowrap;height:52px;border-radius:9999px;padding:0 18px;font-weight:700;display:inline-flex;align-items:center;gap:8px;background:var(--tag);color:var(--ink)}
+.art .abar button.pri{background:var(--solid);color:var(--onsolid)}
+.art .abar svg{width:18px;height:18px;flex:none}@media(max-width:480px){.art .abar{gap:6px;padding-left:10px;padding-right:10px}.art .abar button{padding:0 13px;font-size:14.5px}.art .abar .lt{display:none}}
+@media(max-width:899px){.nslide .nx{padding-right:84px}}
+.adm{position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--ink);display:none;flex-direction:column}
+.adm.on{display:flex}
+.adm .ah{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.adm .ah img{height:26px}.adm .ah b{flex:1;font-size:16px}
+.adm .ah button{height:40px;border-radius:12px;padding:0 14px;font-weight:700;background:var(--tag)}
+.adm .ab{flex:1;display:grid;grid-template-columns:220px 320px minmax(0,1fr);min-height:0}
+@media(max-width:900px){.adm .ab{grid-template-columns:1fr;overflow-y:auto}.adm .ab>*{min-height:0}}
+.adm nav,.adm .al,.adm .ae{overflow-y:auto;padding:14px;border-right:1px solid var(--line)}
+.adm nav button{display:flex;justify-content:space-between;width:100%;padding:11px 12px;border-radius:12px;font-weight:600;font-size:15px;text-align:left}
+.adm nav button[aria-current=true]{background:var(--solid);color:var(--onsolid)}
+.adm nav small{opacity:.7}
+.adm .al .row2{display:flex;gap:8px;margin-bottom:10px}
+.adm .al input{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:16px "Plus Jakarta Sans",sans-serif}
+.adm .al .add{height:44px;border-radius:12px;padding:0 14px;background:var(--sun);color:#0E1A1C;font-weight:700}
+.adm .it{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px;border-radius:12px;margin-bottom:4px}
+.adm .it[aria-current=true]{background:var(--mint)}
+.adm .it .th{width:44px;height:44px;border-radius:10px;background:var(--tag);flex:none;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:12px;color:var(--teald)}
+.adm .it .th img{width:100%;height:100%;object-fit:cover}
+.adm .it b{display:block;font-size:14px;line-height:1.25}.adm .it span{font-size:12px;color:var(--mut)}
+.adm .it .ed{font-size:11px;font-weight:700;color:var(--teald)}
+.adm .ae form{max-width:720px;display:grid;gap:12px}
+.adm label.f{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.adm label.f input,.adm label.f textarea,.adm label.f select{font:16px/1.45 "Plus Jakarta Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+.adm label.f textarea{min-height:90px;resize:vertical}
+.adm label.f textarea.big{min-height:260px}
+.adm .ck2{display:flex;gap:10px;align-items:center;font-weight:600}
+.adm .ck2 input{width:22px;height:22px;accent-color:var(--teald)}
+.adm .imgf{display:flex;gap:12px;align-items:center}.adm .imgf img{width:120px;height:80px;object-fit:cover;border-radius:10px;background:var(--tag)}
+.adm .bar{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--bg);padding:12px 0}
+.adm .bar button{height:48px;border-radius:12px;padding:0 18px;font-weight:700;background:var(--tag)}
+.adm .bar .pri{background:var(--solid);color:var(--onsolid)}.adm .bar .del{background:none;color:#D92D20}
+.adm .stat{font-size:13px;color:var(--mut);margin:0 0 12px}
+.adm .stat b{color:var(--teald)}
+.login{max-width:380px;margin:8vh auto;padding:28px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.login h2{font-size:26px;margin:14px 0 6px}.login p{color:var(--mut);font-size:14px}
+.login input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font:16px "Plus Jakarta Sans",sans-serif;margin-top:10px}
+.login button.go2{width:100%;height:52px;border-radius:14px;background:var(--solid);color:var(--onsolid);font-weight:700;margin-top:14px}
+.login .demo{background:var(--sunl);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:14px}
+.login .err{color:#D92D20;font-size:14px;font-weight:600;margin-top:8px;min-height:20px}
+.ptiers{display:grid;gap:12px;margin-top:6px}
+.ptier{border:1.5px solid var(--line);border-radius:22px;padding:18px;position:relative}
+.ptier.hot{border-color:var(--teald);background:var(--mintl)}
+.ptier .tag2{position:absolute;right:14px;top:14px;background:var(--sun);color:#0E1A1C;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:9999px}
+.ptier h4{margin:0;font-size:15px;color:var(--mut)}
+.ptier .pr{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:4px}.ptier .pr small{font-size:15px;color:var(--mut);font-weight:600;letter-spacing:0}
+.ptier ul{list-style:none;padding:0;margin:12px 0 14px}.ptier li{font-size:14.5px;padding:5px 0 5px 26px;position:relative}
+.ptier li::before{content:"";position:absolute;left:2px;top:9px;width:14px;height:8px;border-left:2.5px solid var(--teald);border-bottom:2.5px solid var(--teald);transform:rotate(-45deg)}
+.ptier a{display:flex;height:50px;border-radius:14px;align-items:center;justify-content:center;font-weight:700;text-decoration:none;background:var(--tag);color:var(--ink)}
+.ptier.hot a{background:var(--solid);color:var(--onsolid)}
+</style>
+<div class="art" id="art" role="dialog" aria-modal="true" aria-labelledby="artT"></div>
+<div class="adm" id="adm" role="dialog" aria-modal="true" aria-label="FUNDD admin"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <style>
@@ -550,6 +673,40 @@ footer nav button:hover{background:var(--card)}
 .por.ph b{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);width:64px;height:64px;border-radius:50%;background:var(--card);color:var(--teald);display:grid;place-items:center;font:800 22px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;box-shadow:0 6px 18px rgba(14,26,28,.1)}
 .porh{margin:-6px -20px 16px;height:280px;overflow:hidden;border-bottom:1px solid var(--line);background:var(--mint)}
 .porh img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+
+.mp{color-scheme:dark;--bg:#050505;--card:#141414;--ink:#f1f1f1;--mut:#9a9a9a;--tag:#1d1d1d;--line:#232323;--mint:#14302f;--mintl:#0f2223;--teald:#7CC5CC;--solid:#ffffff;--onsolid:#050505;--sunl:#3a3112}
+.mp .pan>section h5{color:#fff}.mp .pan .gen{border-color:#fff;color:#fff}.mp .pan .facts div{background:#151515}
+.mp .lstage{position:absolute;inset:0;display:grid;place-items:center;padding:60px 40px 140px;background:radial-gradient(130% 140% at 0% 0%,#fff 35%,var(--st))}
+.mp .lstage.dk{background:var(--st)}.mp .lstage img{max-width:min(78%,420px);max-height:160px;width:auto;height:auto;object-fit:contain}
+.mp .callhero{position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#1D6670,#050505 78%);overflow:hidden}
+.mp .callhero .cbg{position:absolute;right:-60px;top:-40px;width:300px;height:300px;border-radius:50%;background:#FFCC2F;opacity:.9}
+.mp .callhero .clogo{position:absolute;left:24px;top:84px;width:96px;height:96px;border-radius:24px;background:radial-gradient(130% 140% at 0% 0%,#fff 40%,var(--st,#fff));display:grid;place-items:center;padding:10px;overflow:hidden}
+.mp .callhero .clogo.dk{background:var(--st)}.mp .callhero .clogo img{max-width:100%;max-height:100%;object-fit:contain}
+.mp .callhero .cmono{position:absolute;left:24px;top:84px;width:96px;height:96px;border-radius:24px;background:#fff;color:#1D6670;display:grid;place-items:center;font:800 30px/1 "Plus Jakarta Sans",sans-serif}
+.mp .callhero .camt{position:absolute;left:24px;top:200px;font:800 clamp(40px,11vw,64px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:#fff}
+.mp .callhero .csec{position:absolute;left:24px;top:calc(200px + clamp(46px,12vw,72px));font-weight:700;color:#FFCC2F}
+.mp .tbm{display:flex;align-items:center;gap:6px}.mp .tbm button{width:40px;height:40px}.mp .tbm button:disabled{opacity:.35}
+.mp .cnt{font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.35);padding:5px 10px;border-radius:9999px;backdrop-filter:blur(8px)}
+.mp .swh{font-size:12.5px;color:#6f6f6f;margin:10px 0 0}
+.mp .col.in-r{animation:inR .38s cubic-bezier(.2,.8,.2,1)}.mp .col.in-l{animation:inL .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes inR{from{opacity:.2;transform:translateX(60px)}}@keyframes inL{from{opacity:.2;transform:translateX(-60px)}}
+.bankb.mono{background:radial-gradient(130% 140% at 0% 0%,var(--mintl),var(--mint))}
+.cban{display:flex;align-items:center;justify-content:center;position:relative;height:130px;overflow:hidden;background:radial-gradient(130% 140% at 0% 0%,#fff 35%,var(--st));border-bottom:1px solid var(--line)}
+.cban.dk{background:var(--st)}
+.cban img{max-width:70%;max-height:62px;object-fit:contain;mix-blend-mode:multiply}.cban.dk img{mix-blend-mode:normal}
+.cban img.cv{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;mix-blend-mode:normal}
+.cban.k-mono{background:radial-gradient(130% 140% at 0% 0%,var(--mintl),var(--mint))}
+.cban .cm{font:800 40px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--teald)}
+.cban .camt2{position:absolute;left:10px;bottom:10px;background:#0E1A1C;color:#fff;font-weight:800;font-size:13px;padding:5px 10px;border-radius:10px}
+.cban .cso{position:absolute;right:10px;top:10px;background:var(--sun);color:#0E1A1C;font-weight:700;font-size:11.5px;padding:3px 9px;border-radius:9999px}
+.fc{padding:0!important;overflow:hidden;gap:0!important;min-height:0!important}
+.fc .fcx{display:flex;flex-direction:column;gap:8px;padding:14px 16px 16px;flex:1}
+.fc .fcx h4{margin:0}
+.fc .tg{margin-top:4px!important}
+.row.rc{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;gap:0}
+.row.rc>button.main{flex-direction:column;align-items:stretch;gap:0}
+.row.rc .rt{display:block;padding:12px 14px 14px}
+.row.rc .kebab{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.9);color:#0E1A1C;border-radius:50%}
 .bankb{display:flex;align-items:center;justify-content:center;margin:0 -16px 4px;height:124px;padding:30px 24px 18px;background:radial-gradient(130% 140% at 0% 0%,#fff 35%,var(--st));border-bottom:1px solid var(--line);position:relative}
 .bankb img{max-width:82%;max-height:68px;min-height:0;mix-blend-mode:multiply;object-fit:contain;display:block;transition:transform .4s}
 .fu:hover .bankb img{transform:scale(1.05)}
@@ -662,8 +819,8 @@ const today=new Date();today.setHours(0,0,0,0);
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const fmtD=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const money=n=>n>=1e6?'$'+(n/1e6).toString().replace(/\.0$/,'')+'M':n>=1e3?'$'+Math.round(n/1e3)+'k':'$'+n;
-const OPP=O.map(([id,title,fid,sector,inst,min,max,days,feat])=>({id,title,fid,sector,inst,min,max,days,feat:!!feat,dl:addD(today,days),posted:110-days}));
-const OB=Object.fromEntries(OPP.map(o=>[o.id,o]));
+let OPP=O.map(([id,title,fid,sector,inst,min,max,days,feat])=>({id,title,fid,sector,inst,min,max,days,feat:!!feat,dl:addD(today,days),posted:110-days}));
+let OB=Object.fromEntries(OPP.map(o=>[o.id,o]));
 const range=o=>`${money(o.min)} – ${money(o.max)}`;
 const status=o=>o.days<=21?'Closing soon':'Open';
 
@@ -717,14 +874,16 @@ const fMatch=f=>(!FL.cls.size||FL.cls.has(f.cls))&&(!FL.q||[f.n,f.sum,f.lead,f.s
 const nF=()=>FL.sec.size+FL.cls.size+FL.inst.size+(FL.dl?1:0);
 
 /* ---------- home ---------- */
-const featCard=(o,i)=>{const f=FB[o.fid];return `<button class="fc c${i%3}" data-open="${o.id}"><span class="r1">${logo(f)}<span class="amt">${range(o)}</span></span><span><h4>${esc(o.title)}</h4><span class="by">${esc(f.n)} · Zimbabwe</span></span><span class="tg"><span class="pill">${o.inst}</span><span class="pill">${esc(o.sector)}</span><span class="pill ${o.days<=21?'o':''}">${status(o)}</span></span></button>`};
-const rowCard=o=>{const f=FB[o.fid];return `<div class="row"><button class="main" data-open="${o.id}">${logo(f)}<span><h4>${esc(o.title)}</h4><p>${esc(f.n)} · ${o.inst} · closes ${fmtD(o.dl)}${isSaved(o.id)?' · <span class="sv">Saved</span>':''}</p>${fit(o)?`<p>${fit(o)}</p>`:''}</span></button><button class="kebab" data-menu="${o.id}" aria-label="More actions for ${esc(o.title)}">${I.dots}</button></div>`};
+const callBanner=o=>{const f=FB[o.fid],h=heroOf(f);const inner=h.kind==='logo'?`<img src="${esc(h.src)}" alt="">`:h.kind==='flag'||h.kind==='photo'?`<img class="cv" src="${esc(h.src)}" alt="">`:`<b class="cm">${esc(h.text)}</b>`;
+ return `<span class="cban k-${h.kind}${h.dk?' dk':''}" style="--st:${h.st?esc(h.st):'var(--mint)'}">${inner}<span class="camt2">${range(o)}</span>${o.days<=21?'<span class="cso">Closing soon</span>':''}</span>`};
+const featCard=(o,i)=>{const f=FB[o.fid];return `<button class="fc c${i%3}" data-open="${o.id}">${callBanner(o)}<span class="fcx"><h4>${esc(o.title)}</h4><span class="by">${esc(f.n)} · Zimbabwe</span><span class="tg"><span class="pill">${o.inst}</span><span class="pill">${esc(o.sector)}</span>${fit(o)}</span></span></button>`};
+const rowCard=o=>{const f=FB[o.fid];return `<div class="row rc"><button class="main" data-open="${o.id}">${callBanner(o)}<span class="rt"><h4>${esc(o.title)}</h4><p>${esc(f.n)} · ${o.inst} · closes ${fmtD(o.dl)}${isSaved(o.id)?' · <span class="sv">Saved</span>':''}</p>${fit(o)?`<p>${fit(o)}</p>`:''}</span></button><button class="kebab" data-menu="${o.id}" aria-label="More actions for ${esc(o.title)}">${I.dots}</button></div>`};
 const SECS=[['gov','Government ministries','Zimbabwe line ministries, ministers and mandates'],['emb','Embassies in Zimbabwe','Missions in Harare and their funding and cooperation areas'],['bank','Banks & credit lines','RBZ-licensed banks and their SME and business funding focus'],['dfi','Development finance','Development banks and DFI venture arms'],['inv','Private investors & angels','Pan-African VCs, angel networks and impact funds']];
 const funderCard=f=>{
  const who=f.cls==='gov'?f.lead:f.cls==='emb'?(f.lead||'Head of mission not listed'):f.cls==='inv'||f.cls==='dfi'?(f.stage||f.cat||f.lead):f.cat;
  const isG=f.cls==='gov'&&!f.sample;const ini=(f.lead||'').replace(/\(.*?\)/g,'').replace(/\b(Hon|Dr|Prof|Sen|Amb|Lt|Gen|Rtd|Brig|Mr|Mrs|Ms|Eng)\.?(?=\s|$)/g,'').trim().split(/\s+/).filter(w=>/^[A-Z]/.test(w));const inits=ini.length?(ini[0][0]+(ini.length>1?ini[ini.length-1][0]:'')):'';
  const por=isG?(f.pic?`<span class="por"><img src="${esc(f.pic)}" alt="Portrait of ${esc(f.lead)}" loading="lazy"><span class="pn">Minister</span></span>`:`<span class="por ph"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="46" r="22"/><path d="M18 120c4-26 21-40 42-40s38 14 42 40z"/></svg><b>${esc(inits)}</b><span class="pn">Portrait to be added</span></span>`):'';
- const isB=/^b\d/.test(f.id)||f.cls==='dfi';const lic=/^b\d/.test(f.id)?'<span class="lic">RBZ-licensed</span>':'';const ban=f.logo?`<span class="bankb${f.dk?' dk':''}" style="--st:${esc(f.st)}">${lic}<img src="${esc(f.logo)}" alt="${esc(f.n)} logo" loading="lazy"></span>`:isB?`<span class="bankb mono" style="--st:var(--mint)">${lic}<b>${esc(mono(f.n))}</b></span>`:'';
+ const isB=/^b\d/.test(f.id)||f.cls==='dfi'||f.cls==='inv'||!!f.sample;const lic=/^b\d/.test(f.id)?'<span class="lic">RBZ-licensed</span>':'';const ban=f.logo?`<span class="bankb${f.dk?' dk':''}" style="--st:${esc(f.st)}">${lic}<img src="${esc(f.logo)}" alt="${esc(f.n)} logo" loading="lazy"></span>`:isB?`<span class="bankb mono" style="--st:var(--mint)">${lic}<b>${esc(mono(f.n))}</b></span>`:'';
  return `<button class="fu${f.flag||ban||por?' hasflag':''}" data-funder="${f.id}">${por?por:ban?ban:f.flag?`<span class="flagb"><img src="${esc(f.flag)}" alt="Flag of ${esc(f.n)}" loading="lazy"></span>`:logo(f)}<h4>${esc(fname(f))}</h4><p class="who">${esc(who||'')}</p><p class="s">${esc(f.sum||'')}</p><span class="pp"><span class="pill">${f.cls==='bank'||f.cls==='dfi'?esc(f.cat||CLASSES[f.cls]):f.cls==='inv'?esc((f.reg||'').split(';').pop().trim()||'Investor'):CLASSES[f.cls]}</span>${S.follow.includes(f.id)?'<span class="pill" style="background:var(--sun);color:#0A0A0A">Following</span>':''}</span></button>`};
 const arrows=id=>`<button aria-label="Scroll left" data-sc="${id}" data-d="-1">${I.l}</button><button aria-label="Scroll right" data-sc="${id}" data-d="1">${I.r}</button>`;
 const order=a=>[...a].sort((x,y)=>(/Defence|National Security/.test(x.n)?1:0)-(/Defence|National Security/.test(y.n)?1:0));
@@ -815,7 +974,7 @@ VIEWS.filters=(a,keep)=>{
  const n=OPP.filter(match).length;
  const sum=[...FL.sec,...[...FL.cls].map(c=>CLASSES[c]),...FL.inst,FL.dl?`closing within ${FL.dl} days`:''].filter(Boolean).join(', ')||'all funding';
  frame('Filters',grp('sec',SECTORS.map(([s])=>[s,s]),'Sector')+grp('cls',Object.entries(CLASSES),'Funder class')+grp('inst',INSTR.map(s=>[s,s]),'Instrument')+`<h5>Deadline</h5><div class="chips">${[[0,'Any time'],[30,'Within 30 days'],[60,'Within 60 days'],[90,'Within 90 days']].map(([d,t])=>`<button data-dl="${d}" aria-pressed="${FL.dl===d}">${t}</button>`).join('')}</div>
- <a class="alert wa" href="https://wa.me/263774280811?text=${encodeURIComponent('Please add me to the FUNDD* weekly alert for: '+sum)}" target="_blank" rel="noopener">${I.wa} Save as weekly WhatsApp alert</a><p class="note" style="text-align:center">Sends your filter to the FUNDD* WhatsApp line: +263 77 428 0811</p>`,
+ <a class="alert wa" href="https://wa.me/${WAN()}?text=${encodeURIComponent('Please add me to the FUNDD* weekly alert for: '+sum)}" target="_blank" rel="noopener">${I.wa} Save as weekly WhatsApp alert</a><p class="note" style="text-align:center">Sends your filter to the FUNDD* WhatsApp line: +263 77 428 0811</p>`,
  `<button class="sq" data-clear aria-label="Clear filters" style="width:auto;padding:0 16px;font-weight:700">Clear</button><button class="cta" id="showRes">Show ${n} call${n===1?'':'s'}</button>`,null,keep)};
 
 const kv=rows=>{const r=rows.filter(x=>x[1]);return r.length?`<dl class="kv">${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:''};
@@ -842,8 +1001,8 @@ VIEWS.dir=(c)=>{const all=c?order(DIR.filter(f=>f.cls===c)):order(DIR);
  draw('');$('#dirq').addEventListener('input',e=>draw(e.target.value))};
 const miniF=f=>`<button class="mini" data-funder="${f.id}">${logo(f)}<span><h4>${esc(fname(f))}</h4><p>${esc(f.cls==='gov'?f.lead:f.cls==='emb'?(f.sum||''):f.stage||f.cat||f.sum||'')}</p></span></button>`;
 
-function drawOpp(id,keep){const o=OB[id];if(!o)return close();const f=FB[o.fid];setHash(o.id);
- const tab=cur.tab||'scope';
+function drawOpp(id,keep){const o=OB[id];if(!o)return OPPCAP?null:close();const f=FB[o.fid];if(!OPPCAP)setHash(o.id);
+ const tab=(cur&&cur.tab)||'scope';
  const head=`<div class="dh">${logo(f)}<h2>${esc(o.title)}</h2><div class="amt">${range(o)}</div><div class="tags"><span class="pill">${esc(o.sector)}</span><span class="pill">${o.inst}</span><span class="pill">${status(o)} · ${o.days} days left</span></div>${fit(o)?`<div style="margin-top:10px">${fit(o)}</div>`:''}</div>
  <div class="seg" role="tablist"><button role="tab" data-tab="scope" aria-selected="${tab==='scope'}">Project scope</button><button role="tab" data-tab="app" aria-selected="${tab==='app'}">Application details</button></div>`;
  const scope=`<h5>About the opportunity</h5><p>${esc(f.n)} offers ${o.inst.toLowerCase()} funding of ${range(o)} for ready-to-run projects in ${esc(o.sector.toLowerCase())}: ${SECD[o.sector]}.</p>
@@ -859,6 +1018,7 @@ function drawOpp(id,keep){const o=OB[id];if(!o)return close();const f=FB[o.fid];
  <h5>Required documents</h5>${DOCS[o.inst].map(([k,d])=>`<label class="ck" style="cursor:default"><input type="checkbox" disabled ${S.vault[k]?'checked':''} aria-label="In vault"><span style="text-decoration:none;color:inherit">${d}<em>${S.vault[k]?'Already in your vault':'Not in your vault yet'}</em></span></label>`).join('')}
  <h5>How to apply</h5><ol class="steps">${STEPS[o.inst].map(s=>`<li>${s}</li>`).join('')}</ol>
  ${L?schedule(o,L):`<button class="gen" data-gen="${o.id}">Generate scheduled to-do list</button><p class="note">Builds a backwards plan: eligibility lock at T−30, vault pull at T−21, drafts at T−14, review at T−7 and submission at T−2.</p>`}`;
+ if(OPPCAP){OPPCAP.scope=scope;OPPCAP.app=app;return}
  frame(f.n,head+(tab==='scope'?scope:app),
  `<button class="sq ${isSaved(o.id)?'on':''}" data-save="${o.id}" aria-label="${isSaved(o.id)?'Remove bookmark':'Bookmark'}" aria-pressed="${isSaved(o.id)}">${isSaved(o.id)?I.bmf:I.bm}</button><button class="cta" data-start="${o.id}">${L?'Open checklist':'Apply / Start checklist'}</button><a class="sq wa" style="border:0" href="${waHref(o)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">${I.wa}</a>`,
  `<a class="ib wa" style="border-radius:14px" href="${waHref(o)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">${I.wa}</a>`,keep)}
@@ -896,8 +1056,7 @@ VIEWS.about=()=>frame('About',`<div class="dh"><img src="logo.png" alt="fundd*" 
  <p>FUNDD* turns scattered grants and loans into finished applications. Discovery brings you in, fit scoring saves hours of reading, and a backwards schedule keeps you moving until the submission receipt lands.</p>
  <h5>Six funder classes, one search</h5><div class="cls">${Object.entries(CLASSINFO).map(([k,[a,b]])=>`<div><b>${CLASSES[k]}</b><span>${a}. ${b}.</span></div>`).join('')}</div>
  <h5>The backwards schedule</h5><ol class="steps"><li><b>T−30</b> Eligibility lock and gap check</li><li><b>T−21</b> Pull documents from your vault</li><li><b>T−14</b> Narrative and budget draft</li><li><b>T−7</b> Review gate and completeness audit</li><li><b>T−2</b> Internal submission target</li><li><b>T−0</b> Official close, buffer only</li></ol>
- <h5>Plans</h5><div class="plans"><div><small>Starter</small><strong>$0</strong><small>For explorers</small><ul><li>Search all funder classes</li><li>Save up to 3 calls</li><li>Weekly email digest</li></ul></div><div class="hot"><small>Builder</small><strong>$15–29/mo</strong><small>Founders, SMEs, NGOs</small><ul><li>Unlimited scheduled checklists</li><li>Fit score and document vault</li><li>WhatsApp deadline nudges</li></ul></div><div><small>Studio</small><strong>$69–129/mo</strong><small>Incubators and grant teams</small><ul><li>5 to 15 seats</li><li>Client portfolios and delegation</li><li>Post-award reporting</li></ul></div></div>
- <p class="note" style="margin-top:12px">Price bands are planning ranges from the platform spec. The funder directory holds ${DIR.length} records from the FUNDD* content pack (Dec 2026); the funding calls are samples.</p>`);
+ <h5>Plans</h5>${tiersHTML()}<p class="note" style="margin-top:12px">The funder directory holds ${DIR.length} records from the FUNDD* content pack (Dec 2026); the funding calls and articles are samples.</p>`);
 VIEWS.onboard=(a,keep)=>{const p=S.profile||{sec:[],inst:[]};
  frame('Get started',`<h2 style="font-size:28px;margin-top:6px">What are you raising for?</h2><p>Pick your sectors and the money you want. Every call then shows a fit badge, and the app filters to your matches.</p>
  <h5>Sectors</h5><div class="chips">${SECTORS.map(([s])=>`<button data-pk="sec" data-fv="${esc(s)}" aria-pressed="${p.sec.includes(s)}">${esc(s)}</button>`).join('')}</div>
@@ -910,12 +1069,24 @@ const NAVOF={dash:'dash',calendar:'calendar',notify:'notify',settings:'settings'
 let scrollNav='home';
 function setNav(k){const key=k||scrollNav;side.querySelectorAll('.si').forEach(b=>b.dataset.nav===key?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 function toggleSide(on){side.classList.toggle('open',on);side.classList.remove('hid');sback.classList.toggle('on',on);const tg=document.getElementById('stog');if(tg){tg.setAttribute('aria-expanded',on);tg.setAttribute('aria-label',on?'Collapse menu':'Expand menu')}if(on)setTimeout(()=>side.querySelector('.si')?.focus(),80)}
-sback.onclick=()=>toggleSide(false);
+const sfab=$('#sfab');
+function navOn(on){const H=document.documentElement;if(H.classList.contains('navon')===on)return;
+ side.classList.remove('hid');if(!on&&side.classList.contains('open')&&innerWidth>=900)toggleSide(false);
+ const r=side.getBoundingClientRect(),f=sfab.getBoundingClientRect();
+ side.style.setProperty('--cx',(f.left+f.width/2-r.left)+'px');side.style.setProperty('--cy',(f.top+f.height/2-r.top)+'px');
+ H.classList.toggle('navon',on);sfab.setAttribute('aria-expanded',on);
+ if(!on){sback.classList.remove('on');setTimeout(()=>{if(!H.classList.contains('navon'))side.classList.remove('open')},560);sfab.focus({preventScroll:true})}
+
+ try{localStorage.setItem('fundd-nav',on?'on':'off')}catch(e){}}
+sfab.onclick=()=>navOn(true);
+$('#sclose').onclick=e=>{e.stopPropagation();navOn(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentElement.classList.contains('navon')&&side.contains(document.activeElement))navOn(false)});
+sback.onclick=()=>navOn(false);
 const soon=()=>[...new Set([...S.saved,...realLists()])].map(i=>OB[i]).filter(o=>o&&o.days-2<=7);
 function updNav(){const p=S.profile;$('#pfName').textContent=p&&(p.sec.length||p.inst.length)?'My funding profile':'Guest';
  $('#pfSub').textContent=p&&(p.sec.length||p.inst.length)?[p.sec.length?`${p.sec.length} sector${p.sec.length>1?'s':''}`:'',p.inst.join(', ')].filter(Boolean).join(' · '):'Set your funding profile';
  $('#ndot').hidden=!(soon().length||nextTask());if(typeof updDetails==='function')updDetails()}
-const navGo=k=>{const mob=innerWidth<900;if(mob)toggleSide(false);
+const navGo=k=>{const mob=innerWidth<900;if(mob)navOn(false);
  if(k==='home'){close();scrollNav='home';setNav();return scrollTo({top:0,behavior:'smooth'})}
  if(k==='search'){close();$('#discover').scrollIntoView({behavior:'smooth'});return setTimeout(()=>$('#q').focus({preventScroll:true}),450)}
  if(k==='calls'){close();return $('#featured').scrollIntoView({behavior:'smooth'})}
@@ -939,11 +1110,11 @@ VIEWS.settings=(a,keep)=>{const t=curTheme();
  frame('Settings',`<h5 style="margin-top:4px">Appearance</h5><div class="thm">${[['light','Light','linear-gradient(135deg,#fff 50%,#ECECEC 50%)'],['dark','Dark','linear-gradient(135deg,#2a2525 50%,#151515 50%)'],['system','System','linear-gradient(135deg,#fff 50%,#221E1E 50%)']].map(([k,l,g])=>`<button data-theme-set="${k}" aria-pressed="${t===k}"><i style="background:${g};box-shadow:inset 0 0 0 1px var(--line)"></i>${l}</button>`).join('')}</div>
  <h5>Your funding profile</h5><button class="mini" data-go="onboard"><span class="lg k-gov">${IC.star}</span><span><h4>${S.profile?'Edit sectors and instruments':'Set sectors and instruments'}</h4><p>Powers the fit badges on every call</p></span></button>
  <h5>Alerts</h5><button class="mini" data-go="filters"><span class="lg k-gov">${IC.bell}</span><span><h4>Weekly WhatsApp alert</h4><p>Pick filters, then send them to the FUNDD* line</p></span></button>
- <h5>Data on this device</h5><p>Saved calls, checklists, vault and follows live in this browser only.</p>`,'',null,keep)};
+ <h5>Plans</h5><button class="mini" data-go="pricing"><span class="lg k-gov">$</span><span><h4>Plans & pricing</h4><p>${SET.tiers.map(t=>t.name+' $'+t.price).join(' · ')}</p></span></button><h5>Back end</h5><button class="mini" data-go="admin"><span class="lg k-bank">⚙</span><span><h4>Admin (demo login)</h4><p>Edit articles, funders, calls and pricing</p></span></button><h5>Data on this device</h5><p>Saved calls, checklists, vault and follows live in this browser only.</p>`,'',null,keep)};
 VIEWS.support=()=>frame('Support us!',`<div class="dh"><img src="logo.png" alt="fundd*" style="height:52px"></div><h2 style="font-size:24px">Help more founders get funded.</h2><p>FUNDD* is building Zimbabwe’s clearest map of funding. Share it with a founder, suggest a funder we’re missing, or partner with us.</p>
- <a class="alert wa" href="https://wa.me/263774280811?text=${encodeURIComponent('Hi FUNDD*, I would like to support / partner with you.')}" target="_blank" rel="noopener">${I.wa} Message the FUNDD* team</a>
+ <a class="alert wa" href="https://wa.me/${WAN()}?text=${encodeURIComponent('Hi FUNDD*, I would like to support / partner with you.')}" target="_blank" rel="noopener">${I.wa} Message the FUNDD* team</a>
  <button class="gen" data-copytext="${esc(location.href.split('#')[0])}">Copy link to share FUNDD*</button>
- <a class="alert" style="background:var(--tag);color:var(--ink);margin-top:10px" href="https://wa.me/263774280811?text=${encodeURIComponent('Suggest a funder for FUNDD*: ')}" target="_blank" rel="noopener">Suggest a funder</a>
+ <a class="alert" style="background:var(--tag);color:var(--ink);margin-top:10px" href="https://wa.me/${WAN()}?text=${encodeURIComponent('Suggest a funder for FUNDD*: ')}" target="_blank" rel="noopener">Suggest a funder</a>
  <p class="note" style="text-align:center;margin-top:10px">WhatsApp +263 77 428 0811</p>`);
 VIEWS.logout=()=>frame('Log out',`<div class="dh"><span class="lg" style="background:light-dark(#FDE2E1,#3D1716);color:var(--sout)"><svg width="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4H19v16h-5.5M10 8l-4 4 4 4M6 12h9.5"/></svg></span><h2>Log out of this device?</h2></div><p>FUNDD* keeps your work in this browser. Logging out clears your profile, saved calls, checklists, vault and follows from this device. This can’t be undone.</p>`,
  `<button class="sq" style="width:auto;padding:0 18px;font-weight:700" id="pClose2">Cancel</button><button class="cta danger" id="doLogout">Log out</button>`);
@@ -955,79 +1126,129 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id==='doLogout'){S={saved:[],lists:{},follow:[],vault:{},profile:null,hrs:6,snooze:{}};try{localStorage.removeItem('fundd-v1')}catch(x){}FL.sec.clear();FL.inst.clear();save();render();close();toast('Logged out. This device is clear')}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open'))toggleSide(false)});
-{const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){scrollNav={hero:'home',discover:'search',featured:'calls',recent:'calls',funderSecs:'directory'}[x.target.id]||'home';if(!cur)setNav()}},{rootMargin:'-45% 0px -50% 0px'});['hero','discover','featured','recent','funderSecs'].forEach(i=>{const el=document.getElementById(i);if(el)io.observe(el)})}
+{const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){scrollNav={news:'home',hero:'home',discover:'search',featured:'calls',recent:'calls',funderSecs:'directory'}[x.target.id]||'home';if(!cur)setNav()}},{rootMargin:'-45% 0px -50% 0px'});['news','hero','discover','featured','recent','funderSecs'].forEach(i=>{const el=document.getElementById(i);if(el)io.observe(el)})}
 
-/* ---------- ministry full-frame profile ---------- */
-const mp=$('#mp');let mpId=null,mpTab=0,mpLast=null;
+/* ---------- full-frame profiles (all funders and calls) ---------- */
+const mp=$('#mp');let mpId=null,mpKind='f',mpTab=0,mpLast=null,mpList=[],mpIdx=0;
 const SECMAP=[[/Agricultur|Lands/,'Agritech & Food'],[/Energy|Environment/,'Clean Energy & Climate'],[/Finance/,'Fintech'],[/Health/,'Healthtech'],[/Industry|Mines/,'Manufacturing'],[/Information,|Sports|Arts/,'Creative Economy'],[/Tourism/,'Tourism & Hospitality'],[/Education|Skills|Youth/,'Edtech & Skills'],[/Foreign|Economic|Transport/,'Trade & Logistics'],[/Housing|Local Government/,'Proptech & Infrastructure'],[/Communication Technology/,'Digital, SaaS & AI'],[/Women|Public Service|Veterans/,'Impact & Cross-Cutting']];
 const minSector=f=>(SECMAP.find(([r])=>r.test(f.n))||[0,null])[1];
 const plainName=f=>(f.lead||'').replace(/^Hon\.\s*/,'');
-const mIco={user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.3-3.8 4.2-5.6 7.5-5.6s6.2 1.8 7.5 5.6"/></svg>',mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>',list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>',info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>',plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 19.5c1-3 3.4-4.6 6.5-4.6 1.6 0 3 .4 4.1 1.2M18 13v6M15 16h6"/></svg>'};
-function openMinistry(id,tab=0){const f=FB[id];if(!f)return;mpId=id;mpTab=tab;if(!mp.classList.contains('on'))mpLast=document.activeElement;
- const sec=minSector(f),calls=sec?OPP.filter(o=>o.sector===sec):[],fol=S.follow.includes(id);
- const inits=mono(plainName(f).replace(/\b(Dr|Prof|Sen|Amb|Lt|Gen|Rtd)\.?\s*/g,'').replace(/\(.*?\)/g,''));
- const kv=r=>r.filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
- mp.innerHTML=`<div class="col">
- <div class="hero">${f.pic?`<img src="${esc(f.pic)}" alt="Portrait of ${esc(f.lead)}">`:`<div class="ini">${esc(inits)}</div>`}</div>
- <div class="tb"><button id="mpBack" aria-label="Back">${I.back}</button><button id="mpShare" aria-label="Create a shareable image">${mIco.share}</button></div>
- <div class="head"><h1 id="mpT">${esc(f.n.replace(/^Ministry of /,''))}</h1>
-  <div class="sub">Ministry · ${esc(plainName(f)||'Minister to be confirmed')}</div>
-  <p class="bio" id="mpBio" title="Tap to read more">${esc(f.sum||'')}</p>
-  <div class="acts"><button class="w" id="mpFollow">${mIco.plus} ${fol?'Following':'Follow'}</button><button data-mt="1">${mIco.mail} Contact</button><button data-mt="0">${mIco.user} Minister</button><button data-mt="2">${mIco.list} Funding</button><a href="${waFunder(f)}" target="_blank" rel="noopener" style="background:#1F9D55">${I.wa} Share</a></div>
- </div>
- <nav class="tabs" role="tablist" style="position:sticky">${[['user','Minister'],['mail','Contact'],['list','Funding'],['info','Mandate']].map(([k,l],i)=>`<button role="tab" data-mt="${i}" aria-selected="${i===tab}">${mIco[k]}${l}</button>`).join('')}<i id="mpInd"></i></nav>
- <div class="pan" id="mpPan">
-  <section aria-label="Minister"><h3>Minister’s information</h3><dl class="kvd">${kv([['Minister',esc(f.lead)],['Deputy minister(s)',esc(f.dep)],['Permanent secretary',esc(f.ps)]])}</dl>
-   <p style="margin-top:16px">${esc(plainName(f))} leads the ${esc(f.n)}. ${esc(f.sum||'')}</p><p class="note" style="color:#777">A fuller biography hasn’t been added to the FUNDD* directory yet.</p></section>
-  <section aria-label="Contact details"><h3>Contact details</h3><dl class="kvd">${kv([['Head office',esc(f.addr)],['Phone',f.ph?`<a href="tel:${esc(f.ph.split('/')[0].replace(/[^+\d]/g,''))}">${esc(f.ph)}</a>`:''],['Email',f.em?`${esc(f.em)} <button class="cpy" data-copytext="${esc(f.em.split(';')[0].trim())}">Copy</button>`:''],['Website',f.web?ext(f.web):''],['Source',f.src?ext(f.src):'']])||'<div><dd>No public contact details listed.</dd></div>'}</dl></section>
-  <section aria-label="Funding programmes"><h3>Funding programmes</h3><p>No verified programmes from this ministry are listed yet. Follow it to hear when one is.</p>${calls.length?`<h3 style="font-size:16px;margin-top:20px">Related calls in ${esc(sec)} <span class="smp">Sample</span></h3>${calls.map(o=>`<button class="card2" data-mpopen="${o.id}">${logo(FB[o.fid])}<span><b>${esc(o.title)}</b><span>${range(o)} · ${o.inst} · closes ${fmtD(o.dl)}</span></span></button>`).join('')}`:''}</section>
-  <section aria-label="Mandate"><h3>Mandate</h3><p>${esc(f.sum||'')}</p><p>${CLASSINFO.gov[0]}. ${CLASSINFO.gov[1]}.</p></section>
- </div></div>`;
- if(!mp.classList.contains('on')){mp.classList.add('on');document.body.style.overflow='hidden';mp.scrollTop=0}
- setHash(id);requestAnimationFrame(()=>{mpGo(tab,false);$('#mpBack').focus()});
- const pan=$('#mpPan');let t;pan.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(pan.scrollLeft/pan.clientWidth);if(i!==mpTab){mpTab=i;mpMark()}},60)},{passive:true})}
-function mpMark(){mp.querySelectorAll('.tabs [data-mt]').forEach((b,i)=>b.setAttribute('aria-selected',i===mpTab));$('#mpInd').style.transform=`translateX(${mpTab*100}%)`}
-function mpGo(i,smooth=true){mpTab=i;const pan=$('#mpPan');pan.scrollTo({left:i*pan.clientWidth,behavior:smooth?'smooth':'auto'});mpMark()}
+const mIco={user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.3-3.8 4.2-5.6 7.5-5.6s6.2 1.8 7.5 5.6"/></svg>',mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>',list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>',info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>',plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 19.5c1-3 3.4-4.6 6.5-4.6 1.6 0 3 .4 4.1 1.2M18 13v6M15 16h6"/></svg>',doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>',cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5zM5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20.5h18"/></svg>',chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 4v16h16M7.5 15l3.8-4.6 3 3L19 7.5"/></svg>',l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>',x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const kvd=r=>{const x=r.filter(v=>v[1]);return x.length?`<dl class="kvd">${x.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''};
+const telA=p=>p?`<a href="tel:${esc(p.split('/')[0].replace(/[^+\d]/g,''))}">${esc(p)}</a>`:'';
+const mailV=e=>e?`${esc(e)} <button class="cpy" data-copytext="${esc(e.split(';')[0].trim())}">Copy</button>`:'';
+const callCard=o=>`<button class="card2" data-mpopen="${o.id}">${logo(FB[o.fid])}<span><b>${esc(o.title)}</b><span>${range(o)} · ${o.inst} · closes ${fmtD(o.dl)}</span></span></button>`;
+function heroOf(x){ // returns {kind,src,st,text}
+ if(x.pic)return{kind:'photo',src:x.pic};if(x.flag)return{kind:'flag',src:x.flag};if(x.logo)return{kind:'logo',src:x.logo,st:x.st,dk:x.dk};
+ return{kind:'mono',text:x.mark||mono(x.n||'')}}
+function heroHTML(h,alt){if(h.kind==='photo')return`<img src="${esc(h.src)}" alt="${esc(alt)}">`;if(h.kind==='flag')return`<img src="${esc(h.src)}" alt="${esc(alt)}" style="object-position:50% 50%">`;
+ if(h.kind==='logo')return`<div class="lstage${h.dk?' dk':''}" style="--st:${esc(h.st)}"><img src="${esc(h.src)}" alt="${esc(alt)}"></div>`;
+ return`<div class="ini">${esc(h.text)}</div>`}
+let OPPCAP=null;
+function oppParts(id){OPPCAP={};const c=cur;try{drawOpp(id)}catch(e){}const r=OPPCAP;OPPCAP=null;return r}
+function profileOf(kind,id){
+ if(kind==='o'){const o=OB[id];if(!o)return null;const f=FB[o.fid],P=oppParts(id)||{},L=S.lists[id];
+  return{title:o.title,sub:`${f.n} · ${o.inst} · ${status(o)}`,body:`${range(o)} for ${o.sector.toLowerCase()} projects: ${SECD[o.sector]}. Closes ${fmtD(o.dl)}; aim to submit by ${fmtD(addD(o.dl,-2))}.`,hero:{kind:'call',o,f},alt:o.title,
+   acts:`<button class="w" data-save="${o.id}">${isSaved(o.id)?I.bmf:I.bm} ${isSaved(o.id)?'Saved':'Save'}</button><button data-start="${o.id}">${mIco.cal} ${L?'Open checklist':'Start checklist'}</button><button data-mt="3">${mIco.bank} Funder</button><a href="${waHref(o)}" target="_blank" rel="noopener" style="background:#1F9D55">${I.wa} Share</a>`,
+   tabs:[['doc','Scope',P.scope||''],['list','Apply',P.app||''],['cal','Schedule',L?schedule(o,L):`<p>No schedule yet.</p><button class="gen" data-gen="${o.id}">Generate scheduled to-do list</button><p class="note">Plans backwards from T−30 to a T−2 submission target.</p>`],['bank','Funder',`<button class="card2" data-funder="${f.id}">${logo(f)}<span><b>${esc(fname(f))}</b><span>${CLASSES[f.cls]} · open profile</span></span></button><p>${esc(f.sum||'')}</p>`]],
+   rows:[['Ticket',range(o)],['Instrument',o.inst],['Closes',fmtD(o.dl)],['Submit by',fmtD(addD(o.dl,-2))]],sample:true}}
+ const f=FB[id];if(!f)return null;const fol=S.follow.includes(id);
+ const followBtn=`<button class="w" id="mpFollow">${mIco.plus} ${fol?'Following':'Follow'}</button>`;
+ const wa=`<a href="${waFunder(f)}" target="_blank" rel="noopener" style="background:#1F9D55">${I.wa} Share</a>`;
+ const contact=kvd([['Head office',esc(f.addr)],['Phone',telA(f.ph)],['Email',mailV(f.em)],['Website',f.web?ext(f.web):''],['Source',f.src?ext(f.src):'']])||'<p>No public contact details listed.</p>';
+ const own=OPP.filter(o=>o.fid===id);
+ const rel=f.cls==='gov'?OPP.filter(o=>o.sector===minSector(f)):f.cls==='inv'?OPP.filter(o=>o.inst==='Equity'):f.cls==='emb'?OPP.filter(o=>FB[o.fid].cls==='emb'||o.inst==='Grant').slice(0,6):OPP.filter(o=>o.inst==='Loan');
+ const funding=own.length?`<h3 style="font-size:16px">Open calls <span class="smp">Sample</span></h3>${own.map(callCard).join('')}`:`<p>No verified programmes from this funder are listed yet. Follow it to hear when one is.</p>${rel.length?`<h3 style="font-size:16px;margin-top:20px">Related calls <span class="smp">Sample</span></h3>${rel.map(callCard).join('')}`:''}`;
+ const rhythm=`<p>${CLASSINFO[f.cls][0]}. ${CLASSINFO[f.cls][1]}.</p>`;
+ const base={title:fname(f).replace(/^Ministry of /,''),body:f.sum||'',hero:heroOf(f),alt:f.pic?`Portrait of ${f.lead}`:f.flag?`Flag of ${f.n}`:`${f.n} logo`,sample:!!f.sample};
+ if(f.sample)return{...base,sub:`${CLASSES[f.cls]} · sample funder`,acts:followBtn+wa,tabs:[['info','About',`<p>${esc(f.sum)}</p>${rhythm}<p class="note">A fictional funder used for the sample calls.</p>`],['list','Calls',funding]],rows:[['Type',CLASSES[f.cls]]]};
+ if(f.cls==='gov')return{...base,sub:`Ministry · ${plainName(f)||'Minister to be confirmed'}`,acts:followBtn+`<button data-mt="1">${mIco.mail} Contact</button><button data-mt="0">${mIco.user} Minister</button><button data-mt="2">${mIco.list} Funding</button>`+wa,
+  tabs:[['user','Minister',`<h3>Minister’s information</h3>${kvd([['Minister',esc(f.lead)],['Deputy minister(s)',esc(f.dep)],['Permanent secretary',esc(f.ps)]])}<p style="margin-top:16px">${esc(plainName(f))} leads the ${esc(f.n)}. ${esc(f.sum||'')}</p><p class="note" style="color:#777">A fuller biography hasn’t been added to the FUNDD* directory yet.</p>`],['mail','Contact',`<h3>Contact details</h3>${contact}`],['list','Funding',`<h3>Funding programmes</h3>${funding}`],['info','Mandate',`<h3>Mandate</h3><p>${esc(f.sum||'')}</p>${rhythm}`]],
+  rows:[['Minister',f.lead],['Phone',f.ph],['Email',(f.em||'').split(';')[0]],['Website',(f.web||'').replace(/^https?:\/\//,'').replace(/\/$/,'')]]};
+ if(f.cls==='emb')return{...base,sub:`Embassy in Harare · ${f.lead||'Head of mission not listed'}`,acts:followBtn+`<button data-mt="1">${mIco.mail} Contact</button><button data-mt="2">${mIco.list} Funding</button>`+wa,
+  tabs:[['user','Mission',`<h3>Head of mission</h3>${kvd([['Head of mission',esc(f.lead||'Not publicly listed')],['Country',esc(f.n)]])}<h3 style="margin-top:20px">Funding & cooperation</h3><p>${esc(f.sum||'')}</p>`],['mail','Contact',`<h3>Contact details</h3>${contact}`],['list','Funding',`<h3>Funding programmes</h3>${funding}`],['info','Rhythm',`<h3>How embassy funding works</h3>${rhythm}`]],
+  rows:[['Head of mission',f.lead],['Address',f.addr],['Phone',f.ph],['Email',(f.em||'').split(';')[0]]]};
+ if(f.cls==='inv'||(f.cls==='dfi'&&!/^b\d/.test(f.id)))return{...base,sub:`${CLASSES[f.cls]} · ${f.stage||''}`,acts:followBtn+`<button data-mt="1">${mIco.chart} Profile</button><button data-mt="2">${mIco.list} Funding</button>`+wa,
+  tabs:[['user','Team',`<h3>Key partners</h3>${kvd([['Partners',esc(f.lead)]])}<p style="margin-top:14px">${esc(f.sum||'')}</p>`],['chart','Profile',`<h3>Investment profile</h3>${kvd([['Vehicles',esc(f.veh)],['Sectors & stage',esc(f.stage)],['Regions',esc(f.reg)],['Website',f.web?ext(f.web):''],['Source',f.src?ext(f.src):'']])}`],['list','Funding',`<h3>Funding</h3>${funding}`],['info','Rhythm',`<h3>How they invest</h3>${rhythm}`]],
+  rows:[['Partners',f.lead],['Stage',f.stage],['Regions',f.reg],['Website',(f.web||'').replace(/^https?:\/\//,'').replace(/\/$/,'')]]};
+ return{...base,sub:`${f.cat||CLASSES[f.cls]}${/^b\d/.test(f.id)?' · RBZ-licensed':''}`,acts:followBtn+`<button data-mt="1">${mIco.mail} Contact</button><button data-mt="2">${mIco.list} Funding</button>`+wa,
+  tabs:[['bank','About',`<h3>SME & business funding focus</h3><p>${esc(f.sum||'')}</p>${kvd([['Category',esc(f.cat)]])}`],['mail','Contact',`<h3>Contact details</h3>${contact}`],['list','Funding',`<h3>Funding</h3>${funding}`],['info','Rhythm',`<h3>How bank funding works</h3>${rhythm}`]],
+  rows:[['Category',f.cat],['Phone',f.ph],['Email',(f.em||'').split(';')[0]],['Website',(f.web||'').replace(/^https?:\/\//,'').replace(/\/$/,'')]]};
+}
+function callHero(o,f){const h=heroOf(f);return`<div class="callhero"><div class="cbg"></div>${h.kind==='mono'?`<span class="cmono">${esc(h.text)}</span>`:`<span class="clogo${h.kind==='logo'&&h.dk?' dk':''}" style="${h.st?`--st:${esc(h.st)}`:''}"><img src="${esc(h.src)}" alt=""></span>`}<b class="camt">${range(o)}</b><span class="csec">${esc(o.sector)}</span></div>`}
+function renderMP(keep,dir){const P=profileOf(mpKind,mpId);if(!P)return closeMinistry();const sc=mp.scrollTop;const nT=P.tabs.length;if(mpTab>=nT)mpTab=0;
+ const pos=mpList.length>1?`<span class="cnt">${mpIdx+1} / ${mpList.length}</span>`:'';
+ mp.innerHTML=`<div class="col${dir?' in-'+dir:''}">
+ <div class="hero" id="mpHero">${P.hero.kind==='call'?callHero(P.hero.o,P.hero.f):heroHTML(P.hero,P.alt)}</div>
+ <div class="tb"><button id="mpBack" aria-label="Back">${I.back}</button><span class="tbm">${mpList.length>1?`<button id="mpPrev" aria-label="Previous card" ${mpIdx?'':'disabled'}>${mIco.l}</button>${pos}<button id="mpNext" aria-label="Next card" ${mpIdx<mpList.length-1?'':'disabled'}>${mIco.r}</button>`:''}</span><button id="mpShare" aria-label="Create a shareable image">${mIco.share}</button></div>
+ <div class="head" id="mpHead"><h1 id="mpT">${esc(P.title)}</h1><div class="sub">${esc(P.sub)}</div>
+  <p class="bio" id="mpBio" title="Tap to read more">${esc(P.body)}</p>${mpList.length>1&&!keep?'<p class="swh">Swipe left or right for the next card</p>':''}
+  <div class="acts">${P.acts}</div></div>
+ <nav class="tabs" role="tablist" style="grid-template-columns:repeat(${nT},1fr)">${P.tabs.map(([k,l],i)=>`<button role="tab" data-mt="${i}" aria-selected="${i===mpTab}">${mIco[k]}${l}</button>`).join('')}<i id="mpInd" style="width:${100/nT}%"></i></nav>
+ <div class="pan" id="mpPan">${P.tabs.map(([k,l,h])=>`<section aria-label="${l}">${h}</section>`).join('')}</div></div>`;
+ if(!mp.classList.contains('on')){mp.classList.add('on');document.body.style.overflow='hidden'}
+ setHash(mpId);mp.scrollTop=keep?sc:0;requestAnimationFrame(()=>{mpGo(mpTab,false);if(!keep)$('#mpBack').focus({preventScroll:true})});
+ const pan=$('#mpPan');let t;pan.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(pan.scrollLeft/pan.clientWidth);if(i!==mpTab){mpTab=i;mpMark()}},60)},{passive:true});
+ bindSwipe()}
+function listFrom(el,attr,id){const box=el&&el.closest('.rail,.list,#dirl,.cal,.pb,.pan,section');if(box&&/^r-/.test(box.id)&&attr==='data-funder'){const c=box.id.slice(2);const u=order(DIR.filter(f=>f.cls===c&&fMatch(f))).map(f=>f.id);if(u.includes(id))return u}if(box){const ids=[...box.querySelectorAll(`[${attr}]`)].map(b=>b.getAttribute(attr));const u=[...new Set(ids)];if(u.includes(id))return u}return[id]}
+function openProfile(kind,id,from,tab=0){if(!mp.classList.contains('on'))mpLast=document.activeElement;mpKind=kind;mpId=id;mpTab=tab;
+ mpList=from?listFrom(from,kind==='o'?'data-open':'data-funder',id):(kind==='o'?OPP.map(o=>o.id):[id]);if(kind==='o'&&!from)mpList=OPP.filter(match).sort((a,b)=>a.posted-b.posted).map(o=>o.id);if(!mpList.includes(id))mpList=[id];mpIdx=mpList.indexOf(id);renderMP()}
+const openMinistry=(id,tab)=>openProfile('f',id,null,tab);
+function mpStep(d){const n=mpIdx+d;if(n<0||n>=mpList.length)return toast(d>0?'That’s the last card':'That’s the first card');mpIdx=n;mpId=mpList[n];mpTab=0;renderMP(false,d>0?'r':'l')}
+function bindSwipe(){let x0=null,y0=null,t0=0;const on=e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()};const end=e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4&&Date.now()-t0<700)mpStep(dx<0?1:-1)};
+ ['mpHero','mpHead'].forEach(i=>{const el=document.getElementById(i);el.addEventListener('touchstart',on,{passive:true});el.addEventListener('touchend',end,{passive:true})})}
+function mpMark(){mp.querySelectorAll('.tabs [data-mt]').forEach((b,i)=>b.setAttribute('aria-selected',i===mpTab));const ind=$('#mpInd');if(ind)ind.style.transform=`translateX(${mpTab*100}%)`}
+function mpGo(i,smooth=true){mpTab=i;const pan=$('#mpPan');if(!pan)return;pan.scrollTo({left:i*pan.clientWidth,behavior:smooth?'smooth':'auto'});mpMark()}
 function closeMinistry(){mp.classList.remove('on');document.body.style.overflow='';mpId=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}mpLast?.focus?.()}
+const mpOpen=()=>mp.classList.contains('on');
+function reOpp(id){if(mpOpen()&&mpKind==='o'&&mpId===id)renderMP(true);else if(cur&&cur.v==='opp'&&panel.classList.contains('on'))drawOpp(cur.a,true)}
 mp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='mpBio')e.target.classList.toggle('open');return}
  if(b.id==='mpBack')return closeMinistry();
+ if(b.id==='mpPrev')return mpStep(-1);if(b.id==='mpNext')return mpStep(1);
  if(b.dataset.mt!=null){mpGo(+b.dataset.mt);if(b.closest('.acts'))$('#mpPan').scrollIntoView({behavior:'smooth',block:'start'});return}
- if(b.id==='mpFollow'){const on=!S.follow.includes(mpId);S.follow=on?[...S.follow,mpId]:S.follow.filter(x=>x!==mpId);save();render();b.innerHTML=`${mIco.plus} ${on?'Following':'Follow'}`;return toast(on?'Following this ministry':'Unfollowed')}
- if(b.dataset.mpopen){const id=b.dataset.mpopen;closeMinistry();return fresh('opp',id)}
+ if(b.id==='mpFollow'){const on=!S.follow.includes(mpId);S.follow=on?[...S.follow,mpId]:S.follow.filter(x=>x!==mpId);save();render();b.innerHTML=`${mIco.plus} ${on?'Following':'Follow'}`;return toast(on?'Following':'Unfollowed')}
+ if(b.dataset.mpopen){e.stopPropagation();return openProfile('o',b.dataset.mpopen,b)}
  if(b.id==='mpShare')return makeShot();
 });
-mp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeMinistry()}if(e.key==='ArrowRight'&&e.target.closest('.tabs'))mpGo(Math.min(3,mpTab+1));if(e.key==='ArrowLeft'&&e.target.closest('.tabs'))mpGo(Math.max(0,mpTab-1))});
+mp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeMinistry();return}
+ const inTabs=e.target.closest('.tabs'),inField=/INPUT|TEXTAREA/.test(e.target.tagName);if(inField)return;
+ if(e.key==='ArrowRight'){e.preventDefault();inTabs?mpGo(Math.min(mp.querySelectorAll('.tabs [data-mt]').length-1,mpTab+1)):mpStep(1)}
+ if(e.key==='ArrowLeft'){e.preventDefault();inTabs?mpGo(Math.max(0,mpTab-1)):mpStep(-1)}});
 
 /* ---------- share as JPEG ---------- */
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
 function wrap(ctx,text,x,y,maxW,lh,maxLines){const words=String(text).split(/\s+/);let line='',n=0;for(let i=0;i<words.length;i++){const test=line?line+' '+words[i]:words[i];if(ctx.measureText(test).width>maxW&&line){if(n===maxLines-1){while(ctx.measureText(line+'…').width>maxW)line=line.slice(0,-1);ctx.fillText(line+'…',x,y);return y+lh}ctx.fillText(line,x,y);y+=lh;n++;line=words[i]}else line=test}if(line){ctx.fillText(line,x,y);y+=lh}return y}
 let shotBlob=null;
-async function makeShot(){const f=FB[mpId];if(!f)return;toast('Creating image…');
+async function makeShot(){const P=profileOf(mpKind,mpId);if(!P)return;toast('Creating image…');
  try{await document.fonts.ready}catch(e){}
  const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- x.fillStyle='#050505';x.fillRect(0,0,W,H);
- const ph=Math.round(H*.56);
- x.save();x.beginPath();x.rect(0,0,W,ph);x.clip();if(f.pic){try{const im=await loadImg(f.pic);const s=Math.max(W/im.width,ph/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,Math.min(0,(ph-h)*.18),w,h)}catch(e){}}
- else{const g=x.createRadialGradient(W/2,ph*.35,20,W/2,ph*.35,W*.8);g.addColorStop(0,'#1D6670');g.addColorStop(1,'#050505');x.fillStyle=g;x.fillRect(0,0,W,ph)}
- x.restore();let g=x.createLinearGradient(0,ph*.4,0,ph);g.addColorStop(0,'rgba(5,5,5,0)');g.addColorStop(.7,'rgba(5,5,5,.85)');g.addColorStop(1,'#050505');x.fillStyle=g;x.fillRect(0,ph*.4,W,ph*.6+1);
- const P=80;let y=ph-170;x.fillStyle='#fff';x.font='800 92px "Plus Jakarta Sans",sans-serif';x.textBaseline='alphabetic';
- const title=f.n.replace(/^Ministry of /,'');x.font=`800 ${title.length>40?72:92}px "Plus Jakarta Sans",sans-serif`;
- const lines=[];{const words=title.split(' ');let l='';for(const w of words){const t=l?l+' '+w:w;if(x.measureText(t).width>W-2*P&&l){lines.push(l);l=w}else l=t}lines.push(l)}
- const lh=title.length>40?78:96;y=ph-60-(lines.length-1)*lh;lines.forEach((l,i)=>x.fillText(l,P,y+i*lh));y+=(lines.length-1)*lh+70;
- x.fillStyle='#9a9a9a';x.font='500 38px "Plus Jakarta Sans",sans-serif';x.fillText('Ministry · '+(plainName(f)||''),P,y);y+=80;
- x.fillStyle='#ececec';x.font='400 40px "Plus Jakarta Sans",sans-serif';y=wrap(x,f.sum||'',P,y,W-2*P,58,4)+30;
- const rows=[['Minister',f.lead],['Phone',f.ph],['Email',(f.em||'').split(';')[0]],['Website',(f.web||'').replace(/^https?:\/\//,'').replace(/\/$/,'')]].filter(r=>r[1]);
- for(const [k,v] of rows){if(y>H-330)break;x.fillStyle='#1c1c1c';x.fillRect(P,y-44,W-2*P,2);x.fillStyle='#8a8a8a';x.font='600 30px "Plus Jakarta Sans",sans-serif';x.fillText(k,P,y+6);x.fillStyle='#f1f1f1';x.font='600 34px "Plus Jakarta Sans",sans-serif';wrap(x,v,P+260,y+6,W-2*P-260,44,1);y+=86}
+ x.fillStyle='#050505';x.fillRect(0,0,W,H);const ph=Math.round(H*.56);
+ const glow=(c1)=>{const g=x.createRadialGradient(W/2,ph*.38,20,W/2,ph*.38,W*.85);g.addColorStop(0,c1);g.addColorStop(1,'#050505');x.fillStyle=g;x.fillRect(0,0,W,ph)};
+ x.save();x.beginPath();x.rect(0,0,W,ph);x.clip();
+ const h=P.hero;
+ try{if(h.kind==='photo'||h.kind==='flag'){const im=await loadImg(h.src);const s=Math.max(W/im.width,ph/im.height),w=im.width*s,hh=im.height*s;x.drawImage(im,(W-w)/2,h.kind==='flag'?(ph-hh)/2:Math.min(0,(ph-hh)*.18),w,hh)}
+  else if(h.kind==='logo'){x.fillStyle=h.dk?h.st:'#ffffff';x.fillRect(0,0,W,ph);if(!h.dk){const g=x.createRadialGradient(0,0,10,0,0,W*1.4);g.addColorStop(.3,'#ffffff');g.addColorStop(1,h.st);x.fillStyle=g;x.fillRect(0,0,W,ph)}const im=await loadImg(h.src);const s=Math.min(640/im.width,300/im.height);x.drawImage(im,(W-im.width*s)/2,ph*.36-im.height*s/2,im.width*s,im.height*s)}
+  else if(h.kind==='call'){glow('#1D6670');x.fillStyle='rgba(255,204,47,.95)';x.beginPath();x.arc(W*.8,ph*.22,220,0,7);x.fill();x.fillStyle='#fff';x.font='800 120px "Plus Jakarta Sans",sans-serif';x.fillText(range(h.o),80,ph*.42)}
+  else{glow('#1D6670');x.fillStyle='rgba(255,255,255,.14)';x.font='800 300px "Plus Jakarta Sans",sans-serif';x.textAlign='center';x.fillText(h.text,W/2,ph*.48);x.textAlign='left'}}catch(e){}
+ x.restore();
+ let g=x.createLinearGradient(0,ph*.4,0,ph);g.addColorStop(0,'rgba(5,5,5,0)');g.addColorStop(.7,'rgba(5,5,5,.85)');g.addColorStop(1,'#050505');x.fillStyle=g;x.fillRect(0,ph*.4,W,ph*.6+1);
+ const Pd=80;x.fillStyle='#fff';const big=P.title.length>40;x.font=`800 ${big?72:92}px "Plus Jakarta Sans",sans-serif`;
+ const lines=[];{let l='';for(const w of P.title.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W-2*Pd&&l){lines.push(l);l=w}else l=t}lines.push(l)}
+ const lh=big?78:96;let y=ph-60-(lines.length-1)*lh;lines.slice(0,4).forEach((l,i)=>x.fillText(l,Pd,y+i*lh));y+=(Math.min(lines.length,4)-1)*lh+70;
+ x.fillStyle='#9a9a9a';x.font='500 36px "Plus Jakarta Sans",sans-serif';wrap(x,P.sub,Pd,y,W-2*Pd,46,1);y+=80;
+ x.fillStyle='#ececec';x.font='400 40px "Plus Jakarta Sans",sans-serif';y=wrap(x,P.body,Pd,y,W-2*Pd,58,4)+30;
+ for(const [k,v] of P.rows.filter(r=>r[1])){if(y>H-330)break;x.fillStyle='#1c1c1c';x.fillRect(Pd,y-44,W-2*Pd,2);x.fillStyle='#8a8a8a';x.font='600 30px "Plus Jakarta Sans",sans-serif';x.fillText(k,Pd,y+6);x.fillStyle='#f1f1f1';x.font='600 34px "Plus Jakarta Sans",sans-serif';wrap(x,String(v),Pd+280,y+6,W-2*Pd-280,44,1);y+=86}
+ if(P.sample){x.fillStyle='#FFCC2F';x.font='700 26px "Plus Jakarta Sans",sans-serif';x.fillText('Sample listing',Pd,Math.min(y+10,H-260))}
  try{const lg=await loadImg('logo.png');const lw=300,lh2=lw*lg.height/lg.width;x.drawImage(lg,(W-lw)/2,H-120-lh2,lw,lh2)}catch(e){}
  x.fillStyle='#6f6f6f';x.font='500 28px "Plus Jakarta Sans",sans-serif';x.textAlign='center';x.fillText('Funding discovery · Zimbabwe',W/2,H-72);x.textAlign='left';
- c.toBlob(b=>{shotBlob=b;const u=URL.createObjectURL(b);$('#shotImg').src=u;$('#shotWa').href=waFunder(f);$('#shot').classList.add('on');$('#shotSave').focus()},'image/jpeg',.9)}
+ c.toBlob(b=>{shotBlob=b;shotName='FUNDD '+P.title.replace(/[^A-Za-z0-9 ,-]/g,'').slice(0,60)+'.jpg';$('#shotImg').src=URL.createObjectURL(b);$('#shotWa').href=mpKind==='o'?waHref(OB[mpId]):waFunder(FB[mpId]);$('#shotNote').textContent='Saved images include the FUNDD* logo.';$('#shot').classList.add('on');$('#shotSave').focus()},'image/jpeg',.9)}
 $('#shotClose').onclick=()=>$('#shot').classList.remove('on');
 $('#shot').addEventListener('click',e=>{if(e.target.id==='shot')$('#shot').classList.remove('on')});
-$('#shotSave').onclick=async()=>{const f=FB[mpId];const name='FUNDD '+(f?f.n.replace(/[^A-Za-z0-9 ,-]/g,''):'profile')+'.jpg';let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
+let shotName='';
+$('#shotSave').onclick=async()=>{const name=shotName||'FUNDD image.jpg';let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
  if(!dl||!shotBlob){$('#shotNote').textContent='Saving isn’t available here. Press and hold the image to save it.';return}
  try{await dl.save({filename:name,data:shotBlob});toast('Image saved')}catch(e){$('#shotNote').textContent=e&&e.code==='declined'?'Not saved.':e&&e.code==='host_unavailable'?'This app can’t save files. Press and hold the image instead.':'Couldn’t save. Press and hold the image to save it.'}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#shot').classList.contains('on')){$('#shot').classList.remove('on');e.stopImmediatePropagation()}},true);
-
 
 $('#stog').onclick=e=>{e.stopPropagation();const on=!side.classList.contains('open');toggleSide(on);$('#stog').setAttribute('aria-expanded',on);$('#stog').setAttribute('aria-label',on?'Collapse menu':'Expand menu')};
 {let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(innerWidth<900&&!side.classList.contains('open')){side.classList.toggle('hid',y>ly+6&&y>200);if(y<ly-6)side.classList.remove('hid')}ly=y},{passive:true})}
@@ -1038,6 +1259,178 @@ function updDetails(){const set=(k,t)=>{const e=document.getElementById('dt-'+k)
  set('calendar',up?`Next T−2: ${fmtD(addD(up.dl,-2))}`:'Deadlines and T−2 targets');set('notify',nN?`${nN} need${nN>1?'':'s'} attention`:'You’re all caught up');
  set('dash',`Vault ${vaultPct()}% · ${S.saved.length} saved`);set('settings','Theme: '+({light:'Light',dark:'Dark',system:'System'}[curTheme()]));set('support','Message the FUNDD* team');set('logout','Clear this device');
  const b=$('#nbdg');b.hidden=!nN;b.textContent=nN}
+/* ---------- articles, settings and the content back end ---------- */
+const BASE_ART=[
+ {id:'a1',title:'Market traders: where to find working capital before the festive rush',sub:'Microfinance windows, group lending and supplier credit can help vendors restock without selling assets.',cat:'SME finance',date:'2026-12-18',img:'img/a-traders.jpg',feat:true,body:'For market traders, the weeks before the holidays are the busiest of the year, and stock has to be paid for before it sells. Working-capital loans and group lending schemes are built for exactly this gap.\n\n## What lenders look at\nMost microfinance lenders ask for a record of sales, a stable trading spot and, for group loans, members who vouch for one another. Keeping a simple daily sales book for three months makes a real difference.\n\n## Getting ready\nOpen a bank or mobile-money account in the business name, keep receipts from suppliers, and save a copy of your trading licence. Add these to your FUNDD* vault so every application can reuse them.\n\n## On FUNDD*\nFilter calls by Impact & Cross-Cutting or by Loan, and follow the banks in the directory that list SME and microfinance focus.'},
+ {id:'a2',title:'Clean energy jobs: training grants for solar and electrical apprentices',sub:'Installers and technicians are in demand. Training providers can fund whole cohorts through climate and skills windows.',cat:'Clean energy',date:'2026-12-16',img:'img/a-energy.jpg',feat:true,body:'Solar mini-grids, rooftop systems and productive-use projects all need trained installers and electricians, and several funders now pay for the training itself.\n\n## Who can apply\nVocational colleges, registered training companies and NGOs running apprenticeships are the usual applicants. Partnerships with an installer that will hire graduates make a proposal much stronger.\n\n## What to prepare\nA short curriculum, trainer CVs, a budget per learner and a placement plan. Funders want to see how many trainees finish, and how many find work.\n\n## On FUNDD*\nUse the Clean Energy & Climate filter and start a checklist on any call: the schedule works backwards from the closing date with a two-day buffer.'},
+ {id:'a3',title:'Funding for schools: small grants that reach the classroom',sub:'Embassy small grants and learning funds support books, water points, solar lighting and digital classrooms.',cat:'Education',date:'2026-12-14',img:'img/a-schools.jpg',feat:true,body:'Many embassies in Harare run small-grant programmes for community projects, and schools are among the most common winners.\n\n## Typical projects\nClassroom blocks, water and sanitation, solar lighting, libraries and computer labs. Grants are usually modest, so projects that are ready to start and clearly costed do best.\n\n## Making the case\nShow the number of learners who benefit, the community contribution, and who will maintain what is built. Photos of the current situation help.\n\n## On FUNDD*\nOpen the embassies in the directory to see each mission’s funding and cooperation areas, and follow the ones that fit.'},
+ {id:'a4',title:'Smallholders and input finance: a practical guide for the new season',sub:'From contract farming to input loans, here is how growers can finance seed, fertiliser and irrigation.',cat:'Agriculture',date:'2026-12-12',img:'img/a-farmers.jpg',feat:true,body:'Input finance lets farmers plant on time and repay after harvest. It comes from banks, development lenders, agro-dealers and buyers who contract the crop.\n\n## Know your options\nContract farming ties finance to a buyer. Input loans from agricultural banks usually need a record of past harvests. Irrigation and equipment are often financed separately over longer terms.\n\n## Paperwork that helps\nLand-use documents, a farm plan, previous sales receipts and membership of a farmer group or cooperative.\n\n## On FUNDD*\nFilter by Agritech & Food, and check the Ministry of Agriculture and AFC profiles in the directory.'},
+ {id:'a5',title:'Creatives: how freelancers can win micro-grants and commissions',sub:'Musicians, designers and film-makers can tap culture funds, residencies and creative-economy calls.',cat:'Creative economy',date:'2026-12-10',img:'img/a-creatives.jpg',feat:true,body:'Creative funding is usually small and fast, which suits freelancers who need to finish a project, tour or produce new work.\n\n## Where it comes from\nCultural institutes and embassies, creative-economy foundations and festival funds. Some offer residencies or equipment rather than cash.\n\n## A strong application\nA clear project, a short budget, a timeline and a portfolio link. Evaluators want to see that you can deliver, so show work you have finished.\n\n## On FUNDD*\nUse the Creative Economy filter, save calls you like, and let the schedule plan your submission.'},
+ {id:'a6',title:'Heritage and culture: funding windows for craft and the arts',sub:'Programmes that back traditional craft, beadwork and heritage projects, and how to prepare for them.',cat:'Culture & heritage',date:'2026-12-08',img:'img/a-heritage.jpg',feat:true,body:'Heritage and craft projects attract support from cultural funds, tourism programmes and bilateral partners who value preserving and sharing traditional skills.\n\n## What gets funded\nWorkshops that pass skills to young people, community museums, craft cooperatives and exhibitions that open new markets.\n\n## Preparing\nDocument the tradition, the people involved and how the project will earn or sustain itself after the grant.\n\n## On FUNDD*\nLook at embassy funding areas for culture, and the Tourism & Hospitality and Creative Economy filters.'}
+];
+const BASE_SET={wa:'263774280811',tiers:[
+ {name:'Starter',price:10,per:'month',blurb:'For founders exploring funding',feat:'Search every funder and call\nSave up to 10 calls\nWeekly WhatsApp digest'},
+ {name:'Builder',price:100,per:'month',blurb:'For SMEs, NGOs and serious applicants',feat:'Unlimited scheduled checklists\nFit badges and document vault\nWhatsApp deadline nudges\nShareable profile images',hot:true},
+ {name:'Studio',price:300,per:'month',blurb:'For incubators, consultants and grant teams',feat:'5 to 15 team seats\nClient portfolios and delegation\nPost-award reporting\nPriority listing reviews'}]};
+let ARTS=[],SET=JSON.parse(JSON.stringify(BASE_SET)),BASE_DIR=[],CMS={},DB=null,ASSETS=null,CMSMODE='loading';
+const BASE_OPP=OPP.map(o=>({...o}));
+const WAN=()=>String(SET.wa||'263774280811').replace(/[^\d]/g,'');
+const safeSrc=s=>{s=String(s||'');return /^(\/_blob\/|img\/|flags\/|logos\/|https:\/\/|data:image\/(png|jpe?g|webp);)/.test(s)?s:''};
+const isoDate=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+function applyCMS(){
+ const arts=BASE_ART.map(a=>({...a})),dir=BASE_DIR.map(f=>({...f})),opps=BASE_OPP.map(o=>({...o}));let set=JSON.parse(JSON.stringify(BASE_SET));
+ for(const v of Object.values(CMS)){if(!v||!v.data)continue;const d=v.data;
+  if(v.type==='settings'){set={...set,...d,tiers:Array.isArray(d.tiers)&&d.tiers.length?d.tiers:set.tiers};continue}
+  const tgt=v.type==='news'?arts:v.type==='call'?opps:v.type==='funder'?dir:null;if(!tgt||!d.id)continue;
+  const i=tgt.findIndex(x=>x.id===d.id);if(v.deleted){if(i>=0)tgt.splice(i,1);continue}
+  if(i>=0)tgt[i]={...tgt[i],...d};else tgt.push({...d})}
+ ARTS=arts;SET=set;DIR=dir;FB=Object.fromEntries([...SF,...DIR].map(f=>[f.id,f]));
+ OPP=opps.filter(o=>FB[o.fid]).map(o=>{const days=o.close?Math.round((new Date(o.close+'T00:00')-today)/864e5):o.days;return{...o,min:+o.min||0,max:+o.max||0,days,dl:addD(today,days),posted:o.posted??(110-days),feat:!!o.feat}});
+ OB=Object.fromEntries(OPP.map(o=>[o.id,o]));
+ const dn=$('#dirN');if(dn)dn.textContent=DIR.length;
+ renderNews();render();if(typeof updDetails==='function')updDetails();planTile();
+ if(mpOpen()&&mpId&&(mpKind==='o'?OB[mpId]:FB[mpId]))renderMP(true);
+}
+const lsCMS=()=>{try{return JSON.parse(localStorage.getItem('fundd-cms')||'{}')||{}}catch(e){return{}}};
+async function initCMS(){
+ try{DB=await window.claude?.use?.('db')}catch(e){DB=null}
+ if(!DB){CMSMODE='local';CMS=lsCMS();applyCMS();if(admOpen())admRender();return}
+ CMSMODE='db';
+ try{ASSETS=await window.claude.use('assets')}catch(e){ASSETS=null}
+ let timer=setTimeout(()=>{if(admOpen())admRender()},10000);
+ try{DB.collection('cms').onSnapshot(snap=>{clearTimeout(timer);const m={};(snap.docs||[]).forEach(d=>{const id=d.id||(d.ref&&d.ref.id);if(id)m[id]=d.data()});CMS=m;applyCMS();if(admOpen())admRender()},err=>{clearTimeout(timer);console.warn('cms',err)})}catch(e){CMSMODE='local';CMS=lsCMS();applyCMS()}
+}
+async function cmsSet(key,val){if(CMSMODE==='db'){await DB.doc('cms/'+key).set(val)}else{CMS[key]=val;localStorage.setItem('fundd-cms',JSON.stringify(CMS));applyCMS()}}
+async function cmsDrop(key){if(CMSMODE==='db'){await DB.doc('cms/'+key).delete()}else{delete CMS[key];localStorage.setItem('fundd-cms',JSON.stringify(CMS));applyCMS()}}
+
+/* ---------- top news carousel ---------- */
+let NI=0,ntimer,npaused=false;const nsl=$('#nslides');
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const newsList=()=>ARTS.filter(a=>a.feat!==false).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+function renderNews(){const L=newsList();
+ nsl.innerHTML=L.map((a,i)=>`<article class="nslide" aria-roledescription="slide" aria-label="${i+1} of ${L.length}"><img src="${esc(safeSrc(a.img))}" alt="" ${i?'loading="lazy"':''}><div class="nx"><span class="nc">${esc(a.cat||'News')}</span><h2>${esc(a.title)}</h2><p>${esc(a.sub||'')}</p><button class="rm" data-art="${esc(a.id)}">Read more ${ARROW}</button></div></article>`).join('')||'<article class="nslide"><div class="nx"><h2>No articles yet</h2><p>Add one in the admin.</p></div></article>';
+ $('#ndots').innerHTML=L.map((a,i)=>`<button data-ni="${i}" aria-label="Article ${i+1}" aria-current="${i===NI}"></button>`).join('');NI=Math.min(NI,Math.max(0,L.length-1))}
+function goNews(i){const n=newsList().length;if(!n)return;NI=(i+n)%n;nsl.scrollTo({left:NI*nsl.clientWidth,behavior:'smooth'});$('#ndots').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===NI))}
+{let st;nsl.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(nsl.scrollLeft/nsl.clientWidth);if(i!==NI){NI=i;$('#ndots').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===NI))}},70)},{passive:true})}
+$('#ndots').addEventListener('click',e=>{const b=e.target.closest('[data-ni]');if(b){goNews(+b.dataset.ni);ntick()}});
+$('#nPrev').onclick=()=>{goNews(NI-1);ntick()};$('#nNext').onclick=()=>{goNews(NI+1);ntick()};
+nsl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){goNews(NI+1);ntick()}if(e.key==='ArrowLeft'){goNews(NI-1);ntick()}});
+const newsEl=$('#news');newsEl.addEventListener('mouseenter',()=>npaused=true);newsEl.addEventListener('mouseleave',()=>npaused=false);
+newsEl.addEventListener('touchstart',()=>{npaused=true},{passive:true});newsEl.addEventListener('touchend',()=>setTimeout(()=>npaused=false,5000),{passive:true});
+let nVis=true;new IntersectionObserver(es=>{nVis=es[0].isIntersecting}).observe(newsEl);
+function ntick(){clearInterval(ntimer);ntimer=setInterval(()=>{if(!npaused&&nVis&&!document.hidden&&!$('#art').classList.contains('on'))goNews(NI+1)},6500)}ntick();
+
+/* ---------- article reader ---------- */
+const art=$('#art');let artId=null,artLast=null;
+function paras(t){return String(t||'').split(/\n\s*\n/).map(p=>p.trim()).filter(Boolean).map(p=>{if(p.startsWith('## ')){const [h,...r]=p.split('\n');return `<h3>${esc(h.slice(3))}</h3>`+(r.length?`<p>${esc(r.join('\n')).replace(/\n/g,'<br>')}</p>`:'')}return `<p>${esc(p).replace(/\n/g,'<br>')}</p>`}).join('')}
+function openArticle(id){const L=newsList().length?newsList():ARTS;const a=ARTS.find(x=>x.id===id);if(!a)return;if(!art.classList.contains('on'))artLast=document.activeElement;artId=id;
+ const words=(a.body||'').split(/\s+/).length,i=L.findIndex(x=>x.id===id),nx=L[(i+1)%L.length];
+ art.innerHTML=`<div class="ban"><img src="${esc(safeSrc(a.img))}" alt=""><div class="atb"><button id="artBack" aria-label="Back to menu">${I.back}</button><button id="artShot" aria-label="Save image">${mIco.share}</button></div></div>
+ <div class="acol"><div class="meta"><b>${esc(a.cat||'News')}</b><span>${a.date?fmtD(a.date+'T00:00'):''}</span><span>· ${Math.max(1,Math.round(words/200))} min read</span><span>· Sample article</span></div>
+ <h1 id="artT">${esc(a.title)}</h1><p class="lede">${esc(a.sub||'')}</p><div class="body">${paras(a.body)}</div>
+ ${nx&&nx.id!==id?`<button class="card2" style="background:var(--tag);color:var(--ink);margin-top:34px" data-art="${esc(nx.id)}"><span class="lg" style="width:64px;height:64px;border-radius:14px"><img src="${esc(safeSrc(nx.img))}" alt=""></span><span><span style="color:var(--mut);font-size:12.5px">Next article</span><b>${esc(nx.title)}</b></span></button>`:''}</div>
+ <div class="abar"><button id="artMenu">${I.back} <span class="lt">Back to </span>menu</button><button id="artSave">${mIco.share} Save image</button><button class="pri" data-art="${esc(nx?nx.id:id)}">Next article ${ARROW}</button></div>`;
+ if(!art.classList.contains('on')){art.classList.add('on');document.body.style.overflow='hidden'}art.scrollTop=0;setHash(id);setTimeout(()=>$('#artBack').focus({preventScroll:true}),50)}
+function closeArticle(){art.classList.remove('on');document.body.style.overflow='';artId=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}artLast?.focus?.()}
+art.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='artBack')return closeArticle();if(b.id==='artMenu'){closeArticle();return scrollTo({top:0,behavior:'smooth'})}if(b.id==='artSave'||b.id==='artShot')return articleShot();if(b.dataset.art)return openArticle(b.dataset.art)});
+art.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeArticle()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-art]');if(b&&!b.closest('#art'))openArticle(b.dataset.art)});
+async function articleShot(){const a=ARTS.find(x=>x.id===artId);if(!a)return;toast('Creating image…');try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#050505';x.fillRect(0,0,W,H);
+ try{const im=await loadImg(safeSrc(a.img));const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,Math.min(0,(H-h)*.25),w,h)}catch(e){}
+ let g=x.createLinearGradient(0,H*.3,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.45,'rgba(0,0,0,.72)');g.addColorStop(1,'rgba(0,0,0,.95)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const P=72;x.font='700 28px "Plus Jakarta Sans",sans-serif';const cat=(a.cat||'News').toUpperCase(),cw=x.measureText(cat).width+36;
+ x.font='800 74px "Plus Jakarta Sans",sans-serif';const lines=[];{let l='';for(const w of a.title.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W-2*P&&l){lines.push(l);l=w}else l=t}lines.push(l)}
+ const tl=lines.slice(0,4);x.font='400 34px "Plus Jakarta Sans",sans-serif';
+ const ext=(a.sub||String(a.body||'').split(/\n/)[0]||'');let eh=0;{const tmp=[];let l='';for(const w of ext.split(' ')){const t=l?l+' '+w:w;if(x.measureText(t).width>W-2*P&&l){tmp.push(l);l=w}else l=t}tmp.push(l);eh=Math.min(3,tmp.length)}
+ let y=H-210-eh*48-tl.length*80;
+ x.fillStyle='#FFCC2F';x.beginPath();x.roundRect?x.roundRect(P,y-44,cw,50,25):x.rect(P,y-44,cw,50);x.fill();x.fillStyle='#0E1A1C';x.font='700 28px "Plus Jakarta Sans",sans-serif';x.fillText(cat,P+18,y-9);y+=70;
+ x.fillStyle='#fff';x.font='800 74px "Plus Jakarta Sans",sans-serif';tl.forEach((l,i)=>x.fillText(i===3&&lines.length>4?l+'…':l,P,y+i*80));y+=tl.length*80;
+ x.fillStyle='#d8d8d8';x.font='400 34px "Plus Jakarta Sans",sans-serif';wrap(x,ext,P,y+6,W-2*P,48,3);
+ try{const lg=await loadImg('logo.png');const lw=230,lh=lw*lg.height/lg.width;x.drawImage(lg,(W-lw)/2,H-66-lh,lw,lh)}catch(e){}
+ x.fillStyle='rgba(255,255,255,.55)';x.font='500 22px "Plus Jakarta Sans",sans-serif';x.textAlign='center';x.fillText('Sample article · fundd*',W/2,H-34);x.textAlign='left';
+ c.toBlob(b=>{shotBlob=b;shotName='FUNDD '+a.title.replace(/[^A-Za-z0-9 ,-]/g,'').slice(0,60)+'.jpg';$('#shotImg').src=URL.createObjectURL(b);$('#shotWa').href='https://wa.me/?text='+encodeURIComponent(a.title+'\n'+(a.sub||'')+'\nRead on FUNDD*: '+shareURL(a.id));$('#shotNote').textContent='Saved images include the FUNDD* logo.';$('#shot').classList.add('on');$('#shotSave').focus()},'image/jpeg',.9)}
+
+/* ---------- pricing ---------- */
+const tierFeat=t=>String(t.feat||'').split('\n').map(s=>s.trim()).filter(Boolean);
+function tiersHTML(){return `<div class="ptiers">${SET.tiers.map(t=>`<div class="ptier${t.hot?' hot':''}">${t.hot?'<span class="tag2">Most popular</span>':''}<h4>${esc(t.name)}</h4><div class="pr">$${esc(t.price)}<small> / ${esc(t.per||'month')}</small></div><p class="note" style="margin-top:4px">${esc(t.blurb||'')}</p><ul>${tierFeat(t).map(f=>`<li>${esc(f)}</li>`).join('')}</ul><a href="https://wa.me/${WAN()}?text=${encodeURIComponent(`Hi FUNDD*, I'd like the ${t.name} plan ($${t.price}/${t.per||'month'}).`)}" target="_blank" rel="noopener">Choose ${esc(t.name)}</a></div>`).join('')}</div>`}
+VIEWS.pricing=()=>frame('Plans & pricing',`<h2 style="font-size:26px;margin-top:4px">Unlock the full FUNDD*</h2><p>You’re browsing as a guest. Pick a plan to save calls, build schedules and get deadline nudges. Plans are activated by the FUNDD* team on WhatsApp.</p>${tiersHTML()}<p class="note" style="margin-top:12px;text-align:center">Prices in USD. WhatsApp +${esc(WAN())}</p>`,`<button class="cta" id="pGuest" style="background:var(--tag);color:var(--ink)">Continue as guest</button>`);
+function planTile(){const t=document.querySelector('.h-plan');if(!t||!SET.tiers.length)return;t.dataset.go='pricing';t.querySelector('strong').textContent='From $'+Math.min(...SET.tiers.map(x=>+x.price||0));const tg=t.querySelector('.tiers');if(tg)tg.innerHTML=SET.tiers.map(x=>`<span><b>${esc(x.name)}</b> $${esc(x.price)}/${esc((x.per||'month').slice(0,2))}</span>`).join('')}
+document.addEventListener('click',e=>{if(e.target.closest('#pGuest')){try{sessionStorage.setItem('fundd-priced','1')}catch(x){}close()}});
+const isAdmin=()=>{try{return sessionStorage.getItem('fundd-admin')==='1'}catch(e){return false}};
+setTimeout(()=>{let seen=false;try{seen=sessionStorage.getItem('fundd-priced')==='1'}catch(e){}if(!seen&&!isAdmin()&&!panel.classList.contains('on')&&!mpOpen()&&!art.classList.contains('on')&&!location.hash)fresh('pricing')},2500);
+
+/* ---------- admin ---------- */
+const adm=$('#adm');let admCat='news',admSel=null,admQ='',admDelArm=false;const admOpen=()=>adm.classList.contains('on');
+const DEMO={u:'demo',p:'fundd2026'};
+const CATS=[['news','News & articles'],['gov','Ministries'],['emb','Embassies'],['bank','Banks'],['dfi','DFIs'],['inv','Investors'],['call','Funding calls'],['settings','Pricing & settings']];
+const FLD={news:[['title','Headline'],['sub','Subtext','area'],['cat','Category label'],['date','Date','date'],['img','Banner image','image'],['body','Article body (blank line between paragraphs; start a line with "## " for a subheading)','big'],['feat','Show in the top carousel','check']],
+ gov:[['n','Ministry name'],['lead','Minister'],['dep','Deputy minister(s)'],['ps','Permanent secretary'],['sum','Mandate','area'],['addr','Head office'],['ph','Phone'],['em','Email'],['web','Website'],['src','Source link'],['pic','Minister photo','image']],
+ emb:[['n','Country'],['iso','ISO country code (2 letters)'],['lead','Head of mission'],['sum','Funding & cooperation areas','area'],['addr','Address'],['ph','Phone'],['em','Email'],['web','Website'],['src','Source link'],['flag','Flag image','image']],
+ bank:[['n','Bank name'],['cat','Category'],['sum','SME & business funding focus','area'],['addr','Head office'],['ph','Phone'],['em','Email'],['web','Website'],['src','Source link'],['logo','Logo','image'],['st','Logo panel colour','color']],
+ inv:[['n','Firm or investor'],['lead','Key partners'],['veh','Funds / vehicles'],['stage','Sectors & stage'],['reg','Regions'],['sum','Description','area'],['web','Website'],['src','Source link'],['logo','Logo','image'],['st','Logo panel colour','color']],
+ call:[['title','Call title'],['fid','Funder','funder'],['sector','Sector','sector'],['inst','Instrument','inst'],['min','Minimum (USD)','number'],['max','Maximum (USD)','number'],['close','Closing date','date'],['feat','Featured','check']]};
+FLD.dfi=FLD.bank;
+const typeOf=c=>c==='news'?'news':c==='call'?'call':c==='settings'?'settings':'funder';
+const keyOf=(c,id)=>typeOf(c)+'--'+id;
+function itemsOf(c){if(c==='news')return ARTS;if(c==='call')return OPP;return DIR.filter(f=>f.cls===c)}
+function admLogin(){adm.innerHTML=`<div class="ah"><img src="logo.png" alt="fundd*"><b>Admin</b><button id="admX">Close</button></div><div style="overflow-y:auto;flex:1;padding:16px"><form class="login" id="admLoginF"><img src="logo.png" alt="" style="height:36px"><h2>Sign in to the back end</h2><p>Edit articles, funders, calls and pricing.</p><input id="admU" autocomplete="username" placeholder="Username" aria-label="Username"><input id="admP" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><div class="err" id="admErr" role="alert"></div><button class="go2">Sign in</button><div class="demo"><b>Demo login</b><br>Username: demo · Password: fundd2026<br><span style="color:var(--mut)">A demo gate only, not real security.</span></div></form></div>`;
+ $('#admLoginF').onsubmit=e=>{e.preventDefault();if($('#admU').value.trim()===DEMO.u&&$('#admP').value===DEMO.p){try{sessionStorage.setItem('fundd-admin','1')}catch(x){}admRender()}else $('#admErr').textContent='Wrong username or password.'};setTimeout(()=>$('#admU')?.focus(),50)}
+function openAdmin(){adm.classList.add('on');document.body.style.overflow='hidden';if(panel.classList.contains('on'))close();isAdmin()?admRender():admLogin()}
+function closeAdmin(){adm.classList.remove('on');document.body.style.overflow='';if(location.hash==='#admin')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function admRender(){if(!isAdmin())return admLogin();
+ const items=admCat==='settings'?[]:itemsOf(admCat).filter(x=>!admQ||JSON.stringify(x).toLowerCase().includes(admQ.toLowerCase()));
+ const thumb=x=>{const s=safeSrc(x.img||x.pic||x.flag||x.logo);return s?`<img src="${esc(s)}" alt="">`:esc(x.mark||mono(x.n||x.title||'?').slice(0,3))};
+ const mode=CMSMODE==='db'?`Changes save to the shared database. Everyone who opens this artifact sees them.${ASSETS?'':' Image uploads need edit access to this artifact.'}`:CMSMODE==='local'?'Saving on this device only (no shared database here). Use Export to copy your changes.':'Connecting to the database…';
+ adm.innerHTML=`<div class="ah"><img src="logo.png" alt="fundd*"><b>Admin</b><button id="admExp">Export</button><button id="admOut">Sign out</button><button id="admX">Close</button></div>
+ <div class="ab"><nav aria-label="Content types">${CATS.map(([k,l])=>`<button data-acat="${k}" aria-current="${k===admCat}">${l}<small>${k==='settings'?'':itemsOf(k).length}</small></button>`).join('')}<p class="stat" style="margin-top:14px">${esc(mode)}</p></nav>
+ ${admCat==='settings'?'<div class="al"><p class="stat">Pricing tiers, the WhatsApp number and the guest pop-up.</p></div>':`<div class="al"><div class="row2"><input id="admQ" type="search" placeholder="Search" value="${esc(admQ)}" aria-label="Search items"><button class="add" id="admAdd">+ Add</button></div>${items.map(x=>`<button class="it" data-aid="${esc(x.id)}" aria-current="${x.id===admSel}"><span class="th">${thumb(x)}</span><span><b>${esc(x.title||x.n||x.id)}</b><span>${esc(x.cat||x.lead||FB[x.fid]?.n||'')}</span>${CMS[keyOf(admCat,x.id)]?'<span class="ed"> · edited</span>':''}</span></button>`).join('')||'<p class="stat">Nothing here yet.</p>'}</div>`}
+ <div class="ae" id="admEd">${admEditor()}</div></div>`;
+ const q=$('#admQ');if(q){q.addEventListener('input',e=>{admQ=e.target.value;const p=q.selectionStart;admRender();const n=$('#admQ');n.focus();n.setSelectionRange(p,p)})}}
+function fieldHTML([k,l,t],v){const val=v[k]??'';
+ if(t==='check')return`<label class="ck2"><input type="checkbox" name="${k}" ${val===false?'':val?'checked':''}> ${l}</label>`;
+ if(t==='area'||t==='big')return`<label class="f">${l}<textarea name="${k}" class="${t==='big'?'big':''}">${esc(val)}</textarea></label>`;
+ if(t==='image')return`<label class="f">${l}<span class="imgf"><img src="${esc(safeSrc(val))}" alt="" id="prev-${k}"><span style="display:grid;gap:6px;flex:1"><input type="file" accept="image/png,image/jpeg,image/webp" data-imgfor="${k}"><input name="${k}" value="${esc(val)}" placeholder="Image path or https:// link"></span></span></label>`;
+ if(t==='funder')return`<label class="f">${l}<select name="${k}">${[...SF,...DIR].map(f=>`<option value="${esc(f.id)}" ${f.id===val?'selected':''}>${esc(fname(f))}${f.sample?' (sample)':''}</option>`).join('')}</select></label>`;
+ if(t==='sector')return`<label class="f">${l}<select name="${k}">${SECTORS.map(([s])=>`<option ${s===val?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`;
+ if(t==='inst')return`<label class="f">${l}<select name="${k}">${INSTR.map(s=>`<option ${s===val?'selected':''}>${s}</option>`).join('')}</select></label>`;
+ return`<label class="f">${l}<input name="${k}" type="${t==='date'?'date':t==='number'?'number':t==='color'?'color':'text'}" value="${esc(val)}"></label>`}
+function admEditor(){
+ if(admCat==='settings'){const s=SET;return`<form id="admF" data-kind="settings"><h3 style="margin:0">Pricing & settings</h3><label class="f">WhatsApp number (international, digits only)<input name="wa" value="${esc(s.wa)}"></label>${s.tiers.map((t,i)=>`<fieldset style="border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:10px"><legend style="font-weight:800;padding:0 6px">Tier ${i+1}</legend><label class="f">Name<input name="t${i}name" value="${esc(t.name)}"></label><label class="f">Price (USD)<input type="number" name="t${i}price" value="${esc(t.price)}"></label><label class="f">Billing period<input name="t${i}per" value="${esc(t.per||'month')}"></label><label class="f">Short description<input name="t${i}blurb" value="${esc(t.blurb||'')}"></label><label class="f">Features (one per line)<textarea name="t${i}feat">${esc(t.feat||'')}</textarea></label><label class="ck2"><input type="checkbox" name="t${i}hot" ${t.hot?'checked':''}> Highlight as most popular</label></fieldset>`).join('')}<div class="bar"><button class="pri">Save settings</button>${CMS['settings--site']?'<button type="button" id="admReset">Restore defaults</button>':''}</div></form>`}
+ const it=admSel==='__new'?{}:itemsOf(admCat).find(x=>x.id===admSel);if(!it)return'<p class="stat">Pick an item to edit, or press + Add.</p>';
+ const v={...it};if(admCat==='call'&&it.dl)v.close=isoDate(it.dl);if(admCat==='news'&&admSel==='__new'){v.feat=true;v.date=isoDate(today)}
+ if(admSel==='__new'&&FLD[admCat].some(f=>f[0]==='st'))v.st='#EEF6EA';
+ const edited=admSel!=='__new'&&CMS[keyOf(admCat,it.id)];const isBase=admSel!=='__new'&&(admCat==='news'?BASE_ART:admCat==='call'?BASE_OPP:BASE_DIR).some(x=>x.id===it.id);
+ return`<form id="admF" data-kind="${admCat}"><h3 style="margin:0">${admSel==='__new'?'New '+CATS.find(c=>c[0]===admCat)[1].toLowerCase().replace(/s$/,''):esc(it.title||it.n)}</h3>${FLD[admCat].map(f=>fieldHTML(f,v)).join('')}<div class="bar"><button class="pri">${admSel==='__new'?'Add item':'Save changes'}</button>${admSel!=='__new'?`<button type="button" id="admView">View in app</button>${edited&&isBase?'<button type="button" id="admReset">Restore original</button>':''}<button type="button" class="del" id="admDel">${admDelArm?'Press again to delete':'Delete'}</button>`:''}</div><p class="stat" id="admMsg" role="status"></p></form>`}
+async function fileToSrc(file){
+ const im=await loadImg(URL.createObjectURL(file));const max=CMSMODE==='db'?1600:900,s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+ if(CMSMODE==='db'){if(!ASSETS)throw new Error('Image uploads need edit access to this artifact. Paste an image link instead.');const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));const up=await ASSETS.upload(blob,{type:'image/jpeg'});return'/_blob/'+up.id}
+ return c.toDataURL('image/jpeg',.72)}
+adm.addEventListener('change',async e=>{const f=e.target.closest('[data-imgfor]');if(!f||!f.files[0])return;const k=f.dataset.imgfor,msg=$('#admMsg');try{if(msg)msg.textContent='Uploading image…';const src=await fileToSrc(f.files[0]);adm.querySelector(`[name="${k}"]`).value=src;$('#prev-'+k).src=src;if(msg)msg.textContent='Image ready. Save to keep it.'}catch(err){if(msg)msg.textContent=err.message||'Upload failed.'}});
+adm.addEventListener('submit',async e=>{if(e.target.id!=='admF')return;e.preventDefault();const F=e.target,fd=new FormData(F),msg=$('#admMsg');
+ try{if(F.dataset.kind==='settings'){const tiers=SET.tiers.map((t,i)=>({name:fd.get(`t${i}name`)||t.name,price:+fd.get(`t${i}price`)||0,per:fd.get(`t${i}per`)||'month',blurb:fd.get(`t${i}blurb`)||'',feat:fd.get(`t${i}feat`)||'',hot:!!fd.get(`t${i}hot`)}));
+   await cmsSet('settings--site',{type:'settings',data:{wa:String(fd.get('wa')||'').replace(/[^\d]/g,''),tiers},at:Date.now()});toast('Settings saved');return}
+  const c=admCat,isNew=admSel==='__new',id=isNew?(c==='news'?'n':c==='call'?'c':'x')+Date.now().toString(36):admSel;const d={id};
+  for(const [k,,t] of FLD[c]){if(t==='check')d[k]=!!fd.get(k);else if(t==='number')d[k]=+fd.get(k)||0;else d[k]=String(fd.get(k)??'').trim()}
+  if(!(d.title||d.n)){if(msg)msg.textContent='Add a name or title first.';return}
+  if(c==='call'&&!d.close){if(msg)msg.textContent='Add a closing date.';return}
+  if(!['news','call','settings'].includes(c))d.cls=c;
+  if(c==='emb'&&d.iso&&!d.flag)d.iso=d.iso.toLowerCase();
+  await cmsSet(keyOf(c,id),{type:typeOf(c),data:d,at:Date.now()});admSel=id;admDelArm=false;toast(isNew?'Added':'Saved');admRender()}
+ catch(err){if(msg)msg.textContent='Couldn’t save: '+(err&&err.message||'no permission to edit this artifact')}});
+adm.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='admX')return closeAdmin();
+ if(b.id==='admOut'){try{sessionStorage.removeItem('fundd-admin')}catch(x){}return admLogin()}
+ if(b.dataset.acat){admCat=b.dataset.acat;admSel=null;admQ='';admDelArm=false;return admRender()}
+ if(b.dataset.aid){admSel=b.dataset.aid;admDelArm=false;admRender();if(innerWidth<900)$('#admEd')?.scrollIntoView({behavior:'smooth'});return}
+ if(b.id==='admAdd'){admSel='__new';admDelArm=false;admRender();if(innerWidth<900)$('#admEd')?.scrollIntoView({behavior:'smooth'});return}
+ if(b.id==='admView'){const id=admSel,c=admCat;closeAdmin();return c==='news'?openArticle(id):openProfile(c==='call'?'o':'f',id)}
+ if(b.id==='admReset'){try{await cmsDrop(admCat==='settings'?'settings--site':keyOf(admCat,admSel));toast('Restored');if(CMSMODE==='db')admRender();else admRender()}catch(err){toast('Couldn’t restore')}return}
+ if(b.id==='admDel'){if(!admDelArm){admDelArm=true;b.textContent='Press again to delete';return}
+  try{await cmsSet(keyOf(admCat,admSel),{type:typeOf(admCat),data:{id:admSel},deleted:true,at:Date.now()});admSel=null;admDelArm=false;toast('Deleted');admRender()}catch(err){toast('Couldn’t delete')}return}
+ if(b.id==='admExp'){const txt=JSON.stringify(CMS,null,1);try{await navigator.clipboard.writeText(txt);toast('Changes copied as JSON')}catch(x){toast('Copy blocked')}}
+});
+adm.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeAdmin()}});
 /* ---------- 3-dot menu ---------- */
 const menu=$('#menu');let menuFor=null;
 function openMenu(btn,id){const o=OB[id];menuFor=id;menu.innerHTML=`<button role="menuitem" data-open="${id}">${I.eye} View scope</button><a role="menuitem" href="${waHref(o)}" target="_blank" rel="noopener">${I.wa.replace('<svg','<svg style="color:#1F9D55"')} Share via WhatsApp</a><button role="menuitem" data-save="${id}">${isSaved(id)?I.bmf:I.bm} ${isSaved(id)?'Remove bookmark':'Bookmark'}</button>`;
@@ -1054,16 +1447,16 @@ document.addEventListener('click',e=>{
  if(t.id==='pClose')return close();
  if(t.id==='pBack')return goBack();
  if(d.menu){e.stopPropagation();return menuFor===d.menu?closeMenu():openMenu(t,d.menu)}
- if(d.open){closeMenu();const p=inPanel(t);if(!p)stack=[],cur=null;if(cur)cur.tab=cur.tab;open('opp',d.open);cur.tab='scope';return paint()}
- if(d.funder){const ff=FB[d.funder];if(ff&&ff.cls==='gov'&&!ff.sample){if(panel.classList.contains('on'))close();return openMinistry(d.funder)}if(!inPanel(t)){stack=[];cur=null}return open('funder',d.funder)}
+ if(d.open){closeMenu();if(panel.classList.contains('on'))close();return openProfile('o',d.open,t)}
+ if(d.funder){if(t.closest('#mp')){return openProfile('f',d.funder,null)}if(panel.classList.contains('on'))close();return openProfile('f',d.funder,t)}
  if(d.dir){return fresh('dir',d.dir)}
- if(d.save){toggleSave(d.save);closeMenu();if(cur&&panel.classList.contains('on'))paint(true);return}
+ if(d.save){toggleSave(d.save);closeMenu();if(mpOpen())renderMP(true);else if(cur&&panel.classList.contains('on'))paint(true);return}
  if(d.follow){const on=!S.follow.includes(d.follow);S.follow=on?[...S.follow,d.follow]:S.follow.filter(x=>x!==d.follow);save();render();toast(on?'Following. You’ll see new calls first':'Unfollowed');return paint(true)}
  if(d.copy)return copy(shareURL(d.copy));
  if(d.copytext)return copy(d.copytext,'Email copied');
  if(d.tab){cur.tab=d.tab;return drawOpp(cur.a)}
- if(d.gen||d.reset){genList(d.gen||d.reset);cur.tab='app';return drawOpp(cur.a,true)}
- if(d.start){if(!S.lists[d.start])genList(d.start);cur.tab='app';drawOpp(cur.a);setTimeout(()=>{const h=[...$('#pb').querySelectorAll('h5')].find(x=>x.textContent==='Your schedule');h?.scrollIntoView({behavior:'smooth'})},50);return}
+ if(d.gen||d.reset){const id=d.gen||d.reset;genList(id);if(mpOpen()){mpTab=2;return renderMP(true)}cur.tab='app';return drawOpp(cur.a,true)}
+ if(d.start){if(!S.lists[d.start])genList(d.start);if(mpOpen()){mpTab=2;renderMP(true);return setTimeout(()=>$('#mpPan').scrollIntoView({behavior:'smooth'}),60)}cur.tab='app';drawOpp(cur.a);setTimeout(()=>{const h=[...$('#pb').querySelectorAll('h5')].find(x=>x.textContent==='Your schedule');h?.scrollIntoView({behavior:'smooth'})},50);return}
  if(d.done){const [id,i]=d.done.split('|');S.lists[id][+i].done=true;save();render();toast('Done. Nice work');return cur&&paint(true)}
  if(d.snooze){S.snooze[d.snooze.replace('|',':')]=addD(today,1).getTime();save();render();toast('Snoozed for 24 hours');return cur&&paint(true)}
  if(d.jump){closeMenu();if(panel.classList.contains('on'))close();return document.getElementById(d.jump)?.scrollIntoView({behavior:'smooth'})}
@@ -1079,6 +1472,7 @@ document.addEventListener('click',e=>{
  if(t.id==='showRes'){close();return $('#recent').scrollIntoView({behavior:'smooth'})}
  if(d.sector){FL.sec.clear();FL.sec.add(d.sector);render();close();toast(d.sector+' selected');return $('#recent').scrollIntoView({behavior:'smooth'})}
  if(d.go){const [g,arg]=d.go.split(':');
+  if(g==='admin')return openAdmin();
   if(g==='home'){close();return scrollTo({top:0,behavior:'smooth'})}
   if(g==='all'){close();return $('#recent').scrollIntoView({behavior:'smooth'})}
   if(g==='directory')return fresh('dir');
@@ -1086,30 +1480,30 @@ document.addEventListener('click',e=>{
   if(inPanel(t))return open(g);return fresh(g)}
 });
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
- if(d.task){S.lists[d.task][+d.i].done=t.checked;save();if(pct(S.lists[d.task])===100)toast('All tasks done. Ready to submit');drawOpp(d.task,true)}
+ if(d.task){S.lists[d.task][+d.i].done=t.checked;save();if(pct(S.lists[d.task])===100)toast('All tasks done. Ready to submit');reOpp(d.task)}
  if(d.elig){const k='e-'+d.elig;(S.lists[k]=S.lists[k]||[])[+d.i]=t.checked;save()}
  if(d.vault){S.vault[d.vault]=t.checked;save();paint(true)}
 });
-document.addEventListener('input',e=>{if(e.target.id==='hrs'){S.hrs=+e.target.value;save();const o=OB[cur.a];if(o){drawOpp(o.id,true);$('#hrs')?.focus()}}});
+document.addEventListener('input',e=>{if(e.target.id==='hrs'){S.hrs=+e.target.value;save();const id=mpOpen()&&mpKind==='o'?mpId:cur&&cur.a;if(OB[id]){reOpp(id);$('#hrs')?.focus()}}});
 back.onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menu.classList.contains('on'))return closeMenu();if(panel.classList.contains('on'))close()}
  if(e.key==='Tab'&&panel.classList.contains('on')){const f=[...panel.querySelectorAll('button,a,input')].filter(x=>x.offsetParent&&!x.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 document.addEventListener('keydown',e=>{const r=e.target.closest?.('.rail');if(!r)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*260,behavior:'smooth'})}});
 addEventListener('scroll',closeMenu,{passive:true});
-$('#navBtn').onclick=()=>toggleSide(true);
+$('#navBtn').onclick=()=>{navOn(true);if(innerWidth<900)setTimeout(()=>toggleSide(true),60)};
 $('#vaultBtn').onclick=()=>fresh('vault');
 $('#filterBtn').onclick=()=>fresh('filters');
 $('#getStarted').onclick=()=>fresh('onboard');
 $('#home').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
 $('#srch').onsubmit=e=>{e.preventDefault();$('#recent').scrollIntoView({behavior:'smooth'})};
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{FL.q=e.target.value.trim();render()},120)});
-$('#fnav').innerHTML=[['all','All calls'],['directory','Directory'],['saved','Saved'],['lists','Checklists'],['sectors','Sectors'],['about','About']].map(([k,t])=>`<button data-go="${k}">${t}</button>`).join('');
+$('#fnav').innerHTML=[['all','All calls'],['directory','Directory'],['saved','Saved'],['lists','Checklists'],['sectors','Sectors'],['about','About'],['pricing','Pricing'],['admin','Admin']].map(([k,t])=>`<button data-go="${k}">${t}</button>`).join('');
 function updVault(){const n=S.saved.length+realLists().length;$('#vaultN').hidden=!n;$('#vaultN').textContent=n}
 
 render();updVault();
-const fromHash=()=>{const h=location.hash.slice(1);if((cur&&cur.a===h)||mpId===h)return;if(OB[h])fresh('opp',h);else if(FB[h])FB[h].cls==='gov'&&!FB[h].sample?openMinistry(h):fresh('funder',h)};
+const fromHash=()=>{const h=location.hash.slice(1);if(h==='admin')return openAdmin();if(typeof ARTS!=='undefined'&&ARTS.some(a=>a.id===h)&&artId!==h)return openArticle(h);if(mpId===h)return;if(OB[h])openProfile('o',h);else if(FB[h])openProfile('f',h)};
 addEventListener('hashchange',fromHash);
-fetch('directory.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DIR=d;d.forEach(f=>FB[f.id]=f);$('#dirN').textContent=DIR.length;render();fromHash()}).catch(()=>{$('#funderSecs').innerHTML='<p class="wrap note" style="padding:20px 18px">The funder directory could not load. Refresh to try again.</p>';fromHash()});
+fetch('directory.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{BASE_DIR=d;applyCMS();fromHash()}).catch(()=>{$('#funderSecs').innerHTML='<p class="wrap note" style="padding:20px 18px">The funder directory could not load. Refresh to try again.</p>';applyCMS();fromHash()});initCMS();
 addEventListener('claude:export',e=>e.detail.setRows('#list',OPP.map(o=>({Title:o.title,Funder:FB[o.fid].n,Class:CLASSES[FB[o.fid].cls],Sector:o.sector,Instrument:o.inst,Ticket:range(o),Deadline:fmtD(o.dl),Saved:isSaved(o.id)?'Yes':'No',Note:'Sample call'}))));
 }
 </script>
