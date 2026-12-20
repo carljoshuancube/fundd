@@ -1292,16 +1292,46 @@ function applyCMS(){
  if(mpOpen()&&mpId&&(mpKind==='o'?OB[mpId]:FB[mpId]))renderMP(true);
 }
 const lsCMS=()=>{try{return JSON.parse(localStorage.getItem('fundd-cms')||'{}')||{}}catch(e){return{}}};
+/* ---------- Neon (shared database for the public site) ---------- */
+const NEON={auth:'https://ep-dawn-surf-bhnui577.neonauth.c-10.eu-central-1.aws.neon.tech/neondb/auth',api:'https://ep-dawn-surf-bhnui577.apirest.c-10.eu-central-1.aws.neon.tech/neondb/rest/v1'};
+let NADMIN=false,NUSER=null,NJWT={anon:null,user:null};
+const jwtExp=t=>{try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000}catch(e){return 0}};
+const fresh15=t=>t&&jwtExp(t)-Date.now()>60000;
+const nSess=()=>{try{return sessionStorage.getItem('fundd-nsess')||''}catch(e){return''}};
+async function nAuth(path,opt={}){const h=Object.assign({},opt.headers||{});const s=nSess();if(s)h.Authorization='Bearer '+s;if(opt.body)h['Content-Type']='application/json';
+ const r=await fetch(NEON.auth+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,credentials:'include'});
+ let j=null;try{j=await r.json()}catch(e){}return{r,j}}
+async function anonJwt(){if(fresh15(NJWT.anon))return NJWT.anon;
+ const r=await fetch(NEON.auth+'/token/anonymous',{credentials:'omit'});let j=null;try{j=await r.json()}catch(e){}
+ const t=r.headers.get('set-auth-jwt')||(j&&(j.token||j.access_token||j.jwt||j.data?.token));if(!t)throw new Error('No anonymous token');return NJWT.anon=t}
+async function userJwt(){if(fresh15(NJWT.user))return NJWT.user;
+ const {r,j}=await nAuth('/get-session');const t=r.headers.get('set-auth-jwt')||j?.session?.token&&String(j.session.token).split('.').length===3&&j.session.token||(j&&j.token&&String(j.token).split('.').length===3?j.token:null);
+ if(!j||!j.user){NUSER=null;NJWT.user=null;return null}NUSER=j.user;
+ if(!t){const tk=await nAuth('/token');const t2=tk.r.headers.get('set-auth-jwt')||tk.j?.token;if(t2)return NJWT.user=t2;return null}
+ return NJWT.user=t}
+async function nApi(path,opt={},asUser=false){const tok=asUser?await userJwt():await anonJwt();if(!tok)throw new Error('Please sign in again.');
+ const h=Object.assign({Authorization:'Bearer '+tok,Accept:'application/json'},opt.headers||{});if(opt.body)h['Content-Type']='application/json';
+ const r=await fetch(NEON.api+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined});
+ const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null}catch(e){}
+ if(!r.ok)throw new Error((j&&(j.message||j.hint))||('Database error '+r.status));return j}
+async function neonLoad(){const rows=await nApi('/cms?select=key,data,deleted');const m={};(rows||[]).forEach(x=>{m[x.key]=Object.assign({},x.data||{},x.deleted?{deleted:true}:{})});CMS=m;applyCMS();if(admOpen()&&!admSel)admRender()}
+async function neonCheckAdmin(){try{if(!await userJwt()){NADMIN=false;return false}NADMIN=!!(await nApi('/rpc/claim_admin',{method:'POST',body:{}},true))}catch(e){NADMIN=false}return NADMIN}
+async function neonSignIn(email,password,up){
+ const {r,j}=await nAuth(up?'/sign-up/email':'/sign-in/email',{method:'POST',body:up?{email,password,name:email.split('@')[0]}:{email,password}});
+ if(!r.ok)throw new Error((j&&(j.message||j.code))||'Sign-in failed');
+ const st=r.headers.get('set-auth-token')||j?.token;try{if(st&&String(st).split('.').length!==3)sessionStorage.setItem('fundd-nsess',st)}catch(e){}
+ NJWT.user=r.headers.get('set-auth-jwt')||null;return neonCheckAdmin()}
+async function neonSignOut(){try{await nAuth('/sign-out',{method:'POST',body:{}})}catch(e){}try{sessionStorage.removeItem('fundd-nsess')}catch(e){}NADMIN=false;NUSER=null;NJWT.user=null}
 async function initCMS(){
  try{DB=await window.claude?.use?.('db')}catch(e){DB=null}
- if(!DB){CMSMODE='local';CMS=lsCMS();applyCMS();if(admOpen())admRender();return}
+ if(!DB){CMSMODE='neon';try{await neonLoad();neonCheckAdmin().then(()=>{if(admOpen())admRender()});setInterval(()=>{if(!document.hidden&&!(admOpen()&&admSel))neonLoad().catch(()=>{})},60000)}catch(e){console.warn('neon',e);CMSMODE='local';CMS=lsCMS();applyCMS()}if(admOpen())admRender();return}
  CMSMODE='db';
  try{ASSETS=await window.claude.use('assets')}catch(e){ASSETS=null}
  let timer=setTimeout(()=>{if(admOpen())admRender()},10000);
  try{DB.collection('cms').onSnapshot(snap=>{clearTimeout(timer);const m={};(snap.docs||[]).forEach(d=>{const id=d.id||(d.ref&&d.ref.id);if(id)m[id]=d.data()});CMS=m;applyCMS();if(admOpen())admRender()},err=>{clearTimeout(timer);console.warn('cms',err)})}catch(e){CMSMODE='local';CMS=lsCMS();applyCMS()}
 }
-async function cmsSet(key,val){if(CMSMODE==='db'){await DB.doc('cms/'+key).set(val)}else{CMS[key]=val;localStorage.setItem('fundd-cms',JSON.stringify(CMS));applyCMS()}}
-async function cmsDrop(key){if(CMSMODE==='db'){await DB.doc('cms/'+key).delete()}else{delete CMS[key];localStorage.setItem('fundd-cms',JSON.stringify(CMS));applyCMS()}}
+async function cmsSet(key,val){if(CMSMODE==='neon'){await nApi('/cms?on_conflict=key',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:{key,type:val.type||key.split('--')[0],data:val,deleted:!!val.deleted}},true);CMS[key]=val;applyCMS()}else if(CMSMODE==='db'){await DB.doc('cms/'+key).set(val)}else{CMS[key]=val;localStorage.setItem('fundd-cms',JSON.stringify(CMS));applyCMS()}}
+async function cmsDrop(key){if(CMSMODE==='neon'){await nApi('/cms?key=eq.'+encodeURIComponent(key),{method:'DELETE',headers:{Prefer:'return=minimal'}},true);delete CMS[key];applyCMS()}else if(CMSMODE==='db'){await DB.doc('cms/'+key).delete()}else{delete CMS[key];localStorage.setItem('fundd-cms',JSON.stringify(CMS));applyCMS()}}
 
 /* ---------- top news carousel ---------- */
 let NI=0,ntimer,npaused=false;const nsl=$('#nslides');
@@ -1357,7 +1387,7 @@ function tiersHTML(){return `<div class="ptiers">${SET.tiers.map(t=>`<div class=
 VIEWS.pricing=()=>frame('Plans & pricing',`<h2 style="font-size:26px;margin-top:4px">Unlock the full FUNDD*</h2><p>You’re browsing as a guest. Pick a plan to save calls, build schedules and get deadline nudges. Plans are activated by the FUNDD* team on WhatsApp.</p>${tiersHTML()}<p class="note" style="margin-top:12px;text-align:center">Prices in USD. WhatsApp +${esc(WAN())}</p>`,`<button class="cta" id="pGuest" style="background:var(--tag);color:var(--ink)">Continue as guest</button>`);
 function planTile(){const t=document.querySelector('.h-plan');if(!t||!SET.tiers.length)return;t.dataset.go='pricing';t.querySelector('strong').textContent='From $'+Math.min(...SET.tiers.map(x=>+x.price||0));const tg=t.querySelector('.tiers');if(tg)tg.innerHTML=SET.tiers.map(x=>`<span><b>${esc(x.name)}</b> $${esc(x.price)}/${esc((x.per||'month').slice(0,2))}</span>`).join('')}
 document.addEventListener('click',e=>{if(e.target.closest('#pGuest')){try{sessionStorage.setItem('fundd-priced','1')}catch(x){}close()}});
-const isAdmin=()=>{try{return sessionStorage.getItem('fundd-admin')==='1'}catch(e){return false}};
+const isAdmin=()=>{if(CMSMODE==='neon')return NADMIN;try{return sessionStorage.getItem('fundd-admin')==='1'}catch(e){return false}};
 setTimeout(()=>{let seen=false;try{seen=sessionStorage.getItem('fundd-priced')==='1'}catch(e){}if(!seen&&!isAdmin()&&!panel.classList.contains('on')&&!mpOpen()&&!art.classList.contains('on')&&!location.hash)fresh('pricing')},2500);
 
 /* ---------- admin ---------- */
@@ -1374,14 +1404,22 @@ FLD.dfi=FLD.bank;
 const typeOf=c=>c==='news'?'news':c==='call'?'call':c==='settings'?'settings':'funder';
 const keyOf=(c,id)=>typeOf(c)+'--'+id;
 function itemsOf(c){if(c==='news')return ARTS;if(c==='call')return OPP;return DIR.filter(f=>f.cls===c)}
-function admLogin(){adm.innerHTML=`<div class="ah"><img src="logo.png" alt="fundd*"><b>Admin</b><button id="admX">Close</button></div><div style="overflow-y:auto;flex:1;padding:16px"><form class="login" id="admLoginF"><img src="logo.png" alt="" style="height:36px"><h2>Sign in to the back end</h2><p>Edit articles, funders, calls and pricing.</p><input id="admU" autocomplete="username" placeholder="Username" aria-label="Username"><input id="admP" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><div class="err" id="admErr" role="alert"></div><button class="go2">Sign in</button><div class="demo"><b>Demo login</b><br>Username: demo · Password: fundd2026<br><span style="color:var(--mut)">A demo gate only, not real security.</span></div></form></div>`;
+function admLogin(){if(CMSMODE==='neon')return neonLogin();adm.innerHTML=`<div class="ah"><img src="logo.png" alt="fundd*"><b>Admin</b><button id="admX">Close</button></div><div style="overflow-y:auto;flex:1;padding:16px"><form class="login" id="admLoginF"><img src="logo.png" alt="" style="height:36px"><h2>Sign in to the back end</h2><p>Edit articles, funders, calls and pricing.</p><input id="admU" autocomplete="username" placeholder="Username" aria-label="Username"><input id="admP" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password"><div class="err" id="admErr" role="alert"></div><button class="go2">Sign in</button><div class="demo"><b>Demo login</b><br>Username: demo · Password: fundd2026<br><span style="color:var(--mut)">A demo gate only, not real security.</span></div></form></div>`;
  $('#admLoginF').onsubmit=e=>{e.preventDefault();if($('#admU').value.trim()===DEMO.u&&$('#admP').value===DEMO.p){try{sessionStorage.setItem('fundd-admin','1')}catch(x){}admRender()}else $('#admErr').textContent='Wrong username or password.'};setTimeout(()=>$('#admU')?.focus(),50)}
+let nUp=false;
+function neonLogin(){const signed=NUSER&&!NADMIN;adm.innerHTML=`<div class="ah"><img src="logo.png" alt="fundd*"><b>Admin</b><button id="admX">Close</button></div><div style="overflow-y:auto;flex:1;padding:16px"><form class="login" id="admLoginF"><img src="logo.png" alt="" style="height:36px"><h2>${nUp?'Create the admin account':'Sign in to the back end'}</h2>${signed?`<p>You're signed in as <b>${esc(NUSER.email||'')}</b>, but this account isn't an admin. Ask the owner to add it, or sign out and use the admin account.</p><button type="button" class="go2" id="nOut">Sign out</button>`:`<p>${nUp?'The first account created becomes the admin. Later sign-ups can\'t edit.':'Edit articles, funders, calls and pricing. Changes save to the shared database for everyone.'}</p><input id="admU" type="email" autocomplete="username" placeholder="Email" aria-label="Email" required><input id="admP" type="password" autocomplete="${nUp?'new-password':'current-password'}" placeholder="Password${nUp?' (8+ characters)':''}" aria-label="Password" minlength="8" required><div class="err" id="admErr" role="alert"></div><button class="go2" id="nGo">${nUp?'Create account':'Sign in'}</button><div class="demo"><button type="button" id="nSwap" style="font-weight:700;text-decoration:underline">${nUp?'I already have an account':'First time? Create the admin account'}</button></div>`}</form></div>`;
+ const out=$('#nOut');if(out){out.onclick=async()=>{await neonSignOut();neonLogin()};return}
+ $('#nSwap').onclick=()=>{nUp=!nUp;neonLogin()};
+ $('#admLoginF').onsubmit=async e=>{e.preventDefault();const b=$('#nGo');b.disabled=true;b.textContent='Please wait…';$('#admErr').textContent='';
+  try{const ok=await neonSignIn($('#admU').value.trim(),$('#admP').value,nUp);if(ok){nUp=false;admRender()}else neonLogin()}
+  catch(err){$('#admErr').textContent=/fetch|network/i.test(err.message)?'Couldn\'t reach the sign-in service. Check your connection, or allow third-party cookies for this site.':err.message;b.disabled=false;b.textContent=nUp?'Create account':'Sign in'}};
+ setTimeout(()=>$('#admU')?.focus(),50)}
 function openAdmin(){adm.classList.add('on');document.body.style.overflow='hidden';if(panel.classList.contains('on'))close();isAdmin()?admRender():admLogin()}
 function closeAdmin(){adm.classList.remove('on');document.body.style.overflow='';if(location.hash==='#admin')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function admRender(){if(!isAdmin())return admLogin();
  const items=admCat==='settings'?[]:itemsOf(admCat).filter(x=>!admQ||JSON.stringify(x).toLowerCase().includes(admQ.toLowerCase()));
  const thumb=x=>{const s=safeSrc(x.img||x.pic||x.flag||x.logo);return s?`<img src="${esc(s)}" alt="">`:esc(x.mark||mono(x.n||x.title||'?').slice(0,3))};
- const mode=CMSMODE==='db'?`Changes save to the shared database. Everyone who opens this artifact sees them.${ASSETS?'':' Image uploads need edit access to this artifact.'}`:CMSMODE==='local'?'Saving on this device only (no shared database here). Use Export to copy your changes.':'Connecting to the database…';
+ const mode=CMSMODE==='neon'?`Changes save to the shared Neon database. Everyone who opens the site sees them. Signed in as ${esc(NUSER?.email||'admin')}.`:CMSMODE==='db'?`Changes save to the shared database. Everyone who opens this artifact sees them.${ASSETS?'':' Image uploads need edit access to this artifact.'}`:CMSMODE==='local'?'Saving on this device only (no shared database here). Use Export to copy your changes.':'Connecting to the database…';
  adm.innerHTML=`<div class="ah"><img src="logo.png" alt="fundd*"><b>Admin</b><button id="admExp">Export</button><button id="admOut">Sign out</button><button id="admX">Close</button></div>
  <div class="ab"><nav aria-label="Content types">${CATS.map(([k,l])=>`<button data-acat="${k}" aria-current="${k===admCat}">${l}<small>${k==='settings'?'':itemsOf(k).length}</small></button>`).join('')}<p class="stat" style="margin-top:14px">${esc(mode)}</p></nav>
  ${admCat==='settings'?'<div class="al"><p class="stat">Pricing tiers, the WhatsApp number and the guest pop-up.</p></div>':`<div class="al"><div class="row2"><input id="admQ" type="search" placeholder="Search" value="${esc(admQ)}" aria-label="Search items"><button class="add" id="admAdd">+ Add</button></div>${items.map(x=>`<button class="it" data-aid="${esc(x.id)}" aria-current="${x.id===admSel}"><span class="th">${thumb(x)}</span><span><b>${esc(x.title||x.n||x.id)}</b><span>${esc(x.cat||x.lead||FB[x.fid]?.n||'')}</span>${CMS[keyOf(admCat,x.id)]?'<span class="ed"> · edited</span>':''}</span></button>`).join('')||'<p class="stat">Nothing here yet.</p>'}</div>`}
@@ -1420,7 +1458,7 @@ adm.addEventListener('submit',async e=>{if(e.target.id!=='admF')return;e.prevent
  catch(err){if(msg)msg.textContent='Couldn’t save: '+(err&&err.message||'no permission to edit this artifact')}});
 adm.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='admX')return closeAdmin();
- if(b.id==='admOut'){try{sessionStorage.removeItem('fundd-admin')}catch(x){}return admLogin()}
+ if(b.id==='admOut'){if(CMSMODE==='neon'){await neonSignOut()}try{sessionStorage.removeItem('fundd-admin')}catch(x){}return admLogin()}
  if(b.dataset.acat){admCat=b.dataset.acat;admSel=null;admQ='';admDelArm=false;return admRender()}
  if(b.dataset.aid){admSel=b.dataset.aid;admDelArm=false;admRender();if(innerWidth<900)$('#admEd')?.scrollIntoView({behavior:'smooth'});return}
  if(b.id==='admAdd'){admSel='__new';admDelArm=false;admRender();if(innerWidth<900)$('#admEd')?.scrollIntoView({behavior:'smooth'});return}
