@@ -46,6 +46,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .si.out{color:var(--sout)}
 .sback{position:fixed;inset:0;z-index:44;background:rgba(14,26,28,.32);opacity:0;pointer-events:none;transition:opacity .3s}
 
+
+/* intro video */
+.intro{position:fixed;inset:0;z-index:200;background:#0f2a2d;display:grid;place-items:center;overflow:hidden;transition:opacity .6s ease,transform .7s cubic-bezier(.65,0,.25,1)}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(min-aspect-ratio:4/5){.intro video{object-fit:contain}.intro{background:radial-gradient(120% 90% at 50% 40%,#36818A 0%,#0f2a2d 70%)}}
+.intro .ishade{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);pointer-events:none}
+.ienter{position:absolute;left:50%;bottom:calc(32px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);opacity:0;display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 30px;border-radius:9999px;background:#FFCC2F;color:#111;font:800 17px/1 "Plus Jakarta Sans",sans-serif;box-shadow:0 14px 36px rgba(0,0,0,.35);transition:opacity .5s ease .2s,transform .5s cubic-bezier(.2,.8,.2,1) .2s,background .2s;white-space:nowrap}
+.ienter svg{width:20px;height:20px;transition:transform .25s}
+.ienter:hover svg{transform:translateX(4px)}
+.ienter:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.intro.ready .ienter{opacity:1;transform:translateX(-50%)}
+.intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+html.intro-on body{overflow:hidden}
+@media(prefers-reduced-motion:reduce){.intro,.ienter{transition:opacity .2s!important;transform:translateX(-50%)!important}}
 /* menu toggles between a small icon and the full rail */
 .sfab{position:fixed;z-index:46;left:14px;top:10px;width:44px;height:44px;border-radius:50%;background:var(--sb);color:var(--sfg);box-shadow:0 12px 30px rgba(14,26,28,.22);display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s,box-shadow .2s;--fy:0px}
 .sfab:hover{box-shadow:0 14px 34px rgba(14,26,28,.3)}
@@ -114,6 +128,12 @@ html.navon .side>:nth-child(2){transition-delay:.06s}html.navon .side>:nth-child
 .cal .d b{display:block;font-size:14.5px}.cal .d span{font-size:13px;color:var(--mut)}
 .cal .d.t2 time{background:var(--sun);color:#0E1A1C}
 </style>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Welcome to FUNDD*">
+  <video id="introV" src="img/intro.mp4" poster="img/intro-poster.jpg" muted playsinline autoplay loop preload="auto" aria-hidden="true"></video>
+  <div class="ishade"></div>
+  <button class="ienter" id="introGo">Enter website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>
+<script>try{if(sessionStorage.getItem('fundd-intro')==='1'||/^#(admin|a\d)/.test(location.hash)||/[?&]reset=1/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){}</script>
 <aside class="side" id="side" aria-label="Main navigation">
   <button class="sclose" id="sclose" aria-label="Hide menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="stog" id="stog" aria-label="Expand menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -1390,7 +1410,12 @@ VIEWS.pricing=()=>frame('Plans & pricing',`<h2 style="font-size:26px;margin-top:
 function planTile(){const t=document.querySelector('.h-plan');if(!t||!SET.tiers.length)return;t.dataset.go='pricing';t.querySelector('strong').textContent='From $'+Math.min(...SET.tiers.map(x=>+x.price||0));const tg=t.querySelector('.tiers');if(tg)tg.innerHTML=SET.tiers.map(x=>`<span><b>${esc(x.name)}</b> $${esc(x.price)}/${esc((x.per||'month').slice(0,2))}</span>`).join('')}
 document.addEventListener('click',e=>{if(e.target.closest('#pGuest')){try{sessionStorage.setItem('fundd-priced','1')}catch(x){}close()}});
 const isAdmin=()=>{if(CMSMODE==='neon')return NADMIN;try{return sessionStorage.getItem('fundd-admin')==='1'}catch(e){return false}};
-setTimeout(()=>{let seen=false;try{seen=sessionStorage.getItem('fundd-priced')==='1'}catch(e){}if(!seen&&!isAdmin()&&!panel.classList.contains('on')&&!mpOpen()&&!art.classList.contains('on')&&!location.hash)fresh('pricing')},2500);
+function schedulePricing(){setTimeout(()=>{let seen=false;try{seen=sessionStorage.getItem('fundd-priced')==='1'}catch(e){}if(!seen&&!isAdmin()&&!panel.classList.contains('on')&&!mpOpen()&&!art.classList.contains('on')&&!location.hash)fresh('pricing')},2500)}
+(function(){const el=document.getElementById('intro');if(!el)return schedulePricing();const v=document.getElementById('introV'),go=document.getElementById('introGo');
+ const ready=()=>el.classList.add('ready');setTimeout(ready,1200);v.addEventListener('ended',ready);v.addEventListener('error',ready);
+ const p=v.play&&v.play();if(p&&p.catch)p.catch(ready);
+ const leave=()=>{if(el.classList.contains('out'))return;el.classList.add('out');document.documentElement.classList.remove('intro-on');try{sessionStorage.setItem('fundd-intro','1')}catch(e){}setTimeout(()=>{el.remove();schedulePricing()},700)};
+ go.onclick=leave;addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('intro'))leave()});setTimeout(()=>go.focus({preventScroll:true}),1300)})();
 
 /* ---------- admin ---------- */
 const adm=$('#adm');let admCat='news',admSel=null,admQ='',admDelArm=false;const admOpen=()=>adm.classList.contains('on');
