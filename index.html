@@ -47,6 +47,136 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .sback{position:fixed;inset:0;z-index:44;background:rgba(14,26,28,.32);opacity:0;pointer-events:none;transition:opacity .3s}
 
 
+
+/* ---------- full calendar ---------- */
+.calx{position:fixed;inset:0;z-index:74;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(24px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.calx.on{opacity:1;pointer-events:auto;transform:none}
+.calx .ch{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;max-width:760px;width:100%;margin:0 auto}
+.calx .ch .ib2{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);flex:none}
+.calx .ch .ib2 svg{width:20px;height:20px}
+.calx .ch .ttl{flex:1;min-width:0}
+.calx .ch .ttl small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.calx .ch .ttl button{font:800 22px/1.2 "Plus Jakarta Sans",sans-serif;color:var(--ink);display:inline-flex;align-items:center;gap:6px;padding:0;letter-spacing:-.3px}
+.calx .ch .ttl button svg{width:18px;height:18px;color:#36818A}
+.calx .ch .add2{background:#FFCC2F;border-color:#FFCC2F;color:#111}
+.calx .seg{display:flex;gap:4px;margin:6px auto 4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);width:min(360px,calc(100% - 32px))}
+.calx .seg button{flex:1;height:38px;border-radius:999px;font:700 14px/1 "Plus Jakarta Sans",sans-serif;color:var(--mut)}
+.calx .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.calx .cb{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px calc(28px + env(safe-area-inset-bottom))}
+.calx .cw{max-width:760px;margin:0 auto}
+.calx .mnav{display:flex;align-items:center;justify-content:space-between;margin:6px 0 4px}
+.calx .mnav b{font-size:15px}
+.calx .mnav span{display:flex;gap:6px}
+.calx .mnav button,.calx .wk .wa{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.calx .mnav button svg,.calx .wk .wa svg{width:18px;height:18px}
+/* month grid */
+.calx .mg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;margin-top:6px}
+.calx .mg .wd{text-align:center;font-size:12.5px;font-weight:600;color:var(--mut);padding:6px 0 8px}
+.calx .mg .wd.sun{color:#E5484D}
+.calx .md{position:relative;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;border-radius:14px;font:600 16px/1 "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.calx .md.sun{color:#E5484D}
+.calx .md.out{visibility:hidden}
+.calx .md .n{width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+.calx .md.today .n{box-shadow:inset 0 0 0 2px #36818A;color:#36818A}
+.calx .md.sel .n{background:var(--ink);color:var(--bg);box-shadow:none}
+.calx .md .dots{display:flex;gap:3px;margin-top:3px;height:6px}
+.calx .md .dots i{width:6px;height:6px;border-radius:50%}
+.calx .md:hover:not(.sel) .n{background:var(--line)}
+/* key */
+.calx .key{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 2px;font-size:12.5px;color:var(--mut)}
+.calx .key span{display:inline-flex;align-items:center;gap:6px}
+.calx .key i{width:9px;height:9px;border-radius:50%}
+/* day heading */
+.calx .dh{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
+.calx .dh h3{margin:0;font-size:17px;font-weight:700}
+.calx .dh h3 small{font-weight:600;color:var(--mut)}
+.calx .dh button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:600 13.5px/1 "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+/* compact row (month list) */
+.calx .er{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;color:var(--ink)}
+.calx .er .ei{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;font:800 12px/1 "Plus Jakarta Sans",sans-serif;color:#10282b}
+.calx .er .ei svg{width:22px;height:22px}
+.calx .er span.tx{flex:1;min-width:0}
+.calx .er b{display:block;font-size:15px;line-height:1.3}
+.calx .er em{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:2px}
+.calx .er .chev{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);flex:none}
+.calx .er .chev svg{width:16px;height:16px}
+.calx .er.done b{text-decoration:line-through;opacity:.6}
+/* empty card */
+.calx .empty{display:flex;align-items:center;gap:14px;padding:18px;border-radius:22px;background:linear-gradient(120deg,#E7F3F1,#FFF4CF);color:#10282b;margin-bottom:10px}
+.calx .empty img{width:64px;height:64px;flex:none}
+.calx .empty b{display:block;font-size:16px}
+.calx .empty p{margin:4px 0 10px;font-size:13.5px;color:#3d5457}
+.calx .empty button{height:36px;padding:0 14px;border-radius:999px;background:#10282b;color:#fff;font:700 13px/1 "Plus Jakarta Sans",sans-serif;display:inline-flex;align-items:center;gap:6px}
+.calx .sug{padding:16px;border-radius:22px;border:1.5px dashed #36818A;margin:10px 0}
+.calx .sug b{display:block;font-size:15px}
+.calx .sug p{margin:4px 0 10px;color:var(--mut);font-size:13.5px}
+.calx .sug .row2{display:flex;flex-wrap:wrap;gap:8px}
+.calx .sug button{height:36px;padding:0 14px;border-radius:999px;font:700 13px/1 "Plus Jakarta Sans",sans-serif;background:#36818A;color:#fff}
+.calx .sug button.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+/* week pills */
+.calx .wk{display:flex;align-items:center;gap:6px;margin:8px 0 6px}
+.calx .pills{flex:1;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:center}
+.calx .pill{position:relative;height:74px;border-radius:999px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink);transition:height .25s,background .2s}
+.calx .pill b{font:800 19px/1 "Plus Jakarta Sans",sans-serif}
+.calx .pill small{font-size:12px;color:var(--mut);font-weight:600}
+.calx .pill.sel{height:92px;background:#FFCC2F;border-color:#FFCC2F;color:#111}
+.calx .pill.sel small{color:#4a3c00}
+.calx .pill.today:not(.sel){border-color:#36818A;border-width:2px}
+.calx .pill i{position:absolute;bottom:9px;width:6px;height:6px;border-radius:50%;background:#36818A}
+.calx .pill.sel i{background:#111}
+.calx .wday{margin:14px 0 6px;display:flex;align-items:baseline;gap:8px}
+.calx .wday h4{margin:0;font-size:15px}
+.calx .wday small{color:var(--mut);font-weight:600}
+.calx .wday.today h4{color:#36818A}
+.calx .free{color:var(--mut);font-size:13.5px;padding:4px 0 6px}
+/* day timeline cards (status tab + diamond) */
+.calx .tl{display:grid;grid-template-columns:62px 1fr;gap:0 12px;margin-top:10px}
+.calx .tm{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:16px 0;color:var(--mut);font:600 14px/1 "Plus Jakarta Sans",sans-serif}
+.calx .tm i{flex:1;width:0;border-left:2px dashed var(--line);margin:8px 0 8px 14px}
+.calx .tc{padding:12px 0;border-bottom:1.5px dashed var(--line)}
+.calx .tk{position:relative;padding-top:38px;color:#10282b}
+.calx .tk .tab{position:absolute;top:0;left:0;height:46px;padding:0 22px;border-radius:22px 22px 0 0;display:flex;align-items:center;font:700 13.5px/1 "Plus Jakarta Sans",sans-serif;padding-bottom:8px}
+.calx .tk .tab::after{content:"";position:absolute;right:-22px;bottom:0;width:22px;height:22px;background:inherit;-webkit-mask:radial-gradient(circle at 100% 0,transparent 21px,#000 22px);mask:radial-gradient(circle at 100% 0,transparent 21px,#000 22px)}
+.calx .tk .meta{position:absolute;top:2px;right:4px;left:calc(var(--tw,120px) + 34px);display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.calx .tk .who{display:flex}
+.calx .tk .who span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:800 10.5px/1 "Plus Jakarta Sans",sans-serif;border:2.5px solid var(--bg);margin-left:-8px;background:#36818A;color:#fff;overflow:hidden}
+.calx .tk .who span:first-child{margin-left:0}
+.calx .tk .who span img{width:100%;height:100%;object-fit:contain;background:#fff}
+.calx .tk .who .plus{background:var(--card);color:var(--ink);font-size:16px}
+.calx .tk .pg{display:flex;align-items:center;gap:8px;font:700 13px/1 "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.calx .tk .pg u{display:block;width:54px;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.calx .tk .pg u b{display:block;height:100%;background:#36818A;border-radius:5px}
+.calx .tk .body{position:relative;display:flex;align-items:center;gap:16px;padding:16px 16px 16px 18px;border-radius:0 24px 24px 24px;min-height:92px;text-align:left;width:100%;color:#10282b}
+.calx .tk .dia{width:52px;height:52px;flex:none;display:grid;place-items:center;transform:rotate(45deg);border-radius:14px;background:#10282b}
+.calx .tk .dia svg{width:24px;height:24px;transform:rotate(-45deg);color:var(--c)}
+.calx .tk .body .tx{flex:1;min-width:0;padding:0;background:none;border:0}@media(max-width:480px){.calx .tl{grid-template-columns:54px 1fr;gap:0 8px}.calx .tk .dia{width:44px;height:44px;border-radius:12px}.calx .tk .body{gap:14px;padding:14px 12px 14px 16px}.calx .tk .body b{font-size:15px}.calx .tk .ck2{width:36px;height:36px}.calx .tm{font-size:12.5px}}
+.calx .tk .body b{display:block;font-size:17px;line-height:1.25;letter-spacing:-.2px}
+.calx .tk .body em{display:block;font-style:normal;font-size:13.5px;margin-top:4px;opacity:.78}
+.calx .tk .ck2{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid rgba(16,40,43,.45);color:#10282b}
+.calx .tk .ck2 svg{width:20px;height:20px;opacity:0}
+.calx .tk.done .ck2{background:#10282b;border-color:#10282b;color:var(--c)}
+.calx .tk.done .ck2 svg{opacity:1}
+.calx .tk.done .body b{text-decoration:line-through;opacity:.7}
+/* add sheet */
+.calx .sheet{position:absolute;inset:0;background:rgba(10,20,22,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.calx .sheet.on{opacity:1;pointer-events:auto}
+.calx .sheet form{width:min(560px,100%);max-height:88dvh;overflow-y:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.calx .sheet.on form{transform:none}
+.calx .sheet h3{margin:0 0 12px;font-size:19px}
+.calx .sheet label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 6px}
+.calx .sheet input,.calx .sheet select,.calx .sheet textarea{width:100%;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:500 15px/1.3 "Plus Jakarta Sans",sans-serif}
+.calx .sheet textarea{height:76px;padding:12px 14px;resize:vertical}
+.calx .sheet .tpl{display:flex;flex-wrap:wrap;gap:6px}
+.calx .sheet .tpl button{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px/1 "Plus Jakarta Sans",sans-serif}
+.calx .sheet .tpl button[aria-pressed="true"]{background:#36818A;border-color:#36818A;color:#fff}
+.calx .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calx .sheet .acts{display:flex;gap:8px;margin-top:18px}
+.calx .sheet .acts button{flex:1;height:50px;border-radius:999px;font:700 15px/1 "Plus Jakarta Sans",sans-serif;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.calx .sheet .acts .pri2{background:#36818A;border-color:#36818A;color:#fff}
+.calx .sheet .acts .del{flex:0 0 auto;padding:0 18px;color:#E5484D}
+@media(min-width:900px){.calx .pill{height:84px}.calx .pill.sel{height:100px}.calx .md{height:64px}}
+@media(prefers-reduced-motion:reduce){.calx,.calx .pill,.calx .sheet form{transition:none}}
+
 /* intro video */
 .intro{position:fixed;inset:0;z-index:200;background:#0f2a2d;display:grid;place-items:center;overflow:hidden;transition:opacity .6s ease,transform .7s cubic-bezier(.65,0,.25,1)}
 .intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -133,7 +263,7 @@ html.navon .side>:nth-child(2){transition-delay:.06s}html.navon .side>:nth-child
   <div class="ishade"></div>
   <button class="ienter" id="introGo">Enter website <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </div>
-<script>try{if(sessionStorage.getItem('fundd-intro')==='1'||/^#(admin|a\d)/.test(location.hash)||/[?&]reset=1/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('fundd-intro')==='1'||/^#(admin|calendar|a\d)/.test(location.hash)||/[?&]reset=1/.test(location.search))document.getElementById('intro').remove();else document.documentElement.classList.add('intro-on')}catch(e){}</script>
 <aside class="side" id="side" aria-label="Main navigation">
   <button class="sclose" id="sclose" aria-label="Hide menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <button class="stog" id="stog" aria-label="Expand menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
@@ -625,6 +755,7 @@ footer nav button:hover{background:var(--card)}
 .ptier.hot a{background:var(--solid);color:var(--onsolid)}
 </style>
 <div class="art" id="art" role="dialog" aria-modal="true" aria-labelledby="artT"></div>
+<div class="calx" id="calx" role="dialog" aria-modal="true" aria-label="Calendar"></div>
 <div class="adm" id="adm" role="dialog" aria-modal="true" aria-label="FUNDD admin"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -960,7 +1091,7 @@ $('#skip').onclick=()=>$('#discover').scrollIntoView({behavior:'smooth'});
 /* ---------- drawer ---------- */
 const panel=$('#panel'),back=$('#back');let stack=[],cur=null,lastFocus=null;
 const headBtn=(id,ic,label,cls='ib')=>`<button class="${cls}" id="${id}" aria-label="${label}">${ic}</button>`;
-function open(v,a){if(!panel.classList.contains('on'))lastFocus=document.activeElement;if(cur)stack.push(cur);cur={v,a};paint();show()}
+function open(v,a){if(v==='calendar')return openCal();if(!panel.classList.contains('on'))lastFocus=document.activeElement;if(cur)stack.push(cur);cur={v,a};paint();show()}
 const fresh=(v,a)=>{stack=[];cur=null;open(v,a)};
 function show(){panel.classList.add('on');back.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>panel.querySelector('.ph button')?.focus(),60)}
 function close(){setNav(null);panel.classList.remove('on');back.classList.remove('on');document.body.style.overflow='';stack=[];cur=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.()}
@@ -1504,6 +1635,128 @@ adm.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)
  if(b.id==='admExp'){const txt=JSON.stringify(CMS,null,1);try{await navigator.clipboard.writeText(txt);toast('Changes copied as JSON')}catch(x){toast('Copy blocked')}}
 });
 adm.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeAdmin()}});
+
+/* ---------- full calendar: month, week and day ---------- */
+const calx=document.getElementById('calx');
+const CAL={v:'month',sel:new Date(today),sheet:null};
+S.ptasks=Array.isArray(S.ptasks)?S.ptasks:[];
+const dOnly=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const dKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const fromKey=k=>{const [y,m,d]=String(k).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const sameD=(a,b)=>dKey(a)===dKey(b);
+const hm=m=>{const h=Math.floor(m/60),mi=m%60,ap=h>=12?'pm':'am',h12=((h+11)%12)+1;return String(h12).padStart(2,'0')+(mi?':'+String(mi).padStart(2,'0'):'')+' '+ap};
+const toMin=s=>{const [h,m]=String(s||'09:00').split(':').map(Number);return (h||0)*60+(m||0)};
+const CI={
+ task:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M7 9l1.6 1.6L11 8M7 15l1.6 1.6L11 14M13.5 9.5H17M13.5 15.5H17"/></svg>',
+ close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+ target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg>',
+ mine:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.5 1.8-2.3 3.2-2.3s2.6.8 3.2 2.3M14.5 10H18M14.5 13.5H17"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+ left:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+const ST={done:['Completed','#CDEBA8'],today:['Due today','#CFC4E6'],up:['Upcoming','#BFE3E6'],late:['Overdue','#FFB9AC'],close:['Closing date','#FFCC2F'],target:['Submit target','#9FD3D8']};
+const DOT={close:'#E5484D',target:'#E6A700',task:'#36818A',mine:'#8B6FD6'};
+const TPL=['Compile my funding profile','Fill in the application form','Photocopy & certify IDs','Get a tax clearance certificate','Request a bank reference letter','Write the project budget'];
+const calIds=()=>[...new Set([...S.saved,...realLists()])].filter(id=>OB[id]);
+function calEvents(){const E=[];
+ for(const id of calIds()){const o=OB[id],L=S.lists[id],p=L?pct(L):null;
+  E.push({k:'close',d:dOnly(o.dl),s:17*60,m:60,t:'Closing date',sub:o.title,oid:id,p});
+  E.push({k:'target',d:dOnly(addD(o.dl,-2)),s:15*60,m:60,t:'Submit internally (T−2 target)',sub:o.title,oid:id,p});
+  if(L)L.forEach((t,i)=>{if(t.marker)return;E.push({k:'task',d:dOnly(t.due),m:Math.min(180,Math.max(30,Math.round((t.h||1)*60))),t:t.t,sub:o.title,ph:(t.ph||'').split(' · ')[1]||'',oid:id,i,done:!!t.done,p})})}
+ for(const x of S.ptasks)E.push({k:'mine',d:fromKey(x.date),s:toMin(x.start),m:+x.dur||60,t:x.t,sub:x.oid&&OB[x.oid]?OB[x.oid].title:'General prep',oid:x.oid&&OB[x.oid]?x.oid:null,pid:x.id,done:!!x.done,note:x.note});
+ const ptr={};E.filter(e=>e.s==null).forEach(e=>{const k=dKey(e.d);ptr[k]=ptr[k]||8*60;e.s=ptr[k];ptr[k]+=e.m+30});
+ return E.sort((a,b)=>a.d-b.d||a.s-b.s)}
+const stOf=e=>e.k==='close'||e.k==='target'?e.k:e.done?'done':e.d<today?'late':sameD(e.d,today)?'today':'up';
+const evOn=(E,d)=>E.filter(e=>sameD(e.d,d));
+const funderOf=e=>e.oid&&OB[e.oid]?FB[OB[e.oid].fid]:null;
+function calRow(e){const s=stOf(e),c=e.k==='mine'?(e.done?ST.done[1]:'#E3D9F5'):ST[s][1];
+ return `<button class="er${e.done?' done':''}" data-cev="${e.k}|${e.oid||''}|${e.i??''}|${e.pid||''}"><span class="ei" style="background:${c}">${CI[e.k]}</span><span class="tx"><b>${esc(e.t)}</b><em>${hm(e.s)} · ${esc(e.sub)}${e.k==='task'||e.k==='mine'?` · ${ST[s==='close'||s==='target'?'up':s][0]}`:''}</em></span><span class="chev">${CI.chev}</span></button>`}
+function calCard(e){const s=stOf(e),[lab,c]=e.k==='mine'&&!e.done?[s==='late'?'Overdue':s==='today'?'Due today':'Prep task','#E3D9F5']:ST[s];const f=funderOf(e);
+ const who=f?`<span>${f.logo?`<img src="${esc(f.logo)}" alt="">`:esc((f.mark||mono(fname(f))).slice(0,3))}</span>`:'<span>You</span>';
+ const canTick=e.k==='task'||e.k==='mine';
+ return `<div class="tl"><div class="tm"><span>${hm(e.s)}</span><i></i><span>${hm(e.s+e.m)}</span></div><div class="tc"><div class="tk${e.done?' done':''}" style="--c:${c};--tw:${lab.length*8+44}px"><span class="tab" style="background:${c}">${lab}</span><span class="meta"><span class="who">${who}<span class="plus" aria-hidden="true">+</span></span>${e.p!=null?`<span class="pg"><u><b style="width:${e.p}%"></b></u>${e.p}%</span>`:''}</span>
+ <div class="body" style="background:${c}"><button class="dia" data-cev="${e.k}|${e.oid||''}|${e.i??''}|${e.pid||''}" aria-label="Open ${esc(e.t)}">${CI[e.k]}</button><button class="tx" style="text-align:left;color:inherit" data-cev="${e.k}|${e.oid||''}|${e.i??''}|${e.pid||''}"><b>${esc(e.t)}</b><em>${esc(e.sub)}${e.ph?' · '+esc(e.ph):''}</em></button>${canTick?`<button class="ck2" data-ctick="${e.k}|${e.oid||''}|${e.i??''}|${e.pid||''}" aria-label="${e.done?'Mark not done':'Mark done'}" aria-pressed="${e.done}">${CI.tick}</button>`:''}</div></div></div></div>`}
+function calSuggest(E){const ids=calIds();
+ if(!ids.length)return `<div class="sug"><b>Your calendar fills itself</b><p>Save funding calls and their closing dates, T−2 submission targets and checklist tasks appear here.</p><div class="row2"><button data-cact="browse">Browse calls</button><button class="alt" data-cact="sample">Add 3 sample deadlines</button></div></div>`;
+ const up=ids.map(i=>OB[i]).filter(o=>o.dl>=today).sort((a,b)=>a.dl-b.dl)[0];
+ if(up&&!S.ptasks.some(x=>x.oid===up.id))return `<div class="sug"><b>Get ready for ${esc(up.title)}</b><p>Add three prep tasks before the T−2 target: compile your profile, fill in the forms, and get your IDs photocopied.</p><div class="row2"><button data-cact="prep" data-oid="${up.id}">Add these 3 tasks</button>${S.lists[up.id]?'':`<button class="alt" data-cact="plan" data-oid="${up.id}">Build its checklist</button>`}</div></div>`;
+ return ''}
+function calHead(){const m=CAL.v==='month'?CAL.sel:CAL.sel;const lbl=m.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ return `<div class="ch"><button class="ib2" id="calBack" aria-label="Close calendar">${CI.back}</button><div class="ttl"><small>Make time for what matters</small><button id="calMonth" aria-label="Choose month">${lbl} ${CI.down}</button><input type="month" id="calPick" value="${dKey(m).slice(0,7)}" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px" tabindex="-1" aria-hidden="true"></div><button class="ib2 add2" id="calAdd" aria-label="Add a task">${CI.plus}</button></div>
+ <div class="seg" role="group" aria-label="Calendar view">${[['month','Month'],['week','Week'],['day','Day']].map(([k,l])=>`<button data-cview="${k}" aria-pressed="${CAL.v===k}">${l}</button>`).join('')}</div>`}
+const weekStart=d=>{const x=dOnly(d),w=(x.getDay()+6)%7;return addD(x,-w)};
+function pillsHTML(E){const ws=weekStart(CAL.sel);
+ return `<div class="wk"><button class="wa" data-cstep="-7" aria-label="Previous week">${CI.left}</button><div class="pills">${[0,1,2,3,4,5,6].map(i=>{const d=addD(ws,i),has=evOn(E,d).length;return `<button class="pill${sameD(d,CAL.sel)?' sel':''}${sameD(d,today)?' today':''}" data-cday="${dKey(d)}" aria-label="${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}${has?`, ${has} item${has>1?'s':''}`:''}"><b>${d.getDate()}</b><small>${d.toLocaleDateString('en-GB',{weekday:'short'})}</small>${has?'<i></i>':''}</button>`}).join('')}</div><button class="wa" data-cstep="7" aria-label="Next week">${CI.chev}</button></div>`}
+const dayLabel=d=>(sameD(d,today)?'Today · ':sameD(d,addD(today,1))?'Tomorrow · ':'')+d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+function calBody(E){
+ if(CAL.v==='month'){const m0=new Date(CAL.sel.getFullYear(),CAL.sel.getMonth(),1),lead=m0.getDay(),nd=new Date(m0.getFullYear(),m0.getMonth()+1,0).getDate();
+  let g=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map((w,i)=>`<div class="wd${i?'':' sun'}">${w}</div>`).join('');
+  for(let i=0;i<lead;i++)g+='<div class="md out"></div>';
+  for(let n=1;n<=nd;n++){const d=new Date(m0.getFullYear(),m0.getMonth(),n),ev=evOn(E,d),ks=[...new Set(ev.map(e=>e.k))].slice(0,3);
+   g+=`<button class="md${d.getDay()?'':' sun'}${sameD(d,today)?' today':''}${sameD(d,CAL.sel)?' sel':''}" data-cday="${dKey(d)}" aria-label="${d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}${ev.length?`, ${ev.length} item${ev.length>1?'s':''}`:''}"><span class="n">${n}</span><span class="dots">${ks.map(k=>`<i style="background:${DOT[k]}"></i>`).join('')}</span></button>`}
+  const day=evOn(E,CAL.sel),next=E.filter(e=>e.d>CAL.sel&&!e.done).slice(0,5);
+  return `<div class="mnav"><b>${CAL.sel.toLocaleDateString('en-GB',{month:'long'})}</b><span><button data-cmon="-1" aria-label="Previous month">${CI.left}</button><button data-cmon="1" aria-label="Next month">${CI.chev}</button></span></div>
+  <div class="mg">${g}</div><div class="key"><span><i style="background:${DOT.close}"></i>Closing date</span><span><i style="background:${DOT.target}"></i>T−2 target</span><span><i style="background:${DOT.task}"></i>Checklist task</span><span><i style="background:${DOT.mine}"></i>Your prep task</span></div>
+  <div class="dh"><h3>${dayLabel(CAL.sel)}</h3>${sameD(CAL.sel,today)?'':'<button data-cact="today">Go to today</button>'}</div>
+  ${day.length?day.map(calRow).join(''):`<div class="empty"><img src="img/i-calendar.png" alt=""><span><b>Nothing scheduled yet</b><p>Tap + to add a task, or save funding calls to see their deadlines.</p><button data-cact="add">${CI.plus.replace('<svg','<svg style="width:16px;height:16px"')} Add a task</button></span></div>`}
+  ${calSuggest(E)}
+  ${next.length?`<div class="dh"><h3>Coming up</h3></div>${next.map(e=>calRow(e).replace('</b><em>',`</b><em>${e.d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})} · `)).join('')}`:''}`}
+ if(CAL.v==='week'){const ws=weekStart(CAL.sel);
+  return pillsHTML(E)+[0,1,2,3,4,5,6].map(i=>{const d=addD(ws,i),ev=evOn(E,d);return `<div class="wday${sameD(d,today)?' today':''}"><h4>${d.toLocaleDateString('en-GB',{weekday:'long'})}</h4><small>${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}${sameD(d,today)?' · Today':''}</small></div>${ev.length?ev.map(calRow).join(''):'<p class="free">Nothing scheduled.</p>'}`}).join('')+calSuggest(E)}
+ const day=evOn(E,CAL.sel);
+ return pillsHTML(E)+`<div class="dh"><h3>${dayLabel(CAL.sel)} <small>· ${day.length} item${day.length===1?'':'s'}</small></h3>${sameD(CAL.sel,today)?'':'<button data-cact="today">Go to today</button>'}</div>`+(day.length?day.map(calCard).join(''):`<div class="empty"><img src="img/i-calendar.png" alt=""><span><b>A free day</b><p>Use it to get ahead: add a prep task for one of your calls.</p><button data-cact="add">${CI.plus.replace('<svg','<svg style="width:16px;height:16px"')} Add a task</button></span></div>`)+calSuggest(E)}
+function calRender(keep){const E=calEvents(),b=calx.querySelector('.cb'),st=keep&&b?b.scrollTop:0;
+ calx.innerHTML=calHead()+`<div class="cb"><div class="cw">${calBody(E)}</div></div>`+sheetHTML();
+ if(keep)calx.querySelector('.cb').scrollTop=st}
+function sheetHTML(){const x=CAL.sheet;if(!x)return '<div class="sheet" id="calSheet"></div>';const ids=calIds();
+ return `<div class="sheet on" id="calSheet"><form id="calForm"><h3>${x.id?'Edit task':'Add a task'}</h3>
+ <div class="tpl">${TPL.map(t=>`<button type="button" data-ctpl="${esc(t)}" aria-pressed="${x.t===t}">${esc(t)}</button>`).join('')}</div>
+ <label for="cfT">Task</label><input id="cfT" required maxlength="120" value="${esc(x.t||'')}" placeholder="e.g. Get your IDs photocopied">
+ <label for="cfO">For which call</label><select id="cfO"><option value="">General prep (not linked to a call)</option>${ids.map(i=>`<option value="${i}"${x.oid===i?' selected':''}>${esc(OB[i].title)}</option>`).join('')}</select>
+ <div class="two"><div><label for="cfD">Date</label><input id="cfD" type="date" required value="${x.date}"></div><div><label for="cfS">Start</label><input id="cfS" type="time" required value="${x.start||'09:00'}"></div></div>
+ <label for="cfM">How long</label><select id="cfM">${[[30,'30 minutes'],[60,'1 hour'],[90,'1.5 hours'],[120,'2 hours'],[180,'3 hours'],[240,'4 hours']].map(([v,l])=>`<option value="${v}"${(+x.dur||60)===v?' selected':''}>${l}</option>`).join('')}</select>
+ <label for="cfN">Notes</label><textarea id="cfN" maxlength="400" placeholder="e.g. Certified copies at the police station">${esc(x.note||'')}</textarea>
+ <div class="acts">${x.id?'<button type="button" class="del" data-cact="del">Delete</button>':''}<button type="button" data-cact="cancel">Cancel</button><button class="pri2">${x.id?'Save':'Add to calendar'}</button></div></form></div>`}
+function openCal(v){if(v)CAL.v=v;CAL.sheet=null;calRender();calx.classList.add('on');document.body.style.overflow='hidden';if(panel.classList.contains('on'))close();setTimeout(()=>calx.querySelector('#calBack')?.focus(),60)}
+function closeCal(){calx.classList.remove('on');document.body.style.overflow='';if(location.hash==='#calendar')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+function calSheet(x){CAL.sheet=x;calRender(true);setTimeout(()=>calx.querySelector('#cfT')?.focus(),60)}
+function prepFor(id){const o=OB[id];const at=(n,h,m,t,dur)=>{const d=addD(o.dl,-n);S.ptasks.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),t,oid:id,date:dKey(d<today?today:d),start:h,dur:m,done:false,note:''})};
+ at(21,'09:00',90,'Compile my funding profile');at(14,'10:00',120,'Fill in the application form');at(10,'11:00',60,'Photocopy & certify IDs');save();toast('3 prep tasks added')}
+calx.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='calBack')return closeCal();
+ if(b.id==='calAdd')return calSheet({t:'',oid:'',date:dKey(CAL.sel<today?today:CAL.sel),start:'09:00',dur:60,note:''});
+ if(b.id==='calMonth'){const p=calx.querySelector('#calPick');try{p.showPicker()}catch(x){p.focus();p.click()}return}
+ if(d.cview){CAL.v=d.cview;return calRender()}
+ if(d.cday){CAL.sel=fromKey(d.cday);if(CAL.v==='month'&&e.detail===2)CAL.v='day';return calRender(true)}
+ if(d.cmon){const s=CAL.sel;CAL.sel=new Date(s.getFullYear(),s.getMonth()+(+d.cmon),1);return calRender(true)}
+ if(d.cstep){CAL.sel=addD(CAL.sel,+d.cstep);return calRender(true)}
+ if(d.ctpl){const i=calx.querySelector('#cfT');i.value=d.ctpl;calx.querySelectorAll('[data-ctpl]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
+ if(d.ctick){e.stopPropagation();const [k,oid,i,pid]=d.ctick.split('|');if(k==='task'&&S.lists[oid]?.[+i]){const t=S.lists[oid][+i];t.done=!t.done;if(pct(S.lists[oid])===100)toast('All tasks done. Ready to submit')}else{const x=S.ptasks.find(p=>p.id===pid);if(x)x.done=!x.done}save();return calRender(true)}
+ if(d.cev){const [k,oid,i,pid]=d.cev.split('|');if(k==='mine'){const x=S.ptasks.find(p=>p.id===pid);if(x)return calSheet({...x})}if(oid&&OB[oid]){closeCal();return openProfile('o',oid,null,k==='task'?2:0)}return}
+ if(d.cact){const a=d.cact;
+  if(a==='today'){CAL.sel=new Date(today);return calRender()}
+  if(a==='add')return calSheet({t:'',oid:'',date:dKey(CAL.sel<today?today:CAL.sel),start:'09:00',dur:60,note:''});
+  if(a==='cancel'){CAL.sheet=null;return calRender(true)}
+  if(a==='del'){S.ptasks=S.ptasks.filter(p=>p.id!==CAL.sheet.id);save();CAL.sheet=null;toast('Task deleted');return calRender(true)}
+  if(a==='browse'){closeCal();return $('#featured')?.scrollIntoView({behavior:'smooth'})}
+  if(a==='sample'){const pick=[...OPP].filter(o=>o.days>=10).sort((x,y)=>x.dl-y.dl).slice(0,3);pick.forEach(o=>{if(!S.saved.includes(o.id))S.saved.push(o.id);if(!S.lists[o.id])genList(o.id)});save();render();toast('3 sample deadlines added');return calRender(true)}
+  if(a==='prep'){prepFor(d.oid);return calRender(true)}
+  if(a==='plan'){genList(d.oid);save();return calRender(true)}}
+});
+calx.addEventListener('change',e=>{if(e.target.id==='calPick'&&e.target.value){const [y,m]=e.target.value.split('-').map(Number);CAL.sel=new Date(y,m-1,1);calRender()}});
+calx.addEventListener('submit',e=>{e.preventDefault();const x=CAL.sheet;if(!x)return;const v={t:calx.querySelector('#cfT').value.trim(),oid:calx.querySelector('#cfO').value,date:calx.querySelector('#cfD').value,start:calx.querySelector('#cfS').value,dur:+calx.querySelector('#cfM').value,note:calx.querySelector('#cfN').value.trim()};
+ if(!v.t||!v.date)return;if(x.id){Object.assign(S.ptasks.find(p=>p.id===x.id)||{},v)}else S.ptasks.push({id:'p'+Date.now().toString(36),done:false,...v});
+ save();CAL.sheet=null;CAL.sel=fromKey(v.date);toast(x.id?'Task updated':'Added to your calendar');calRender()});
+calx.addEventListener('click',e=>{if(e.target.id==='calSheet'){CAL.sheet=null;calRender(true)}});
+addEventListener('keydown',e=>{if(e.key!=='Escape'||!calx.classList.contains('on'))return;if(CAL.sheet){CAL.sheet=null;calRender(true)}else closeCal()});
+{let sx=0,sy=0,on=false;calx.addEventListener('touchstart',e=>{const t=e.target.closest('.mg,.pills');on=!!t&&!CAL.sheet;if(on){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+ calx.addEventListener('touchend',e=>{if(!on)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<50||Math.abs(dy)>Math.abs(dx))return;const dir=dx<0?1:-1;
+  if(CAL.v==='month'){const s=CAL.sel;CAL.sel=new Date(s.getFullYear(),s.getMonth()+dir,1)}else CAL.sel=addD(CAL.sel,7*dir);calRender(true)})}
+if(location.hash==='#calendar')setTimeout(()=>openCal(),50);
+
 /* ---------- 3-dot menu ---------- */
 const menu=$('#menu');let menuFor=null;
 function openMenu(btn,id){const o=OB[id];menuFor=id;menu.innerHTML=`<button role="menuitem" data-open="${id}">${I.eye} View scope</button><a role="menuitem" href="${waHref(o)}" target="_blank" rel="noopener">${I.wa.replace('<svg','<svg style="color:#1F9D55"')} Share via WhatsApp</a><button role="menuitem" data-save="${id}">${isSaved(id)?I.bmf:I.bm} ${isSaved(id)?'Remove bookmark':'Bookmark'}</button>`;
@@ -1574,7 +1827,7 @@ $('#fnav').innerHTML=[['all','All calls'],['directory','Directory'],['saved','Sa
 function updVault(){const n=S.saved.length+realLists().length;$('#vaultN').hidden=!n;$('#vaultN').textContent=n}
 
 render();updVault();
-const fromHash=()=>{const h=location.hash.slice(1);if(h==='admin')return openAdmin();if(typeof ARTS!=='undefined'&&ARTS.some(a=>a.id===h)&&artId!==h)return openArticle(h);if(mpId===h)return;if(OB[h])openProfile('o',h);else if(FB[h])openProfile('f',h)};
+const fromHash=()=>{const h=location.hash.slice(1);if(h==='admin')return openAdmin();if(h==='calendar')return openCal();if(typeof ARTS!=='undefined'&&ARTS.some(a=>a.id===h)&&artId!==h)return openArticle(h);if(mpId===h)return;if(OB[h])openProfile('o',h);else if(FB[h])openProfile('f',h)};
 addEventListener('hashchange',fromHash);
 fetch('directory.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{BASE_DIR=d;applyCMS();fromHash()}).catch(()=>{$('#funderSecs').innerHTML='<p class="wrap note" style="padding:20px 18px">The funder directory could not load. Refresh to try again.</p>';applyCMS();fromHash()});initCMS();
 addEventListener('claude:export',e=>e.detail.setRows('#list',OPP.map(o=>({Title:o.title,Funder:FB[o.fid].n,Class:CLASSES[FB[o.fid].cls],Sector:o.sector,Instrument:o.inst,Ticket:range(o),Deadline:fmtD(o.dl),Saved:isSaved(o.id)?'Yes':'No',Note:'Sample call'}))));
