@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FUNDD*</title>
+<meta name="claude:search" content="FUNDD* is a light, bright, mobile-first funding discovery app for Zimbabwe laid out as a bento grid. It has a directory of ministries, embassies in Harare with flags, banks, DFIs and African investors, plus sample grant, loan and equity calls that open in a detail sheet, share to WhatsApp and turn into a dated application checklist. It looks like a modern dashboard with mint, teal and sunny yellow cards and office photography.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--teal:#36818A;--teald:light-dark(#1D6670,#7CC5CC);--mint:light-dark(#DDEFEC,#173033);--mintl:light-dark(#EEF7F5,#132426);--sun:#FFCC2F;--sunl:light-dark(#FFF3C9,#3A3112);--bg:light-dark(#F4F7F6,#0E1314);--card:light-dark(#FFFFFF,#172021);--ink:light-dark(#0E1A1C,#EEF3F2);--mut:light-dark(#5E6B6E,#9EABAD);--tag:light-dark(#EEF3F2,#223031);--line:light-dark(#E2E9E8,#2A393B);--solid:light-dark(#1D6670,#7CC5CC);--onsolid:light-dark(#FFFFFF,#0E1A1C);--ob:#0E1A1C;--feat:var(--card)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:14px}.ib svg{width:22px;height:22px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 16px 12px;margin:0 -16px;scroll-padding:0 16px}
+.rail::-webkit-scrollbar{display:none}.rail>*{scroll-snap-align:start;flex:none}
+.pill{display:inline-flex;align-items:center;border-radius:9999px;font-size:13px;font-weight:600;padding:5px 12px;white-space:nowrap}
+.tile{background:var(--card);border-radius:28px;padding:20px;position:relative;overflow:hidden;border:1px solid var(--line);text-align:left;display:flex;flex-direction:column;gap:8px}
+.go{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 2px 10px rgba(14,26,28,.08)}.go svg{width:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<script>try{const t=localStorage.getItem('fundd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{--sb:light-dark(#ECECEC,#221E1E);--sfg:light-dark(#151515,#EFEFEF);--sact:light-dark(#1E1A1A,#EDEDED);--sactfg:light-dark(#FFFFFF,#151515);--sline:light-dark(#D6D6D6,#3A3434);--sout:light-dark(#D92D20,#FF5A4E);--ssub:light-dark(#5b5b5b,#b9b2b2)}
+.side{position:fixed;z-index:45;left:12px;top:12px;bottom:12px;width:76px;background:var(--sb);color:var(--sfg);border-radius:24px;display:flex;flex-direction:column;padding:12px 10px;box-shadow:0 14px 34px rgba(14,26,28,.16);transition:width .28s cubic-bezier(.2,.8,.2,1),transform .32s cubic-bezier(.2,.8,.2,1);overflow:hidden}
+.side:hover,.side:focus-within,.side.open{width:252px}
+.sprof{display:flex;align-items:center;gap:12px;padding:6px 10px 14px;margin-bottom:8px;border-bottom:1px solid var(--sline);text-align:left;white-space:nowrap}
+.sprof .pa{width:36px;height:36px;flex:none;display:grid;place-items:center}.sprof svg{width:30px;height:30px}
+.sprof b{display:block;font-size:15.5px}.sprof small{display:block;font-size:12.5px;color:var(--ssub)}
+.si{position:relative;display:flex;align-items:center;gap:16px;width:100%;height:48px;padding:0 16px;border-radius:14px;white-space:nowrap;font-weight:600;font-size:15.5px;text-align:left;transition:background .2s,color .2s}
+.si:hover{background:color-mix(in srgb,var(--sact) 9%,transparent)}
+.si svg{width:24px;height:24px;flex:none}
+.si[aria-current=page]{background:var(--sact);color:var(--sactfg);box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.si .nd{position:absolute;left:34px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--sout);box-shadow:0 0 0 2px var(--sb)}
+.lb{opacity:0;transition:opacity .18s}
+.side:hover .lb,.side:focus-within .lb,.side.open .lb{opacity:1}
+.snav{display:flex;flex-direction:column;gap:4px;overflow-y:auto;scrollbar-width:none}
+.sbot{margin-top:auto;padding-top:10px;border-top:1px solid var(--sline);display:flex;flex-direction:column;gap:2px}
+.si.out{color:var(--sout)}
+.sback{position:fixed;inset:0;z-index:44;background:rgba(14,26,28,.32);opacity:0;pointer-events:none;transition:opacity .3s}
+@media(min-width:900px){body{padding-left:100px}.top #navBtn{display:none}.sback{display:none}}
+@media(max-width:899px){.sback.on{opacity:1;pointer-events:auto}}
+
+.stog{display:grid;place-items:center;width:100%;height:30px;border-radius:10px;color:var(--ssub);margin-bottom:4px}
+.stog svg{width:20px;height:20px;transition:transform .3s}
+.side.open .stog svg{transform:rotate(180deg)}
+.side .lb{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.side .dt{font-size:12px;font-weight:500;color:var(--ssub);max-height:0;overflow:hidden;opacity:0;transition:max-height .25s,opacity .25s}
+.si[aria-current=page] .dt{color:color-mix(in srgb,var(--sactfg) 70%,transparent)}
+.si.out .dt{color:color-mix(in srgb,var(--sout) 75%,transparent)}
+.side.open .dt{max-height:20px;opacity:1}
+.side.open .si{height:56px}
+.side.open{width:290px}
+.si .bdg{margin-left:auto;min-width:22px;height:22px;border-radius:11px;background:var(--sout);color:#fff;font:700 11.5px/22px "Plus Jakarta Sans",sans-serif;text-align:center;padding:0 6px;opacity:0;transition:opacity .2s}
+.side.open .si .bdg,.side:hover .si .bdg{opacity:1}
+@media(max-width:899px){
+ .side{left:auto;right:10px;top:50%;bottom:auto;width:60px;max-height:calc(100dvh - 110px);border-radius:24px;padding:8px 7px;transform:translateY(-50%);box-shadow:0 14px 36px rgba(14,26,28,.24);transition:transform .35s cubic-bezier(.2,.8,.2,1),width .3s,top .3s,right .3s,border-radius .3s}
+ .side .lb{opacity:0}
+ .side .si{padding:0 11px;height:44px;gap:14px}
+ .side .sprof{padding:4px 5px 10px}
+ .side .snav{gap:2px}
+ .side.hid:not(.open){transform:translate(calc(100% + 20px),-50%)}
+ .side.open{top:0;bottom:0;right:0;width:300px;max-height:none;border-radius:26px 0 0 26px;transform:none;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+ .side.open .lb{opacity:1}
+ .side.open .si{padding:0 14px}
+ .stog svg{transform:rotate(180deg)}.side.open .stog svg{transform:none}
+}
+.tnav{display:none!important}
+.panel.wide{max-height:94vh}
+@media(min-width:760px){.panel.wide{width:min(760px,100%)}}
+.panel .ov{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.thm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thm button{border:1.5px solid var(--line);border-radius:16px;padding:12px 8px;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.thm button[aria-pressed=true]{border-color:var(--teald);background:var(--mint)}
+.thm i{display:block;width:100%;height:46px;border-radius:10px;font-style:normal}
+.danger{background:var(--sout)!important;color:#fff!important}
+.nt{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-align:left;width:100%}
+.nt .ic{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;background:var(--mint);color:var(--teald)}.nt .ic svg{width:20px}
+.nt.hot .ic{background:light-dark(#FDE2E1,#3D1716);color:var(--sout)}
+.nt b{display:block;font-size:15px}.nt span{font-size:13.5px;color:var(--mut)}
+.cal{display:grid;gap:8px}
+.cal .d{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;text-align:left;width:100%;padding:10px;border-radius:16px;background:var(--tag)}
+.cal .d time{background:var(--card);border-radius:12px;text-align:center;padding:6px 0;font-weight:800;font-size:20px;line-height:1}.cal .d time small{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-top:3px}
+.cal .d b{display:block;font-size:14.5px}.cal .d span{font-size:13px;color:var(--mut)}
+.cal .d.t2 time{background:var(--sun);color:#0E1A1C}
+</style>
+<aside class="side" id="side" aria-label="Main navigation">
+  <button class="stog" id="stog" aria-label="Expand menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="sprof" data-nav="profile"><span class="pa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.4c1.3-2.3 3.4-3.4 5.8-3.4s4.5 1.1 5.8 3.4"/></svg></span><span class="lb"><b id="pfName">Guest</b><small id="pfSub">Set your funding profile</small></span></button>
+  <nav class="snav">
+    <button class="si" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3.5 10.6V21h6.2v-6.2h4.6V21h6.2V10.6z"/></svg><span class="lb"><span>Home</span><small class="dt" id="dt-home"></small></span></button>
+    <button class="si" data-nav="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6"/></svg><span class="lb"><span>Search</span><small class="dt" id="dt-search"></small></span></button>
+    <button class="si" data-nav="calls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4.5 10.5V20h15v-9.5M3 9.5 5 4h14l2 5.5c0 1.6-1.3 2.8-3 2.8s-3-1.2-3-2.8c0 1.6-1.3 2.8-3 2.8S9 11.1 9 9.5c0 1.6-1.3 2.8-3 2.8S3 11.1 3 9.5zM10 20v-5h4v5"/></svg><span class="lb"><span>Funding calls</span><small class="dt" id="dt-calls"></small></span></button>
+    <button class="si" data-nav="directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5zM5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20.5h18"/></svg><span class="lb"><span>Directory</span><small class="dt" id="dt-directory"></small></span></button>
+    <button class="si" data-nav="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="lb"><span>Calendar</span><small class="dt" id="dt-calendar"></small></span></button>
+    <button class="si" data-nav="notify"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg><i class="nd" id="ndot" hidden></i><span class="lb"><span>Notifications</span><small class="dt" id="dt-notify"></small></span><b class="bdg" id="nbdg" hidden></b></button>
+    <button class="si" data-nav="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M7.5 15l3.8-4.6 3 3L19 7.5"/></svg><span class="lb"><span>Dashboard</span><small class="dt" id="dt-dash"></small></span></button>
+  </nav>
+  <div class="sbot">
+    <button class="si" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lb"><span>Settings</span><small class="dt" id="dt-settings"></small></span></button>
+    <button class="si" data-nav="support"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 14.5h3.5l3.5 1.8h3.7a1.6 1.6 0 0 1 0 3.2H9.5M6 14.5V20l5 1.2 8.8-3.8a1.6 1.6 0 0 0-1.4-2.8l-4.1 1.6M15.2 4.3c1.1-1.6 3.8-1.2 3.8 1 0 2-3.8 4-3.8 4s-3.8-2-3.8-4c0-2.2 2.7-2.6 3.8-1z"/></svg><span class="lb"><span>Support us!</span><small class="dt" id="dt-support"></small></span></button>
+    <button class="si out" data-nav="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4H19v16h-5.5M10 8l-4 4 4 4M6 12h9.5"/></svg><span class="lb"><span>Log out</span><small class="dt" id="dt-logout"></small></span></button>
+  </div>
+</aside>
+<div class="sback" id="sback"></div>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:6px;height:64px}
+.brand{flex:1;display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{height:30px;width:auto;display:block}
+.tnav{display:none;gap:4px;margin-right:8px}.tnav button{padding:10px 14px;border-radius:12px;font-weight:600;font-size:14.5px;color:var(--mut)}.tnav button:hover{background:var(--tag);color:var(--ink)}
+@media(min-width:900px){.tnav{display:flex}}
+.dot-b{position:relative}.dot-b i{position:absolute;top:6px;right:6px;min-width:17px;height:17px;border-radius:9px;background:var(--sun);color:#0E1A1C;font:700 11px/17px "Plus Jakarta Sans",sans-serif;font-style:normal;text-align:center;padding:0 4px}
+</style>
+<header class="top"><div class="wrap">
+  <button class="ib" id="navBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 15h10"/></svg></button>
+  <a class="brand" href="#" id="home" aria-label="FUNDD home"><img src="logo.png" alt="fundd*"></a>
+  <nav class="tnav"><button data-go="all">Funding calls</button><button data-go="directory">Directory</button><button data-jump="how">How it works</button></nav>
+  <button class="ib dot-b" id="vaultBtn" aria-label="Open vault and account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/></svg><i id="vaultN" hidden>0</i></button>
+</div></header>
+
+<style>
+.bento{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));padding-top:16px}
+.bento>*{grid-column:span 1}
+.b-hero,.b-photo{grid-column:span 2}
+@media(min-width:980px){.bento{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-top:22px}.b-hero{grid-row:span 2}.b-photo{grid-column:span 2}}
+.b-hero{background:linear-gradient(150deg,var(--mint),var(--mintl) 60%,var(--card));min-height:430px;padding:24px;justify-content:flex-end}
+.art{position:absolute;inset:0;pointer-events:none}
+.art svg{position:absolute;right:-40px;top:-30px;width:min(340px,78%);height:auto}
+.shp{transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.flt{animation:flt 7s ease-in-out infinite}.flt.b{animation-duration:9s;animation-delay:-3s}.flt.c{animation-duration:11s;animation-delay:-5s}
+@keyframes flt{50%{transform:translate(8px,-10px)}}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:9999px;padding:6px 12px 6px 6px;font-size:13px;font-weight:600;width:max-content;position:relative}
+.kick img{width:26px;height:26px;border-radius:50%}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:10px -24px 0;position:relative}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:0 24px}
+.slide h1{font-size:clamp(34px,6.5vw,54px);font-weight:800;max-width:12ch}
+.slide p{color:var(--mut);max-width:42ch;margin:12px 0 0;font-size:16px}
+.hctl{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin-top:18px;position:relative}
+.dots{display:flex;gap:6px;align-items:center;margin-right:auto}
+.dots button{width:8px;height:8px;border-radius:9px;background:color-mix(in srgb,var(--teald) 30%,transparent);transition:all .35s;padding:0;position:relative}
+.dots button::after{content:"";position:absolute;inset:-18px -4px}
+.dots button[aria-current=true]{width:30px;background:var(--teald)}
+.btn{height:50px;border-radius:16px;padding:0 22px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--solid);color:var(--onsolid)}
+.btn.ghost{color:var(--teald);padding:0 10px}
+.harr{display:none;gap:6px}.harr button{background:var(--card);width:40px;height:40px;border-radius:50%}
+@media(min-width:720px){.harr{display:flex}}
+.b-photo{min-height:250px;padding:0;border:0;justify-content:flex-end;color:#fff}
+.b-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,20,22,.72))}
+.b-photo .cap{position:relative;z-index:1;padding:20px}
+.b-photo small{font-size:13px;font-weight:600;opacity:.9}
+.b-photo h3{font-size:24px;margin-top:4px;max-width:18ch}
+.b-photo .go{z-index:1}
+.b-stat{background:var(--sun);border:0;color:#0E1A1C;min-height:200px}
+.b-stat strong{font-size:58px;letter-spacing:-.05em;line-height:1;margin-top:auto}
+.b-stat span{font-weight:600;font-size:15px;max-width:16ch}
+.b-feat{background:var(--teald);border:0;color:var(--onsolid);min-height:200px}
+.b-feat small{font-size:13px;font-weight:700;opacity:.85}
+.b-feat h3{font-size:19px;margin-top:auto;line-height:1.2}
+.b-feat span{font-size:14px;opacity:.9}
+.b-cls{min-height:170px;gap:6px}
+.b-cls img.ic{width:44px;height:44px}
+.b-cls strong{font-size:30px;letter-spacing:-.04em;line-height:1;margin-top:auto}
+.b-cls span{font-size:14px;font-weight:600;color:var(--mut)}
+.av{display:flex;margin-top:6px}.av>*{width:28px;height:28px;border-radius:50%;border:2px solid var(--card);margin-left:-8px;object-fit:cover;background:var(--tag);font:800 9px/24px "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;text-align:center;color:var(--teald);overflow:hidden}.av>*:first-child{margin-left:0}
+</style>
+<section class="wrap bento" id="hero" aria-label="Welcome to FUNDD">
+  <div class="tile b-hero" aria-roledescription="carousel">
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <defs><clipPath id="hc"><circle cx="0" cy="0" r="110"/></clipPath></defs>
+        <g class="shp" data-m="1"><g class="flt"><circle cx="350" cy="180" r="140" fill="#FFCC2F"/></g></g>
+        <g class="shp" data-m="-.6"><g class="flt b"><g transform="translate(220,120)"><g clip-path="url(#hc)"><g id="hatch" stroke="#36818A" stroke-width="4" opacity=".55"></g></g><circle r="110" fill="none" stroke="#36818A" stroke-width="1.5" opacity=".5"/></g></g></g>
+        <g class="shp" data-m="1.3"><g class="flt c"><path d="M150 330a80 80 0 0 0 160 0z" fill="#fff"/></g></g>
+        <g class="shp" data-m=".8"><g class="flt b"><circle cx="420" cy="380" r="40" fill="none" stroke="#36818A" stroke-width="22"/></g></g>
+        <g class="shp" data-m="-1.1"><g class="flt"><circle cx="110" cy="110" r="30" fill="#36818A" opacity=".85"/></g></g>
+      </svg>
+    </div>
+    <span class="kick"><img src="img/i-compass.png" alt="">Funding discovery · Zimbabwe</span>
+    <div class="slides" id="slides" tabindex="0" aria-label="About FUNDD, 3 slides">
+      <article class="slide" aria-roledescription="slide" aria-label="1 of 3"><h1>Find your perfect funding match.</h1><p>Ministries, embassies in Harare, banks, DFIs and African investors, with curated calls in one bright, simple place.</p></article>
+      <article class="slide" aria-roledescription="slide" aria-label="2 of 3"><h1>Know if you qualify, instantly.</h1><p>Sector search, clear ticket sizes and a fit badge on every call, before you spend a weekend on a proposal.</p></article>
+      <article class="slide" aria-roledescription="slide" aria-label="3 of 3"><h1>Turn requirements into a schedule.</h1><p>One tap builds a backwards plan from T−30 to a T−2 submission target, pulling documents from your vault.</p></article>
+    </div>
+    <div class="hctl">
+      <div class="dots" id="dots" role="group" aria-label="Choose slide"></div>
+      <div class="harr"><button id="hPrev" aria-label="Previous slide"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button><button id="hNext" aria-label="Next slide"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <button class="btn pri" id="getStarted">Get started</button>
+      <button class="btn ghost" id="skip">Skip to funding</button>
+    </div>
+  </div>
+  <button class="tile b-photo" data-jump="featured" aria-label="See curated calls"><img src="img/office.jpg" alt="Bright open-plan office with a laptop and notebook on a wooden desk"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="cap"><small>Curated calls</small><h3>Grants, loans and equity, checked before they go live.</h3></span></button>
+  <button class="tile b-stat" data-go="directory"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></span><img src="img/i-grid.png" alt="" style="width:44px;height:44px"><strong id="dirN">139</strong><span>funders in the verified directory</span></button>
+  <button class="tile b-feat" id="bFeat"><small>Closing soonest</small><h3 id="bFeatT">Featured call</h3><span id="bFeatA"></span></button>
+  <button class="tile b-cls" data-jump="sec-gov"><img class="ic" src="img/i-gov.png" alt=""><strong data-cnt="gov">28</strong><span>Government ministries</span><span class="av" data-av="gov"></span></button>
+  <button class="tile b-cls" data-jump="sec-emb"><img class="ic" src="img/i-compass.png" alt=""><strong data-cnt="emb">50</strong><span>Embassies in Harare</span><span class="av" data-av="emb"></span></button>
+  <button class="tile b-cls" data-jump="sec-bank"><img class="ic" src="img/i-shapes.png" alt=""><strong data-cnt="bank">16</strong><span>Banks & DFIs</span><span class="av" data-av="bank"></span></button>
+  <button class="tile b-cls" data-jump="sec-inv"><img class="ic" src="img/i-people.png" alt=""><strong data-cnt="inv">40</strong><span>Investors & angels</span><span class="av" data-av="inv"></span></button>
+</section>
+
+<style>
+.disc{padding-top:6px}
+.srch{display:flex;gap:10px;margin-top:4px}
+.sbox{flex:1;display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:0 16px;height:56px;border:1px solid var(--line)}
+.sbox svg{width:20px;height:20px;color:var(--mut);flex:none}
+.sbox input{flex:1;border:0;background:none;font:500 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);outline:none}
+.fbtn{width:56px;height:56px;border-radius:18px;background:var(--solid);color:var(--onsolid);display:grid;place-items:center;position:relative}
+.fbtn svg{width:22px}.fbtn i{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:10px;background:var(--sun);color:#0E1A1C;font:700 11px/20px "Plus Jakarta Sans",sans-serif;font-style:normal;text-align:center}
+.qs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px}.qs::-webkit-scrollbar{display:none}
+.qs button{flex:none;height:38px;padding:0 14px;border-radius:9999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.qs button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0E1A1C}
+.active{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.active button{background:var(--mint);border-radius:9999px;padding:6px 12px;font-size:13px;font-weight:600;min-height:32px}
+.active button.clr{background:none;color:var(--teald);text-decoration:underline}
+</style>
+<section class="disc wrap" id="discover">
+  <div class="sh2"><h2>Find your next funding<small>Search calls and funders, or narrow by sector</small></h2></div>
+  <form class="srch" id="srch" role="search">
+    <label class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search funding, funder or sector" aria-label="Search funding"></label>
+    <button type="button" class="fbtn" id="filterBtn" aria-label="Open filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4v16M17 4v16M12 4v16"/><circle cx="7" cy="9" r="2.2" fill="currentColor"/><circle cx="17" cy="15" r="2.2" fill="currentColor"/><circle cx="12" cy="7" r="2.2" fill="currentColor"/></svg><i id="fN" hidden>0</i></button>
+  </form>
+  <div class="qs" id="qs"></div>
+  <div class="active" id="active"></div>
+</section>
+
+<style>
+.sec{padding-top:24px;padding-bottom:4px}
+.sh{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sh h3{font-size:20px;font-weight:800;flex:1}
+.sh small{display:block;font-size:13px;color:var(--mut);font-weight:500;letter-spacing:0;margin-top:3px}
+.sh .ar{display:none;gap:6px}.sh .ar button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.sh .ar svg{width:18px}
+@media(min-width:720px){.sh .ar{display:flex}}
+.fc{width:290px;min-height:230px;background:var(--card);color:var(--ink);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:12px;text-align:left;border:1px solid var(--line)}
+.fc.c1{background:var(--mint);border-color:transparent}.fc.c2{background:var(--sunl);border-color:transparent}
+.fc .r1{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.fc .amt{font-weight:800;font-size:15px;background:var(--card);padding:6px 10px;border-radius:12px}
+.fc h4{font-size:19px;letter-spacing:-.02em;margin:4px 0 0;line-height:1.2}
+.fc .by{color:var(--mut);font-size:13px}
+.fc .tg{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.fc .tg span{background:color-mix(in srgb,var(--card) 75%,transparent);font-size:12px;padding:5px 10px}
+.fc .tg span.o{background:var(--sun);color:#0E1A1C}
+.lg{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font:800 15px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;flex:none;overflow:hidden;position:relative}
+.lg img{width:100%;height:100%;object-fit:cover;display:block}
+.lg.fl{background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:9px 6px}.lg.fl img{object-fit:contain;border-radius:3px}
+.empty{padding:22px;border:1.5px dashed var(--line);border-radius:20px;color:var(--mut);font-size:15px;width:100%}
+.note{font-size:13px;color:var(--mut);margin:2px 0 0}.note a{color:var(--teald);font-weight:600}
+.k-gov{background:var(--mint);color:var(--teald)}.k-bank{background:#0E1A1C;color:#fff}.k-ngo{background:var(--sun);color:#0E1A1C}.k-inv{background:var(--sunl);color:#7A5A00}.k-emb{background:var(--tag);color:var(--teald)}
+:root[data-theme=dark] .k-bank{box-shadow:inset 0 0 0 1px #333}
+.fu{background:var(--card);border-radius:24px;padding:16px;text-align:left;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.fu h4{font-size:15px;line-height:1.25;margin:0;letter-spacing:-.01em}
+.fu p{font-size:13px;color:var(--mut);margin:0;line-height:1.4}
+.fu .lg{width:56px;height:56px;border-radius:16px}
+.fu .pp{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.fu .pp span{background:var(--tag);font-size:12px;padding:4px 10px}
+</style>
+<section class="sec wrap" id="featured" aria-labelledby="featH">
+  <div class="sh"><h3 id="featH">Featured funding <span class="smp">Sample calls</span><small>Hand-picked calls closing soon</small></h3><div class="ar"></div></div>
+  <div class="rail" id="featRail"></div>
+  <p class="note">Calls, amounts and dates are samples with fictional funders. The funder directory below is real data from your content pack.</p>
+</section>
+
+<style>
+.ov{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:980px){.ov{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.ov .wide{grid-column:span 2}
+.o-next{background:var(--mint);border:0}
+.o-next small{font-weight:700;color:var(--teald);font-size:13px}
+.o-next h4{font-size:19px;margin:2px 0 0;letter-spacing:-.02em;line-height:1.25}
+.o-next p{margin:0;color:var(--mut);font-size:14px}
+.o-next .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.o-next .bt button{height:42px;border-radius:12px;padding:0 14px;font-weight:700;font-size:14px;background:var(--card)}
+.o-next .bt button.y{background:var(--solid);color:var(--onsolid)}
+.o-num strong{font-size:40px;letter-spacing:-.04em;line-height:1;margin-top:auto}
+.o-num span{color:var(--mut);font-size:14px;font-weight:600}
+.o-ring{align-items:flex-start}.o-ring svg{width:84px;height:84px}
+.o-dl ul{list-style:none;padding:0;margin:0}
+.o-dl li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.o-dl li:last-child{border:0}.o-dl li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.o-dl li span{color:var(--mut);white-space:nowrap}
+.sh2{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:34px 0 12px}
+.sh2 h2{font-size:clamp(24px,4vw,32px);font-weight:800}
+.sh2 small{display:block;color:var(--mut);font-size:14px;font-weight:500;letter-spacing:0;margin-top:4px}
+.seg2{display:flex;gap:6px}.seg2 span{font-size:13px;font-weight:700;padding:7px 12px;border-radius:9999px;background:var(--tag);color:var(--mut)}.seg2 span.on{background:var(--solid);color:var(--onsolid)}
+</style>
+
+
+<div id="funderSecs"></div>
+
+<style>
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.row{background:var(--card);border-radius:22px;padding:14px;display:flex;align-items:center;gap:14px;border:1px solid var(--line);position:relative}
+.row>button.main{flex:1;display:flex;align-items:center;gap:14px;text-align:left}
+.row h4{font-size:15.5px;margin:0;letter-spacing:-.01em;line-height:1.25}
+.row p{margin:3px 0 0;font-size:13px;color:var(--mut)}
+.row .sv{color:var(--teald);font-weight:600}
+.kebab{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.kebab svg{width:20px}
+.menu{position:fixed;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(14,26,28,.14);padding:6px;min-width:210px;display:none}
+.menu.on{display:block}
+.menu button,.menu a{display:flex;width:100%;align-items:center;gap:10px;padding:12px;border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink)}
+.menu button:hover,.menu a:hover{background:var(--tag)}
+.menu svg{width:18px;height:18px}
+</style>
+<section class="sec wrap" id="recent" aria-labelledby="recH">
+  <div class="sh"><h3 id="recH">Recent funding <span class="smp">Sample calls</span><small id="recN"></small></h3></div>
+  <div class="list" id="list"></div>
+</section>
+
+<style>
+.how{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:980px){.how{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
+.how .s2{grid-column:span 2}.how .s3{grid-column:span 2}
+@media(min-width:980px){.how .s3{grid-column:span 3}.how .r2{grid-row:span 2}}
+.h-img{padding:0}.h-img>img{width:100%;flex:1;min-height:0;object-fit:contain;display:block;background:#fff}
+.h-img .cap{padding:14px 18px 18px}
+.h-img h3,.h-txt h3{font-size:19px;letter-spacing:-.02em}
+.h-img p,.h-txt p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.h-ph{padding:0;border:0;min-height:300px;justify-content:flex-end;color:#fff}
+.h-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(8,20,22,.78))}
+.h-ph .cap{position:relative;z-index:1;padding:20px}.h-ph h3{font-size:22px;letter-spacing:-.02em;max-width:16ch}.h-ph p{margin:6px 0 0;font-size:14px;opacity:.9}
+.runway{display:grid;gap:8px;margin-top:8px}
+.runway div{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:10px;font-size:14px}
+.runway b{font-weight:800;color:var(--teald)}
+.runway i{display:block;height:30px;border-radius:10px;background:var(--mint);font-style:normal;padding:5px 10px;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.runway i.y{background:var(--sun);color:#0E1A1C}
+.h-plan{background:var(--sun);border:0;color:#0E1A1C}
+.h-plan strong{font-size:30px;letter-spacing:-.04em;line-height:1;margin-top:auto}
+.h-plan p{color:#3b3210!important}
+.tiers{display:grid;gap:6px;margin-top:10px}.tiers span{background:rgba(255,255,255,.55);border-radius:12px;padding:8px 12px;font-size:14px;display:flex;justify-content:space-between}
+</style>
+<section class="wrap" id="how" aria-labelledby="howH" style="padding-bottom:44px">
+  <div class="sh2"><h2 id="howH">How FUNDD* works<small>Discovery, fit, schedule and submit, in one loop</small></h2></div>
+  <div class="how">
+    <div class="tile h-img s3"><img src="img/lifecycle.jpg" alt="Five steps: discover, fit score, parse requirements, schedule, apply and track, with a post-award loop back to discover" loading="lazy"><div class="cap"><h3>One loop from discovery to submitted package</h3><p>Every saved application feeds your document vault and the next eligible call.</p></div></div>
+    <div class="tile h-ph r2"><img src="img/paperwork.jpg" alt="Folders, paper clips and a teal mug on a dark slate desk" loading="lazy"><div class="cap"><h3>People pay for certainty, not another list.</h3><p>No more forty-page PDFs, guessing and missed tax clearances two days before close.</p></div></div>
+    <div class="tile h-txt s2"><h3>The backwards schedule</h3><p>Anchored to the real closing date, with a 48-hour buffer.</p>
+      <div class="runway"><div><b>T−30</b><i style="width:100%">Eligibility lock and gap check</i></div><div><b>T−21</b><i style="width:84%">Pull documents from your vault</i></div><div><b>T−14</b><i style="width:66%">Narrative and budget draft</i></div><div><b>T−7</b><i style="width:46%">Review gate</i></div><div><b>T−2</b><i class="y" style="width:28%">Submit</i></div></div></div>
+    <div class="tile h-ph"><img src="img/advisory.jpg" alt="Two people reviewing a document together at a bright office table" loading="lazy"><div class="cap"><h3>Coach review at T−7</h3><p>Fix weak points before the final PDF.</p></div></div>
+    <div class="tile h-img s3"><img src="img/pipeline.jpg" alt="Pipeline: data sources from government, embassies, banks, DFIs, NGOs and investors flow through ingest and parse, a human verification gate, live schema storage, and out to sector feeds and alerts" loading="lazy"><div class="cap"><h3>A human checks every listing before it goes live</h3><p>Sources are parsed, then a curator verifies eligibility, the exact deadline and a live link.</p></div></div>
+    <button class="tile h-plan" data-go="about"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M9 7h8v8"/></svg></span><img src="img/i-bolt.png" alt="" style="width:44px;height:44px"><strong>From $0</strong><p>Starter, Builder and Studio plans. See what each includes.</p><span class="tiers"><span><b>Starter</b> $0</span><span><b>Builder</b> $15–29/mo</span><span><b>Studio</b> $69–129/mo</span></span></button>
+  </div>
+</section>
+
+<style>
+footer{background:var(--mint);padding:36px 0 calc(36px + env(safe-area-inset-bottom))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end;justify-content:space-between}
+footer img{height:34px}
+footer p{margin:10px 0 0;font-size:14px;max-width:46ch;color:var(--mut)}
+footer nav{display:flex;gap:4px;flex-wrap:wrap}
+footer nav button{padding:10px 12px;border-radius:12px;font-weight:600;font-size:14px}
+footer nav button:hover{background:var(--card)}
+</style>
+<footer><div class="wrap">
+  <div><img src="logo.png" alt="fundd*"><p>Curated funding from governments, embassies, banks, DFIs and investors, with the paperwork turned into a plan.</p></div>
+  <nav id="fnav"></nav>
+</div></footer>
+
+<style>
+.back{position:fixed;inset:0;background:rgba(10,10,10,.5);z-index:50;opacity:0;pointer-events:none;transition:opacity .3s}
+.back.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;z-index:55;background:var(--card);display:flex;flex-direction:column;transition:transform .38s cubic-bezier(.2,.8,.2,1);left:0;right:0;bottom:0;max-height:92vh;height:92vh;border-radius:28px 28px 0 0;transform:translateY(105%)}
+.panel.on{transform:none}
+.panel.short{height:auto}
+@media(min-width:760px){.panel{left:auto;top:0;bottom:0;height:100%;max-height:none;width:min(480px,100%);border-radius:28px 0 0 28px;transform:translateX(105%)}.panel.short{height:100%}}
+.grab{width:44px;height:5px;border-radius:5px;background:var(--line);margin:10px auto 0;flex:none}
+@media(min-width:760px){.grab{display:none}}
+.ph{display:flex;align-items:center;gap:6px;padding:8px 10px;flex:none}
+.ph b{flex:1;text-align:center;font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pb{flex:1;overflow-y:auto;padding:6px 20px 24px;overscroll-behavior:contain}
+.pf{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;background:var(--card)}
+.sq{width:56px;height:56px;border-radius:16px;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;color:var(--ink)}
+.sq svg{width:22px}.sq.on{background:var(--sun);border-color:var(--sun);color:#0A0A0A}
+.cta{flex:1;height:56px;border-radius:16px;background:var(--solid);color:var(--onsolid);font-weight:700;font-size:16px}
+.wa{color:#fff;background:#1F9D55}
+</style>
+<div class="back" id="back"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="pTitle"><div class="grab"></div><div class="ph" id="ph"></div><div class="pb" id="pb"></div><div class="pf" id="pf" hidden></div></aside>
+<div class="menu" id="menu" role="menu"></div>
+
+<style>
+.dh{text-align:center;padding:8px 0 6px}
+.dh .lg{width:84px;height:84px;border-radius:22px;margin:0 auto 14px;font-size:24px}
+.dh h2{font-size:24px;font-weight:700}
+.dh .amt{color:var(--mut);margin-top:6px;font-weight:600}
+.tags{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.tags span{border:1px solid var(--line);font-size:12.5px;padding:4px 11px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9999px;padding:4px;margin:20px 0 18px}
+.seg button{height:46px;border-radius:9999px;font-weight:700;font-size:15px;color:var(--mut)}
+.seg button[aria-selected=true]{background:var(--sun);color:#0A0A0A}
+.pb h5{font-size:16px;margin:20px 0 8px;letter-spacing:-.01em}
+.pb p,.pb li{font-size:15px;color:color-mix(in srgb,var(--ink) 80%,var(--mut))}
+.pb ul{padding-left:20px;margin:0}.pb li{margin:6px 0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.facts div{background:var(--tag);border-radius:16px;padding:12px}
+.facts small{display:block;font-size:12.5px;color:var(--mut)}.facts strong{font-size:15px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--teal);flex:none;margin:1px 0 0}
+.ck span{font-size:15px}.ck em{display:block;font-style:normal;font-size:13px;color:var(--mut)}
+.ck input:checked+span{text-decoration:line-through;color:var(--mut)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;min-height:28px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:9px;background:var(--ob);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.gen{width:100%;height:54px;border-radius:16px;border:1.5px solid var(--ink);font-weight:700;margin-top:18px}
+.share{display:flex;gap:8px;margin-top:10px}
+.share a,.share button{flex:1;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none}
+.share button{background:var(--tag)}
+.share svg{width:18px}
+.bar{height:8px;background:var(--tag);border-radius:8px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--teal);border-radius:8px}
+.navl{list-style:none;padding:0;margin:0}
+.navl button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:16px 4px;font-size:22px;font-weight:700;letter-spacing:-.02em;border-bottom:1px solid var(--line);text-align:left}
+.navl small{font-size:13px;color:var(--mut);font-weight:600;letter-spacing:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:40px;padding:0 14px;border-radius:9999px;background:var(--tag);font-weight:600;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--sun);color:#0A0A0A}
+.mini{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.mini .lg{width:44px;height:44px;border-radius:13px;font-size:13px}
+.mini h4{margin:0;font-size:15px;line-height:1.25}.mini p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.stat div{background:var(--ob);color:#fff;border-radius:18px;padding:14px}
+.stat strong{display:block;font-size:26px;letter-spacing:-.03em}.stat small{font-size:12.5px;color:#B5B9C0}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--solid);color:var(--onsolid);padding:12px 18px;border-radius:14px;font-weight:600;font-size:14px;z-index:80;opacity:0;transition:all .3s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}body:has(.panel.on) .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+</style>
+<style>
+.mp{position:fixed;inset:0;z-index:70;background:#050505;color:#fff;overflow-y:auto;overscroll-behavior:contain;opacity:0;pointer-events:none;transform:translateY(24px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.mp.on{opacity:1;pointer-events:auto;transform:none}
+.mp .col{max-width:620px;margin:0 auto;min-height:100%;position:relative;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.mp .hero{position:relative;height:max(380px,60vh);overflow:hidden;background:#1a1a1a}
+.mp .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.mp .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.35) 0%,rgba(5,5,5,0) 22%,rgba(5,5,5,0) 45%,rgba(5,5,5,.82) 80%,#050505 100%)}
+.mp .hero .ini{position:absolute;inset:0;display:grid;place-items:center;font:800 110px/1 "Plus Jakarta Sans",sans-serif;color:rgba(255,255,255,.12);background:radial-gradient(circle at 50% 35%,#1D6670,#050505 75%)}
+.mp .tb{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 14px 0}
+.mp .tb button{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.28);backdrop-filter:blur(10px)}
+.mp .tb svg{width:24px;height:24px}
+.mp .head{position:relative;z-index:1;margin-top:-150px;padding:0 24px}
+.mp h1{font-size:clamp(36px,9vw,54px);font-weight:800;line-height:1.02;letter-spacing:-.035em;color:#fff;text-wrap:balance}
+.mp .sub{color:#9a9a9a;font-size:16px;margin-top:10px}
+.mp .bio{color:#e9e9e9;font-size:16.5px;line-height:1.55;margin:18px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.mp .bio.open{-webkit-line-clamp:unset}
+.mp .acts{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:22px -24px 0;padding:0 24px}
+.mp .acts::-webkit-scrollbar{display:none}
+.mp .acts>*{flex:none;height:52px;border-radius:9999px;padding:0 22px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px;background:#1d1d1d;color:#fff;text-decoration:none}
+.mp .acts>.w{background:#fff;color:#050505}
+.mp .acts svg{width:20px;height:20px}
+.mp .tabs{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);margin-top:30px;background:#050505;border-bottom:1px solid #1e1e1e}
+.mp .tabs button{height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#5c5c5c;font-size:11.5px;font-weight:700;transition:color .2s}
+.mp .tabs button svg{width:24px;height:24px}
+.mp .tabs button[aria-selected=true]{color:#fff}
+.mp .tabs i{position:absolute;bottom:-1px;left:0;height:2px;width:25%;background:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mp .pan{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start}
+.mp .pan::-webkit-scrollbar{display:none}
+.mp .pan>section{flex:0 0 100%;scroll-snap-align:start;padding:24px;min-height:44vh}
+.mp h3{font-size:20px;letter-spacing:-.02em;margin:0 0 14px}
+.mp .kvd{display:grid;gap:2px}
+.mp .kvd div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid #1c1c1c;font-size:15px}
+.mp .kvd dt{color:#8a8a8a;margin:0}.mp .kvd dd{margin:0;overflow-wrap:anywhere;color:#f1f1f1}
+.mp .kvd a{color:#fff;font-weight:700}
+.mp p{color:#cfcfcf;font-size:15.5px;line-height:1.6}
+.mp .card2{display:flex;gap:14px;align-items:center;width:100%;text-align:left;padding:14px;border-radius:18px;background:#141414;margin-bottom:10px}
+.mp .card2 .lg{width:48px;height:48px}
+.mp .card2 b{display:block;font-size:15.5px}.mp .card2 span{font-size:13.5px;color:#9a9a9a}
+.mp .smp{margin-left:0}
+.mp .cpy{color:#FFCC2F;font-weight:700;font-size:13px;padding:2px 6px}
+.shot{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.86);display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+.shot.on{display:flex}
+.shot img{max-height:72vh;max-width:100%;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.shot .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.shot .row>*{height:50px;border-radius:9999px;padding:0 22px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#1d1d1d;color:#fff}
+.shot .row>.w{background:#fff;color:#050505}
+.shot small{color:#aaa;font-size:13px;text-align:center}
+</style>
+<div class="mp" id="mp" role="dialog" aria-modal="true" aria-labelledby="mpT"></div>
+<div class="shot" id="shot" role="dialog" aria-modal="true" aria-label="Share image"><img id="shotImg" alt="Shareable image of this ministry profile"><div class="row"><button class="w" id="shotSave">Save JPEG</button><a id="shotWa" target="_blank" rel="noopener" style="background:#1F9D55">WhatsApp link</a><button id="shotClose">Close</button></div><small id="shotNote">Saved images include the FUNDD* logo.</small></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+.fu{width:224px}
+.fu p.s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fu .who{color:var(--ink);font-weight:600}
+.lg.fl{background:#fff;font-size:30px;line-height:1;box-shadow:inset 0 0 0 1px var(--line)}
+.k-dfi{background:#1F4E55;color:#fff}
+.smp{display:inline-block;vertical-align:middle;background:var(--sun);color:#0A0A0A;font-size:11px;padding:2px 8px;border-radius:9999px;font-weight:700;letter-spacing:0;margin-left:6px}
+.fit{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:9999px;white-space:nowrap}
+.fit::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.fit.g{background:light-dark(#DCF3E6,#123524);color:light-dark(#0F6B3A,#7EE0A8)}
+.fit.a{background:light-dark(#FFF3CC,#3A3010);color:light-dark(#7A5A00,#FFD866)}
+.fit.r{background:light-dark(#FDE2E1,#3D1716);color:light-dark(#A3231B,#FF9C95)}
+.seeall{font-size:14px;font-weight:700;color:var(--teal);padding:10px 8px;white-space:nowrap}
+.kv{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;font-size:15px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;overflow-wrap:anywhere}
+.kv a{color:var(--teal);font-weight:600}
+.inl{color:var(--teal);font-weight:700;font-size:13px;padding:2px 6px}
+.dq{display:flex;align-items:center;gap:8px;background:var(--tag);border-radius:14px;padding:0 14px;height:48px;margin:4px 0 8px;position:sticky;top:0;z-index:1}
+.dq input{flex:1;border:0;background:none;font:500 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);outline:none}
+.ringw{display:flex;gap:16px;align-items:center;margin:8px 0}
+.ringw svg{width:92px;height:92px;flex:none}
+.next{background:var(--ob);color:#fff;border-radius:22px;padding:18px;margin:14px 0}
+.next small{color:var(--sun);font-weight:700;font-size:12.5px}
+.next h4{margin:6px 0 2px;font-size:18px;letter-spacing:-.02em;line-height:1.25}
+.next p{color:#B5B9C0!important;margin:0 0 12px;font-size:14px!important}
+.next .bt{display:flex;gap:8px;flex-wrap:wrap}.next .bt button{height:44px;border-radius:12px;padding:0 14px;font-weight:700;font-size:14px;background:#262626;color:#fff}
+.next .bt button.y{background:var(--sun);color:#0A0A0A}
+.slider{background:var(--tag);border-radius:18px;padding:14px;margin-top:12px}
+.slider input{width:100%;accent-color:var(--teal);height:36px}
+.slider b{font-size:20px;letter-spacing:-.02em}
+.msg{font-size:14px;font-weight:600;margin:4px 0 0}
+.msg.ok{color:light-dark(#0F6B3A,#7EE0A8)}.msg.bad{color:light-dark(#A3231B,#FF9C95)}
+.phase{font-size:12px;font-weight:800;color:var(--teal);margin:16px 0 0;letter-spacing:.01em}
+.plans{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-top:8px}
+.plans div{border:1.5px solid var(--line);border-radius:18px;padding:14px}
+.plans div.hot{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 12%,var(--card))}
+.plans strong{font-size:22px;letter-spacing:-.03em;display:block}
+.plans small{color:var(--mut);font-size:13px}
+.plans ul{padding-left:18px;margin:8px 0 0}.plans li{font-size:13.5px!important;margin:4px 0}
+.cls{display:grid;gap:8px;margin-top:8px}
+.cls div{background:var(--tag);border-radius:16px;padding:12px 14px}
+.cls b{display:block;font-size:15px}.cls span{font-size:13.5px;color:var(--mut)}
+.alert{display:flex;width:100%;margin-top:18px;height:52px;border-radius:16px;align-items:center;justify-content:center;gap:8px;font-weight:700;text-decoration:none}
+.alert svg{width:20px}
+.ck input[data-vault]:checked+span{text-decoration:none;color:inherit}
+.fu.hasflag{padding-top:0;overflow:hidden}
+.flagb{display:block;margin:0 -16px 4px;aspect-ratio:1.9;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+.flagb img{width:100%;height:100%;object-fit:cover;display:block}
+.flagh{margin:-6px -20px 16px;aspect-ratio:1.9;max-height:260px;overflow:hidden;border-bottom:1px solid var(--line);background:#fff}
+.flagh img{width:100%;height:100%;object-fit:cover;display:block}
+.lg.fl{padding:0!important;width:72px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.lg.fl img{object-fit:cover;border-radius:0}
+.mini .lg.fl{width:70px;height:44px;border-radius:10px}
+.row .lg.fl{width:72px;height:46px}
+
+
+.por{display:block;position:relative;margin:0 -16px 4px;height:190px;overflow:hidden;background:var(--mint);border-bottom:1px solid var(--line)}
+.por img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;transition:transform .5s}
+.fu:hover .por img{transform:scale(1.04)}
+.por .pn{position:absolute;left:10px;bottom:10px;font-size:11px;font-weight:700;background:rgba(255,255,255,.88);color:#1D6670;padding:3px 9px;border-radius:9999px}
+.por.ph{background:radial-gradient(120% 120% at 20% 0%,var(--mintl),var(--mint));display:flex;align-items:flex-end;justify-content:center}
+.por.ph svg{width:150px;height:150px;fill:color-mix(in srgb,var(--teald) 16%,transparent)}
+.por.ph b{position:absolute;top:50%;left:50%;transform:translate(-50%,-62%);width:64px;height:64px;border-radius:50%;background:var(--card);color:var(--teald);display:grid;place-items:center;font:800 22px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;box-shadow:0 6px 18px rgba(14,26,28,.1)}
+.porh{margin:-6px -20px 16px;height:280px;overflow:hidden;border-bottom:1px solid var(--line);background:var(--mint)}
+.porh img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.bankb{display:flex;align-items:center;justify-content:center;margin:0 -16px 4px;height:124px;padding:30px 24px 18px;background:radial-gradient(130% 140% at 0% 0%,#fff 35%,var(--st));border-bottom:1px solid var(--line);position:relative}
+.bankb img{max-width:82%;max-height:68px;min-height:0;mix-blend-mode:multiply;object-fit:contain;display:block;transition:transform .4s}
+.fu:hover .bankb img{transform:scale(1.05)}
+.bankb.dk{background:radial-gradient(130% 140% at 0% 0%,color-mix(in srgb,var(--st) 82%,#fff),var(--st))}
+.bankb.dk img{filter:none;mix-blend-mode:normal}
+.bankb .lic{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;background:rgba(255,255,255,.85);color:#1D6670;padding:3px 9px;border-radius:9999px;letter-spacing:.01em}
+.bankb.mono b{font:800 42px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--teald)}
+.bankh{margin:-6px -20px 16px;aspect-ratio:2.2;max-height:230px;display:grid;place-items:center;padding:34px 40px;background:radial-gradient(130% 140% at 0% 0%,#fff 35%,var(--st));border-bottom:1px solid var(--line)}
+.bankh.dk{background:var(--st)}
+.bankh{display:flex;align-items:center;justify-content:center;height:200px;aspect-ratio:auto}.bankh img{max-width:min(80%,320px);max-height:110px;object-fit:contain;mix-blend-mode:multiply}.bankh.dk img{mix-blend-mode:normal}
+.lg.lgo{background:radial-gradient(130% 140% at 0% 0%,#fff 40%,var(--st));box-shadow:inset 0 0 0 1px var(--line);width:72px;padding:6px 8px}
+.lg.lgo.dk{background:var(--st)}
+.lg.lgo{display:flex;align-items:center;justify-content:center}.lg.lgo img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;mix-blend-mode:multiply}.lg.lgo.dk img{mix-blend-mode:normal}
+.mini .lg.lgo{width:70px;height:44px;border-radius:10px}
+.av.flags .avl{display:flex;align-items:center;justify-content:center;background:#fff;padding:3px}.av.flags .avl{overflow:hidden}.av.flags .avl img{width:auto;height:auto;max-width:100%;max-height:22px;object-fit:contain;mix-blend-mode:multiply;border:0;aspect-ratio:auto;border-radius:0}
+.av.flags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.av.flags>*{width:100%;height:auto;aspect-ratio:1.9;border-radius:6px;margin:0;border:1px solid var(--line);object-fit:cover}
+
+</style>
+<style>
+.back{background:rgba(14,26,28,.32)}
+.stat div{background:var(--mint);color:var(--ink)}.stat small{color:var(--mut)}
+.next{background:var(--mint);color:var(--ink)}.next small{color:var(--teald)}.next p{color:var(--mut)!important}
+.next .bt button{background:var(--card);color:var(--ink)}.next .bt button.y{background:var(--solid);color:var(--onsolid)}
+.steps li::before{background:var(--teald);color:var(--onsolid)}
+.dh .lg{width:88px;height:88px;border-radius:24px;margin:0 auto 14px;font-size:24px}
+.dh .lg.fl{padding:18px 12px}
+.gen{border-color:var(--teald);color:var(--teald)}
+.navl button:hover{color:var(--teald)}
+</style>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I={
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ bm:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+ bmf:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>',
+ link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+ l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>',
+ r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>',
+ srch:'<svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>'
+};
+$('#hatch').innerHTML=Array.from({length:16},(_,i)=>`<line x1="-130" x2="130" y1="${-120+i*15}" y2="${-120+i*15}"/>`).join('');
+
+/* ---------- taxonomy (from the platform spec) ---------- */
+const SECTORS=[['Agritech & Food','farming, inputs, cold-chain, processing'],['Clean Energy & Climate','solar, off-grid, carbon, resilience'],['Fintech','payments, lending, insurtech, inclusion'],['Healthtech','clinics, diagnostics, pharma, supply'],['Manufacturing','light manufacturing, textiles, FMCG'],['Creative Economy','film, music, design, gaming, arts'],['Tourism & Hospitality','eco-lodges, heritage, culinary, travel'],['Edtech & Skills','schools, vocational training, workforce'],['Trade & Logistics','cross-border, e-mobility, warehousing'],['Proptech & Infrastructure','affordable housing, water, urban build'],['Digital, SaaS & AI','enterprise tools, dev platforms, data'],['Impact & Cross-Cutting','women-led, youth-led, rural, NGO']];
+const SECD=Object.fromEntries(SECTORS);
+const CLASSES={gov:'Government',emb:'Embassy',bank:'Bank',dfi:'DFI',ngo:'NGO',inv:'Private Investor'};
+const CLASSINFO={gov:['Matching grants, tax incentives, SME, youth and women funds','Fiscal-year calls or rolling intakes'],emb:['Small grants, cultural awards, civic and bilateral funds','Annual or twice-yearly fixed windows'],bank:['Working capital, asset finance, green credit lines, guarantees','Continuous or quarterly allocations'],dfi:['Concessional debt, blended finance, technical-assistance grants','Multi-stage: expression of interest, then full proposal'],ngo:['Non-dilutive grants, fellowships, challenge prizes, stipends','Cohort or thematic annual calls'],inv:['Equity, SAFEs and convertible notes, revenue-based, impact funds','Always-on, rolling pitch intake']};
+const INSTR=['Grant','Loan','Equity'];
+
+/* ---------- sample calls (illustrative; fictional funders) ---------- */
+const SF=[
+ ['s-nordic','emb','Nordic Partnership Fund','NPF','Clean energy and climate-smart innovation in southern Africa.'],
+ ['s-franco','emb','Francophone Culture Window','FCW','Co-productions, festivals and creative exchange.'],
+ ['s-lowlands','emb','Lowlands Circular Economy Fund','LCE','Recycling, reuse and resource-efficient manufacturing.'],
+ ['s-nyanga','gov','Nyanga Regional Development Agency','NRD','Irrigation, rural enterprise and value chains in the eastern districts.'],
+ ['s-midlands','gov','Midlands SME Matching Fund','MSF','Matching grants and soft loans for local manufacturers and women-led SMEs.'],
+ ['s-eastern','gov','Eastern Districts Tourism Fund','EDT','Heritage sites, community lodges and guiding.'],
+ ['s-msasa','bank','Msasa Commercial Bank','MCB','SME working capital and hospitality asset finance.'],
+ ['s-mukuvisi','bank','Mukuvisi Green Credit','MGC','Green credit lines for solar, efficiency and clean transport.'],
+ ['s-zambezi','bank','Zambezi Trade Finance','ZTF','Export pre-shipment finance and trade guarantees.'],
+ ['s-highveld','bank','Highveld Microfinance','HMF','Micro-loans and group lending for informal and rural traders.'],
+ ['s-caf','dfi','Continental Agro Finance Facility','CAF','Blended finance for agro-processors and aggregators.'],
+ ['s-kopje','dfi','Kopje Development Bank','KDB','Long-tenor infrastructure and housing finance with partial guarantees.'],
+ ['s-baobab','ngo','Baobab Futures Foundation','BFF','Youth enterprise and climate adaptation grants.'],
+ ['s-shamwari','ngo','Shamwari Impact Trust','SIT','Fellowships for young founders in fintech and social enterprise.'],
+ ['s-ilanga','ngo','Ilanga Creative Fund','ICF','Micro-grants for music, film, design and craft producers.'],
+ ['s-mopane','ngo','Mopane Health Alliance','MHA','Innovation windows for primary care and rural health delivery.'],
+ ['s-savanna','ngo','Savanna Learning Fund','SLF','Digital classrooms, teacher training and learning tools.'],
+ ['s-kariba','inv','Kariba Angels','KA','Pre-seed and seed fintech and commerce platforms.'],
+ ['s-granite','inv','Granite Ventures','GV','B2B software, logistics and marketplaces across SADC.'],
+ ['s-limpopo','inv','Limpopo Seed Partners','LSP','Agritech, food processing and rural commerce.'],
+ ['s-hwange','inv','Hwange Capital','HC','Clean energy developers and productive-use businesses.'],
+ ['s-matobo','inv','Matobo Growth Fund','MGF','Health platforms, diagnostics and pharmacy networks.']
+].map(([id,cls,n,mark,sum])=>({id,cls,n,mark,sum,sample:true}));
+const O=[
+ ['o1','Nordic Clean Energy Challenge','s-nordic','Clean Energy & Climate','Grant',15e3,120e3,45,1],
+ ['o2','Women-Led SME Growth Facility','s-midlands','Impact & Cross-Cutting','Loan',5e3,50e3,30,1],
+ ['o3','Smart Irrigation Pilot Fund','s-nyanga','Agritech & Food','Grant',10e3,80e3,60,1],
+ ['o4','Creative Economy Micro-Grants','s-ilanga','Creative Economy','Grant',2e3,15e3,21,1],
+ ['o5','Green SME Credit Line','s-mukuvisi','Clean Energy & Climate','Loan',25e3,250e3,75],
+ ['o6','Pre-Seed Fintech Cheques','s-kariba','Fintech','Equity',20e3,100e3,40,1],
+ ['o7','Continental Agro Growth Facility','s-caf','Agritech & Food','Loan',250e3,2e6,95],
+ ['o8','Heritage Tourism Revival Grant','s-eastern','Tourism & Hospitality','Grant',5e3,40e3,35],
+ ['o9','Digital Skills Classroom Fund','s-savanna','Edtech & Skills','Grant',8e3,60e3,50],
+ ['o10','Rural Clinic Innovation Window','s-mopane','Healthtech','Grant',15e3,100e3,28,1],
+ ['o11','Export Readiness Trade Loan','s-zambezi','Trade & Logistics','Loan',50e3,500e3,65],
+ ['o12','Agri Value-Chain Seed Round','s-limpopo','Agritech & Food','Equity',100e3,500e3,55],
+ ['o13','Francophone Culture Production Fund','s-franco','Creative Economy','Grant',3e3,25e3,18],
+ ['o14','Hospitality Upgrade Loan','s-msasa','Tourism & Hospitality','Loan',20e3,150e3,80],
+ ['o15','Youth Fintech Fellowship','s-shamwari','Fintech','Grant',5e3,20e3,25],
+ ['o16','Circular Manufacturing Grant','s-lowlands','Manufacturing','Grant',20e3,150e3,70],
+ ['o17','Affordable Housing Builders Facility','s-kopje','Proptech & Infrastructure','Loan',100e3,1.5e6,88],
+ ['o18','Series A Health Platforms','s-matobo','Healthtech','Equity',500e3,2e6,100],
+ ['o19','B2B SaaS Seed Programme','s-granite','Digital, SaaS & AI','Equity',150e3,750e3,62],
+ ['o20','Micro-Enterprise Starter Loan','s-highveld','Impact & Cross-Cutting','Loan',500,5e3,15],
+ ['o21','Climate Resilience Youth Grants','s-baobab','Clean Energy & Climate','Grant',3e3,20e3,33],
+ ['o22','Productive-Use Energy Round','s-hwange','Clean Energy & Climate','Equity',500e3,3e6,85],
+ ['o23','Local Manufacturing Matching Grant','s-midlands','Manufacturing','Grant',10e3,75e3,48,1],
+ ['o24','Cold-Chain Logistics Loan','s-zambezi','Trade & Logistics','Loan',30e3,300e3,58],
+ ['o25','AI for Agriculture Challenge Prize','s-nordic','Digital, SaaS & AI','Grant',10e3,50e3,40]
+];
+const today=new Date();today.setHours(0,0,0,0);
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmtD=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const money=n=>n>=1e6?'$'+(n/1e6).toString().replace(/\.0$/,'')+'M':n>=1e3?'$'+Math.round(n/1e3)+'k':'$'+n;
+const OPP=O.map(([id,title,fid,sector,inst,min,max,days,feat])=>({id,title,fid,sector,inst,min,max,days,feat:!!feat,dl:addD(today,days),posted:110-days}));
+const OB=Object.fromEntries(OPP.map(o=>[o.id,o]));
+const range=o=>`${money(o.min)} – ${money(o.max)}`;
+const status=o=>o.days<=21?'Closing soon':'Open';
+
+/* directory: real records from the content pack, loaded from directory.json */
+let DIR=[];let FB=Object.fromEntries(SF.map(f=>[f.id,f]));
+
+const ELIG={gov:'Registered Zimbabwean businesses, cooperatives and community trusts in good standing with ZIMRA.',emb:'Registered non-profits, community groups, schools and social enterprises operating in Zimbabwe.',bank:'Registered businesses with at least 12 months of trading history and a bank account in their name.',dfi:'Established companies with audited financials, ESG policies and co-financing in place.',ngo:'Early-stage ventures, youth-led organisations and community groups with a clear local impact.',inv:'Incorporated startups with a working product, early traction and a founding team committed full time.'};
+const DOCS={
+ Grant:[['reg','Company or organisation registration certificate'],['tax','ZIMRA tax clearance (ITF263), issued in the last 12 months'],['prop','Project narrative, max 1,200 words'],['fin','24-month budget and cash-flow forecast'],['ref','Two reference or support letters'],['cv','CVs of the key team']],
+ Loan:[['reg','Certificate of incorporation and CR14'],['bank','12 months of bank statements'],['fin','Audited or management accounts (2 years)'],['prop','Business plan with cash-flow projection'],['col','Collateral or guarantee documents'],['tax','ZIMRA tax clearance (ITF263)'],['kyc','KYC documents for all directors']],
+ Equity:[['deck','Pitch deck, 12 to 15 slides'],['fin','Financial model, 3 to 5 years'],['cap','Cap table'],['trac','Traction and unit-economics summary'],['reg','Company registration documents'],['cv','Founder bios and references']]
+};
+const STEPS={
+ Grant:['Read the call guidelines and confirm every hard eligibility gate','Create an applicant account on the funder portal','Draft each answer against the evaluator scoring rubric','Attach the budget, workplan and support letters','Upload the signed PDF package and keep the reference number'],
+ Loan:['Book a pre-assessment with the credit officer','Prepare financials, statements and the business plan','Submit the loan application with KYC and collateral papers','Attend the site visit and credit committee questions','Sign the facility letter and meet drawdown conditions'],
+ Equity:['Send a short intro email with the pitch deck','Take the first call with a partner','Open the data room: model, cap table, traction','Pass due diligence and reference checks','Negotiate the term sheet and close the round']
+};
+const DELIV={Grant:['Quarterly narrative and financial reports','A final impact report with before-and-after evidence','Funder visibility on project materials'],Loan:['Monthly repayments on the agreed schedule','Quarterly management accounts','Proof that funds were used for the stated purpose'],Equity:['Monthly investor update','Board seat or observer rights for the lead investor','Agreed milestones for the next round']};
+const VAULT=[['reg','Company registration / CR14','Permanent'],['tax','ZIMRA tax clearance (ITF263)','Renew every 12 months'],['bank','12 months of bank statements','Refresh quarterly'],['fin','Accounts and cash-flow model','Refresh yearly'],['deck','Pitch deck','Refresh each round'],['cv','Team CVs and bios','Refresh yearly'],['prop','Organisation profile and narrative','Refresh yearly'],['kyc','Director KYC (IDs, proof of residence)','Refresh yearly']];
+
+/* ---------- state ---------- */
+let S={saved:[],lists:{},follow:[],vault:{},profile:null,hrs:6,snooze:{}};
+try{const s=JSON.parse(localStorage.getItem('fundd-v1'));if(s&&typeof s==='object')S={...S,...s,saved:Array.isArray(s.saved)?s.saved:[],lists:s.lists||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem('fundd-v1',JSON.stringify(S))}catch(e){}updVault();if(typeof updNav==='function')updNav();if(cur&&cur.v==='dash'&&panel.classList.contains('on'))setTimeout(()=>paint(true))};
+const isSaved=id=>S.saved.includes(id);
+const toggleSave=id=>{const on=!isSaved(id);S.saved=on?[...S.saved,id]:S.saved.filter(x=>x!==id);save();toast(on?'Saved to your calls':'Removed from saved');render();return on};
+const realLists=()=>Object.keys(S.lists).filter(k=>OB[k]);
+const FL={q:'',sec:new Set(),cls:new Set(),inst:new Set(),dl:0};
+
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const flag=iso=>iso?iso.toUpperCase().replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0))):'';
+const mono=n=>{const p=n.match(/\(([A-Za-z]{2,5})\)/);if(p)return p[1].toUpperCase();const w0=n.split(/\s/)[0];if(/^[A-Z]{2,4}$/.test(w0))return w0;
+ return n.replace(/\(.*?\)/g,'').split(/[\s/,&.-]+/).filter(w=>w&&!/^(of|and|the|ministry|minister|limited|ltd|bank|zimbabwe|for|state)$/i.test(w)).map(w=>w[0]).join('').toUpperCase().slice(0,3)||n[0]};
+const logo=(f,cls='')=>f.logo?`<span class="lg lgo${f.dk?' dk':''} ${cls}" style="--st:${esc(f.st)}"><img src="${esc(f.logo)}" alt="${esc(f.n)} logo" loading="lazy"></span>`:f.flag?`<span class="lg fl ${cls}"><img src="${esc(f.flag)}" alt="Flag of ${esc(f.n)}" loading="lazy"></span>`:f.pic?`<span class="lg ${cls}"><img src="${esc(f.pic)}" alt="Portrait of ${esc(f.lead||f.n)}" loading="lazy"></span>`:`<span class="lg k-${f.cls} ${cls}">${esc(f.mark||mono(f.n))}</span>`;
+const fname=f=>f.cls==='emb'&&!f.sample?(/Delegation|Holy See/.test(f.n)?f.n:'Embassy of '+f.n):f.n;
+const shareURL=id=>location.href.split('#')[0]+'#'+id;
+const waHref=o=>{const f=FB[o.fid];return 'https://wa.me/?text='+encodeURIComponent(`${o.title} — ${fname(f)}\nTicket: ${range(o)} (${o.inst})\nDeadline: ${fmtD(o.dl)}\n(Sample listing on FUNDD*) ${shareURL(o.id)}`)};
+const waFunder=f=>'https://wa.me/?text='+encodeURIComponent(`${fname(f)} — ${f.sum||''}${f.web?'\n'+f.web:''}\nFound on FUNDD*: ${shareURL(f.id)}`);
+const copy=async(t,m='Link copied')=>{try{await navigator.clipboard.writeText(t);toast(m)}catch(e){toast('Copy blocked here. Select the text to copy')}};
+
+const fit=o=>{const p=S.profile;if(!p||(!p.sec.length&&!p.inst.length))return '';const a=!p.sec.length||p.sec.includes(o.sector),b=!p.inst.length||p.inst.includes(o.inst);
+ return a&&b?'<span class="fit g">Strong fit</span>':a||b?'<span class="fit a">Partial fit</span>':'<span class="fit r">Gap to close</span>'};
+const match=o=>{const f=FB[o.fid];
+ if(FL.sec.size&&!FL.sec.has(o.sector))return false;
+ if(FL.cls.size&&!FL.cls.has(f.cls))return false;
+ if(FL.inst.size&&!FL.inst.has(o.inst))return false;
+ if(FL.dl&&o.days>FL.dl)return false;
+ if(FL.q){const q=FL.q.toLowerCase();if(![o.title,f.n,o.sector,o.inst,CLASSES[f.cls]].join(' ').toLowerCase().includes(q))return false}
+ return true};
+const fMatch=f=>(!FL.cls.size||FL.cls.has(f.cls))&&(!FL.q||[f.n,f.sum,f.lead,f.stage,f.cat].join(' ').toLowerCase().includes(FL.q.toLowerCase()));
+const nF=()=>FL.sec.size+FL.cls.size+FL.inst.size+(FL.dl?1:0);
+
+/* ---------- home ---------- */
+const featCard=(o,i)=>{const f=FB[o.fid];return `<button class="fc c${i%3}" data-open="${o.id}"><span class="r1">${logo(f)}<span class="amt">${range(o)}</span></span><span><h4>${esc(o.title)}</h4><span class="by">${esc(f.n)} · Zimbabwe</span></span><span class="tg"><span class="pill">${o.inst}</span><span class="pill">${esc(o.sector)}</span><span class="pill ${o.days<=21?'o':''}">${status(o)}</span></span></button>`};
+const rowCard=o=>{const f=FB[o.fid];return `<div class="row"><button class="main" data-open="${o.id}">${logo(f)}<span><h4>${esc(o.title)}</h4><p>${esc(f.n)} · ${o.inst} · closes ${fmtD(o.dl)}${isSaved(o.id)?' · <span class="sv">Saved</span>':''}</p>${fit(o)?`<p>${fit(o)}</p>`:''}</span></button><button class="kebab" data-menu="${o.id}" aria-label="More actions for ${esc(o.title)}">${I.dots}</button></div>`};
+const SECS=[['gov','Government ministries','Zimbabwe line ministries, ministers and mandates'],['emb','Embassies in Zimbabwe','Missions in Harare and their funding and cooperation areas'],['bank','Banks & credit lines','RBZ-licensed banks and their SME and business funding focus'],['dfi','Development finance','Development banks and DFI venture arms'],['inv','Private investors & angels','Pan-African VCs, angel networks and impact funds']];
+const funderCard=f=>{
+ const who=f.cls==='gov'?f.lead:f.cls==='emb'?(f.lead||'Head of mission not listed'):f.cls==='inv'||f.cls==='dfi'?(f.stage||f.cat||f.lead):f.cat;
+ const isG=f.cls==='gov'&&!f.sample;const ini=(f.lead||'').replace(/\(.*?\)/g,'').replace(/\b(Hon|Dr|Prof|Sen|Amb|Lt|Gen|Rtd|Brig|Mr|Mrs|Ms|Eng)\.?(?=\s|$)/g,'').trim().split(/\s+/).filter(w=>/^[A-Z]/.test(w));const inits=ini.length?(ini[0][0]+(ini.length>1?ini[ini.length-1][0]:'')):'';
+ const por=isG?(f.pic?`<span class="por"><img src="${esc(f.pic)}" alt="Portrait of ${esc(f.lead)}" loading="lazy"><span class="pn">Minister</span></span>`:`<span class="por ph"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="46" r="22"/><path d="M18 120c4-26 21-40 42-40s38 14 42 40z"/></svg><b>${esc(inits)}</b><span class="pn">Portrait to be added</span></span>`):'';
+ const isB=/^b\d/.test(f.id)||f.cls==='dfi';const lic=/^b\d/.test(f.id)?'<span class="lic">RBZ-licensed</span>':'';const ban=f.logo?`<span class="bankb${f.dk?' dk':''}" style="--st:${esc(f.st)}">${lic}<img src="${esc(f.logo)}" alt="${esc(f.n)} logo" loading="lazy"></span>`:isB?`<span class="bankb mono" style="--st:var(--mint)">${lic}<b>${esc(mono(f.n))}</b></span>`:'';
+ return `<button class="fu${f.flag||ban||por?' hasflag':''}" data-funder="${f.id}">${por?por:ban?ban:f.flag?`<span class="flagb"><img src="${esc(f.flag)}" alt="Flag of ${esc(f.n)}" loading="lazy"></span>`:logo(f)}<h4>${esc(fname(f))}</h4><p class="who">${esc(who||'')}</p><p class="s">${esc(f.sum||'')}</p><span class="pp"><span class="pill">${f.cls==='bank'||f.cls==='dfi'?esc(f.cat||CLASSES[f.cls]):f.cls==='inv'?esc((f.reg||'').split(';').pop().trim()||'Investor'):CLASSES[f.cls]}</span>${S.follow.includes(f.id)?'<span class="pill" style="background:var(--sun);color:#0A0A0A">Following</span>':''}</span></button>`};
+const arrows=id=>`<button aria-label="Scroll left" data-sc="${id}" data-d="-1">${I.l}</button><button aria-label="Scroll right" data-sc="${id}" data-d="1">${I.r}</button>`;
+const order=a=>[...a].sort((x,y)=>(/Defence|National Security/.test(x.n)?1:0)-(/Defence|National Security/.test(y.n)?1:0));
+
+function render(){
+ const feat=OPP.filter(o=>o.feat&&match(o)).sort((a,b)=>a.days-b.days);
+ $('#featRail').innerHTML=feat.length?feat.map((o,i)=>featCard(o,i)).join(''):`<div class="empty">No featured calls match these filters. The full list below may still have some.</div>`;
+ $('#funderSecs').innerHTML=DIR.length?SECS.filter(([c])=>!FL.cls.size||FL.cls.has(c)).map(([c,t,s])=>{const fs=order(DIR.filter(f=>f.cls===c&&fMatch(f)));const tot=DIR.filter(f=>f.cls===c).length;
+  return `<section class="sec wrap" id="sec-${c}"><div class="sh"><h3>${t}<small>${s}</small></h3><button class="seeall" data-dir="${c}">See all ${tot}</button><div class="ar">${arrows('r-'+c)}</div></div><div class="rail" id="r-${c}">${fs.length?fs.slice(0,24).map(funderCard).join('')+(fs.length>24?`<button class="fu" data-dir="${c}" style="justify-content:center;align-items:center;text-align:center"><h4>+${fs.length-24} more</h4><p>Open the full directory</p></button>`:''):`<div class="empty">No ${t.toLowerCase()} match “${esc(FL.q)}”.</div>`}</div></section>`}).join(''):'<p class="wrap note" style="padding:20px 18px">Loading the funder directory…</p>';
+ const all=OPP.filter(match).sort((a,b)=>a.posted-b.posted);
+ $('#list').innerHTML=all.length?all.map(rowCard).join(''):`<div class="empty">Nothing matches yet. Try a broader search or <button data-clear style="color:var(--teal);text-decoration:underline;font-weight:700">clear filters</button>.</div>`;
+ $('#recN').textContent=`${all.length} of ${OPP.length} sample calls${nF()||FL.q?' match your filters':''}`;
+ renderGlance();updNav();
+ $('#qs').innerHTML=SECTORS.map(([s])=>`<button data-qs="${esc(s)}" aria-pressed="${FL.sec.has(s)}">${esc(s)}</button>`).join('');
+ const fs=OPP.filter(o=>o.feat).sort((a,b)=>a.days-b.days)[0];$('#bFeat').dataset.open=fs.id;$('#bFeatT').textContent=fs.title;$('#bFeatA').textContent=`${range(fs)} · ${fs.days} days left`;
+ const n=nF();$('#fN').hidden=!n;$('#fN').textContent=n;
+ const chips=[...[...FL.sec].map(v=>['sec',v]),...[...FL.cls].map(v=>['cls',v]),...[...FL.inst].map(v=>['inst',v])];
+ $('#active').innerHTML=chips.map(([k,v])=>`<button data-rm="${k}|${esc(v)}" aria-label="Remove filter ${esc(k==='cls'?CLASSES[v]:v)}">${esc(k==='cls'?CLASSES[v]:v)} ✕</button>`).join('')+(FL.dl?`<button data-rm="dl|">Closes within ${FL.dl} days ✕</button>`:'')+(n?'<button class="clr" data-clear>Clear all</button>':'');
+}
+$('#featH').parentElement.querySelector('.ar').innerHTML=arrows('featRail');
+
+function overviewHTML(){const nx=nextTask(),p=vaultPct();
+ const up=[...new Set([...S.saved,...realLists()])].map(i=>OB[i]).filter(Boolean).sort((a,b)=>a.days-b.days).slice(0,3);
+ const rl=realLists(),rd=rl.length?Math.round(rl.reduce((a,k)=>a+pct(S.lists[k]),0)/rl.length):0;
+ return (nx?`<div class="tile o-next wide"><small>Today’s next step</small><h4>${esc(nx.t.t)}</h4><p>${esc(OB[nx.id].title)} · due ${fmtD(nx.due)}</p><div class="bt"><button class="y" data-done="${nx.id}|${nx.i}">Mark done</button><button data-snooze="${nx.id}|${nx.i}">Snooze 24h</button><button data-open="${nx.id}">Open call</button></div></div>`
+  :`<div class="tile o-next wide"><small>Today’s next step</small><h4>Start a checklist to get one clear task a day.</h4><p>Open any call and tap “Apply / Start checklist”.</p><div class="bt"><button class="y" data-jump="featured">Browse calls</button><button id="ovStart">Set my profile</button></div></div>`)
+ +`<button class="tile o-ring" data-go="vault">${ring(p)}<b>Vault health</b><span class="note">${p?'Tap to update documents':'Tick the documents you hold'}</span></button>`
+ +`<button class="tile o-num" data-go="saved"><img src="img/i-check.png" alt="" style="width:40px;height:40px"><strong>${S.saved.length}</strong><span>Saved calls</span></button>`
+ +`<div class="tile o-dl wide"><b>Deadline runway</b>${up.length?`<ul>${up.map(o=>`<li><b>${esc(o.title)}</b><span>${fmtD(addD(o.dl,-2))} (T−2)</span></li>`).join('')}</ul>`:'<p class="note">Save or start a call and its T−2 date shows here.</p>'}</div>`
+ +`<button class="tile o-num" data-go="lists"><img src="img/i-calendar.png" alt="" style="width:40px;height:40px"><strong>${rl.length}</strong><span>Checklists · ${rd}% done</span></button>`
+ +`<button class="tile o-num" data-go="following"><img src="img/i-people.png" alt="" style="width:40px;height:40px"><strong>${S.follow.length}</strong><span>Funders followed</span></button>`}
+function renderGlance(){if(!DIR.length)return;
+ document.querySelectorAll('[data-cnt]').forEach(e=>e.textContent=DIR.filter(f=>f.cls===e.dataset.cnt||(e.dataset.cnt==='bank'&&f.cls==='dfi')).length);
+ document.querySelectorAll('[data-av]').forEach(e=>{const c=e.dataset.av;const fs=DIR.filter(f=>f.cls===c).sort((a,b)=>(b.pic?1:0)-(a.pic?1:0)).slice(0,4);e.classList.toggle('flags',c==='emb'||c==='bank');const fs2=c==='bank'?DIR.filter(f=>f.logo&&!f.dk&&f.id!=='b5').slice(0,4):fs;e.innerHTML=fs2.map(f=>f.logo?`<span class="avl"><img src="${esc(f.logo)}" alt=""></span>`:f.flag?`<img src="${esc(f.flag)}" alt="">`:f.pic?`<img src="${esc(f.pic)}" alt="">`:`<span>${esc(mono(f.n).slice(0,2))}</span>`).join('')})}
+
+/* ---------- hero ---------- */
+const sl=$('#slides'),dots=$('#dots'),N=3;let hi=0,timer,paused=false;
+dots.innerHTML=Array.from({length:N},(_,i)=>`<button aria-label="Slide ${i+1}" data-i="${i}"></button>`).join('');
+const P=[[0,0],[-60,40],[50,-30]];
+function setHero(i){hi=i;dots.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',j===i));
+ document.querySelectorAll('.shp').forEach(g=>{const m=+g.dataset.m;g.style.transform=`translate(${P[i][0]*m}px,${P[i][1]*m}px) rotate(${i*14*m}deg)`;g.style.transformOrigin='260px 260px'})}
+const goHero=i=>{i=(i+N)%N;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'});setHero(i)};
+let st;sl.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==hi)setHero(i)},60)});
+const tick=()=>{clearInterval(timer);timer=setInterval(()=>{if(!paused&&!document.hidden)goHero(hi+1)},5500)};
+const hero=$('#hero');
+hero.addEventListener('mouseenter',()=>paused=true);hero.addEventListener('mouseleave',()=>paused=false);
+sl.addEventListener('touchstart',()=>{paused=true},{passive:true});sl.addEventListener('touchend',()=>{setTimeout(()=>paused=false,4000)});
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b){goHero(+b.dataset.i);tick()}});
+$('#hPrev').onclick=()=>{goHero(hi-1);tick()};$('#hNext').onclick=()=>{goHero(hi+1);tick()};
+sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){goHero(hi+1);tick()}if(e.key==='ArrowLeft'){goHero(hi-1);tick()}});
+setHero(0);tick();
+$('#skip').onclick=()=>$('#discover').scrollIntoView({behavior:'smooth'});
+
+/* ---------- drawer ---------- */
+const panel=$('#panel'),back=$('#back');let stack=[],cur=null,lastFocus=null;
+const headBtn=(id,ic,label,cls='ib')=>`<button class="${cls}" id="${id}" aria-label="${label}">${ic}</button>`;
+function open(v,a){if(!panel.classList.contains('on'))lastFocus=document.activeElement;if(cur)stack.push(cur);cur={v,a};paint();show()}
+const fresh=(v,a)=>{stack=[];cur=null;open(v,a)};
+function show(){panel.classList.add('on');back.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>panel.querySelector('.ph button')?.focus(),60)}
+function close(){setNav(null);panel.classList.remove('on');back.classList.remove('on');document.body.style.overflow='';stack=[];cur=null;if(location.hash)history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.()}
+function goBack(){if(stack.length){cur=stack.pop();paint()}else close()}
+function frame(title,body,foot,extraRight,keepScroll){
+ const sc=$('#pb').scrollTop;
+ $('#ph').innerHTML=(stack.length?headBtn('pBack',I.back,'Back'):extraRight?headBtn('pClose',I.back,'Close'):'<span style="width:44px"></span>')+`<b id="pTitle">${esc(title)}</b>`+(extraRight||headBtn('pClose',I.x,'Close'));
+ $('#pb').innerHTML=body;$('#pb').scrollTop=keepScroll?sc:0;
+ $('#pf').hidden=!foot;$('#pf').innerHTML=foot||''}
+const VIEWS={};
+function paint(keep){panel.classList.toggle('wide',cur.v==='dash');VIEWS[cur.v](cur.a,keep);setNav(NAVOF[cur.v]||null)}
+const setHash=id=>{try{history.replaceState(null,'',location.pathname+location.search+'#'+id)}catch(e){}};
+
+VIEWS.nav=()=>frame('Menu',`<ul class="navl">${[['home','Home'],['all','All funding calls',OPP.length],['directory','Funder directory',DIR.length],['saved','Saved calls',S.saved.length],['lists','My application checklists',realLists().length],['sectors','Sector directory',SECTORS.length],['about','About FUNDD*']].map(([k,t,n])=>`<li><button data-go="${k}">${t}${n!=null?`<small>${n}</small>`:''}</button></li>`).join('')}</ul>`);
+
+const vaultPct=()=>Math.round(VAULT.filter(([k])=>S.vault[k]).length/VAULT.length*100);
+const ring=p=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="var(--tag)" stroke-width="12"/><circle cx="50" cy="50" r="42" fill="none" stroke="${p>=70?'var(--teal)':p>=40?'var(--sun)':'#E5484D'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(p*2.639).toFixed(1)} 264" transform="rotate(-90 50 50)"/><text x="50" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="currentColor" font-family="Plus Jakarta Sans,sans-serif">${p}%</text></svg>`;
+function nextTask(){let best=null;for(const id of realLists())S.lists[id].forEach((t,i)=>{if(t.done||t.marker)return;const due=Math.max(t.due,S.snooze[id+':'+i]||0);if(!best||due<best.due)best={id,i,t,due}});return best}
+VIEWS.vault=(a,keep)=>{const p=vaultPct(),nx=nextTask();
+ frame('Vault & account',`${nx?`<div class="next"><small>Today’s next step · ${realLists().reduce((a,k)=>a+S.lists[k].filter(t=>!t.done&&!t.marker).length,0)} left</small><h4>${esc(nx.t.t)}</h4><p>${esc(OB[nx.id].title)} · due ${fmtD(nx.due)}</p><div class="bt"><button class="y" data-done="${nx.id}|${nx.i}">Mark done</button><button data-snooze="${nx.id}|${nx.i}">Snooze 24h</button><button data-open="${nx.id}">Open call</button></div></div>`:''}
+ <div class="stat"><div><strong>${S.saved.length}</strong><small>Saved calls</small></div><div><strong>${realLists().length}</strong><small>Checklists</small></div><div><strong>${S.follow.length}</strong><small>Following</small></div></div>
+ <h5>Document vault health</h5><div class="ringw">${ring(p)}<p class="note" style="font-size:14px">Tick the documents you already hold. New checklists mark these as ready, so you never gather the same file twice.</p></div>
+ ${VAULT.map(([k,t,r])=>`<label class="ck"><input type="checkbox" data-vault="${k}" ${S.vault[k]?'checked':''}><span>${t}<em>${r}</em></span></label>`).join('')}
+ <button class="mini" data-go="saved">${I.bmf.replace('<svg','<svg width="22" style="color:var(--teal)"')}<span><h4>Saved calls</h4><p>Everything you bookmarked</p></span></button>
+ <button class="mini" data-go="lists">${I.eye.replace('<svg','<svg width="22" style="color:var(--teal)"')}<span><h4>Application checklists</h4><p>Backwards schedules with a T−2 buffer</p></span></button>
+ <button class="mini" data-go="following">${I.link.replace('<svg','<svg width="22" style="color:var(--teal)"')}<span><h4>Funders you follow</h4><p>${S.follow.length} followed</p></span></button>
+ <p class="note" style="margin-top:12px">Your vault, lists and follows are kept on this device only.</p>`,'',null,keep)};
+
+VIEWS.filters=(a,keep)=>{
+ const grp=(k,arr,lab)=>`<h5>${lab}</h5><div class="chips">${arr.map(([v,t])=>`<button data-fk="${k}" data-fv="${esc(v)}" aria-pressed="${FL[k].has(v)}">${esc(t)}</button>`).join('')}</div>`;
+ const n=OPP.filter(match).length;
+ const sum=[...FL.sec,...[...FL.cls].map(c=>CLASSES[c]),...FL.inst,FL.dl?`closing within ${FL.dl} days`:''].filter(Boolean).join(', ')||'all funding';
+ frame('Filters',grp('sec',SECTORS.map(([s])=>[s,s]),'Sector')+grp('cls',Object.entries(CLASSES),'Funder class')+grp('inst',INSTR.map(s=>[s,s]),'Instrument')+`<h5>Deadline</h5><div class="chips">${[[0,'Any time'],[30,'Within 30 days'],[60,'Within 60 days'],[90,'Within 90 days']].map(([d,t])=>`<button data-dl="${d}" aria-pressed="${FL.dl===d}">${t}</button>`).join('')}</div>
+ <a class="alert wa" href="https://wa.me/263774280811?text=${encodeURIComponent('Please add me to the FUNDD* weekly alert for: '+sum)}" target="_blank" rel="noopener">${I.wa} Save as weekly WhatsApp alert</a><p class="note" style="text-align:center">Sends your filter to the FUNDD* WhatsApp line: +263 77 428 0811</p>`,
+ `<button class="sq" data-clear aria-label="Clear filters" style="width:auto;padding:0 16px;font-weight:700">Clear</button><button class="cta" id="showRes">Show ${n} call${n===1?'':'s'}</button>`,null,keep)};
+
+const kv=rows=>{const r=rows.filter(x=>x[1]);return r.length?`<dl class="kv">${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:''};
+const ext=(u,t)=>{try{const x=new URL(u);return `<a href="${esc(x.href)}" target="_blank" rel="noopener">${esc(t||x.hostname.replace(/^www\./,''))}</a>`}catch(e){return esc(u)}};
+VIEWS.funder=(id,keep)=>{const f=FB[id];if(!f)return close();if(!f.sample)setHash(id);const os=OPP.filter(o=>o.fid===id);const fol=S.follow.includes(id);
+ const leadLab={gov:'Minister',emb:'Head of mission',bank:'Category',dfi:'Lead',inv:'Key partners'}[f.cls];
+ let body=`${f.flag?`<div class="flagh"><img src="${esc(f.flag)}" alt="Flag of ${esc(f.n)}"></div>`:''}${f.pic?`<div class="porh"><img src="${esc(f.pic)}" alt="Portrait of ${esc(f.lead)}"></div>`:''}${f.logo?`<div class="bankh${f.dk?' dk':''}" style="--st:${esc(f.st)}"><img src="${esc(f.logo)}" alt="${esc(f.n)} logo"></div>`:''}<div class="dh">${f.flag||f.logo||f.pic?'':logo(f)}<h2>${esc(fname(f))}</h2><div class="tags"><span class="pill">${CLASSES[f.cls]}</span>${f.cat?`<span class="pill">${esc(f.cat)}</span>`:''}${f.sample?'<span class="pill">Sample funder</span>':''}</div></div>`;
+ if(!f.sample){
+  body+=`<h5>People</h5>${kv([[leadLab,esc(f.cls==='bank'?'':f.lead)],['Deputy',esc(f.dep)],['Perm. Secretary',esc(f.ps)]])||'<p>Not publicly listed.</p>'}`;
+  body+=`<h5>${f.cls==='gov'?'Funding mandate':f.cls==='emb'?'Funding & cooperation areas':f.cls==='inv'||f.cls==='dfi'?'About':'SME & business funding focus'}</h5><p>${esc(f.sum)}</p>`;
+  if(f.veh||f.stage||f.reg)body+=`<h5>Investment profile</h5>${kv([['Vehicles',esc(f.veh)],['Sectors & stage',esc(f.stage)],['Regions',esc(f.reg)]])}`;
+  body+=`<h5>Contact</h5>${kv([['Address',esc(f.addr)],['Phone',f.ph?`<a href="tel:${esc(f.ph.split('/')[0].replace(/[^+\d]/g,''))}">${esc(f.ph)}</a>`:''],['Email',f.em?`${esc(f.em)} <button class="inl" data-copytext="${esc(f.em.split(';')[0].trim())}">Copy</button>`:''],['Website',f.web?ext(f.web):'']])||'<p>No public contact details listed.</p>'}`;
+  body+=`<h5>Typical rhythm</h5><p>${CLASSINFO[f.cls][0]}. ${CLASSINFO[f.cls][1]}.</p>`;
+  body+=`<h5>Open calls</h5><p>No calls are listed for this funder yet. Follow it to hear when a verified call opens.</p>`;
+  body+=f.src?`<p class="note" style="margin-top:14px">Source: ${ext(f.src)} · FUNDD* content pack, Dec 2026</p>`:'';
+ }else{
+  body+=`<h5>Funding focus</h5><p>${esc(f.sum)}</p><h5>Typical rhythm</h5><p>${CLASSINFO[f.cls][0]}. ${CLASSINFO[f.cls][1]}.</p><h5>Open calls (${os.length})</h5>${os.map(miniOpp).join('')}<p class="note" style="margin-top:14px">A fictional funder used for the sample calls.</p>`;
+ }
+ frame(CLASSES[f.cls],body,`<button class="cta" data-follow="${id}">${fol?'Following ✓':'Follow this funder'}</button><a class="sq wa" style="border:0" href="${waFunder(f)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">${I.wa}</a>`,null,keep)};
+
+VIEWS.dir=(c)=>{const all=c?order(DIR.filter(f=>f.cls===c)):order(DIR);
+ frame(c?SECS.find(s=>s[0]===c)[1]:'Funder directory',`<label class="dq">${I.srch}<input id="dirq" type="search" placeholder="Search ${all.length} funders" aria-label="Search funders"></label>${c?'':`<div class="chips" style="margin-bottom:6px">${SECS.map(([k,t])=>`<button data-go="dir:${k}">${t.split(' ')[0]} ${t.includes('&')?'':''}(${DIR.filter(f=>f.cls===k).length})</button>`).join('')}</div>`}<div id="dirl"></div>`);
+ const draw=q=>{q=q.toLowerCase();const r=all.filter(f=>!q||[f.n,f.sum,f.lead,f.stage,f.cat,f.reg].join(' ').toLowerCase().includes(q));$('#dirl').innerHTML=r.map(miniF).join('')||'<p>No funders match.</p>'};
+ draw('');$('#dirq').addEventListener('input',e=>draw(e.target.value))};
+const miniF=f=>`<button class="mini" data-funder="${f.id}">${logo(f)}<span><h4>${esc(fname(f))}</h4><p>${esc(f.cls==='gov'?f.lead:f.cls==='emb'?(f.sum||''):f.stage||f.cat||f.sum||'')}</p></span></button>`;
+
+function drawOpp(id,keep){const o=OB[id];if(!o)return close();const f=FB[o.fid];setHash(o.id);
+ const tab=cur.tab||'scope';
+ const head=`<div class="dh">${logo(f)}<h2>${esc(o.title)}</h2><div class="amt">${range(o)}</div><div class="tags"><span class="pill">${esc(o.sector)}</span><span class="pill">${o.inst}</span><span class="pill">${status(o)} · ${o.days} days left</span></div>${fit(o)?`<div style="margin-top:10px">${fit(o)}</div>`:''}</div>
+ <div class="seg" role="tablist"><button role="tab" data-tab="scope" aria-selected="${tab==='scope'}">Project scope</button><button role="tab" data-tab="app" aria-selected="${tab==='app'}">Application details</button></div>`;
+ const scope=`<h5>About the opportunity</h5><p>${esc(f.n)} offers ${o.inst.toLowerCase()} funding of ${range(o)} for ready-to-run projects in ${esc(o.sector.toLowerCase())}: ${SECD[o.sector]}.</p>
+ <h5>Objectives</h5><ul><li>Back practical ${esc(o.sector.toLowerCase())} projects with results inside 12 to 24 months.</li><li>Grow jobs and income, with priority for women- and youth-led teams.</li><li>Leave assets, skills or systems that last beyond the funding.</li></ul>
+ <h5>Who can apply</h5><p>${ELIG[f.cls]}</p>
+ <h5>Deliverables</h5><ul>${DELIV[o.inst].map(d=>`<li>${d}</li>`).join('')}</ul>
+ <h5>Funder</h5><button class="mini" data-funder="${f.id}">${logo(f)}<span><h4>${esc(f.n)}</h4><p>${CLASSES[f.cls]} · view profile</p></span></button>
+ <div class="share"><a class="wa" href="${waHref(o)}" target="_blank" rel="noopener">${I.wa} Share on WhatsApp</a><button data-copy="${o.id}">${I.link} Copy link</button></div>
+ <p class="note" style="margin-top:14px">Sample call with a fictional funder, for testing the flow.</p>`;
+ const L=S.lists[o.id];
+ const app=`<div class="facts"><div><small>Closing date</small><strong>${fmtD(o.dl)}</strong></div><div><small>Submit by (T−2)</small><strong>${fmtD(addD(o.dl,-2))}</strong></div><div><small>Ticket size</small><strong>${range(o)}</strong></div><div><small>Instrument</small><strong>${o.inst}</strong></div></div>
+ <h5>Eligibility check</h5>${eligList(o)}
+ <h5>Required documents</h5>${DOCS[o.inst].map(([k,d])=>`<label class="ck" style="cursor:default"><input type="checkbox" disabled ${S.vault[k]?'checked':''} aria-label="In vault"><span style="text-decoration:none;color:inherit">${d}<em>${S.vault[k]?'Already in your vault':'Not in your vault yet'}</em></span></label>`).join('')}
+ <h5>How to apply</h5><ol class="steps">${STEPS[o.inst].map(s=>`<li>${s}</li>`).join('')}</ol>
+ ${L?schedule(o,L):`<button class="gen" data-gen="${o.id}">Generate scheduled to-do list</button><p class="note">Builds a backwards plan: eligibility lock at T−30, vault pull at T−21, drafts at T−14, review at T−7 and submission at T−2.</p>`}`;
+ frame(f.n,head+(tab==='scope'?scope:app),
+ `<button class="sq ${isSaved(o.id)?'on':''}" data-save="${o.id}" aria-label="${isSaved(o.id)?'Remove bookmark':'Bookmark'}" aria-pressed="${isSaved(o.id)}">${isSaved(o.id)?I.bmf:I.bm}</button><button class="cta" data-start="${o.id}">${L?'Open checklist':'Apply / Start checklist'}</button><a class="sq wa" style="border:0" href="${waHref(o)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">${I.wa}</a>`,
+ `<a class="ib wa" style="border-radius:14px" href="${waHref(o)}" target="_blank" rel="noopener" aria-label="Share on WhatsApp">${I.wa}</a>`,keep)}
+VIEWS.opp=drawOpp;
+const eligList=o=>{const f=FB[o.fid];const items=[ELIG[f.cls].replace(/\.$/,''),`Your work is in ${o.sector}`,`You can use or repay ${range(o)}`,'You can finish every document before the T−2 date'];
+ const st=S.lists['e-'+o.id]||[];
+ return items.map((t,i)=>`<label class="ck"><input type="checkbox" data-elig="${o.id}" data-i="${i}" ${st[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')};
+const pct=L=>{const a=L.filter(x=>!x.marker);return a.length?Math.round(a.filter(x=>x.done).length/a.length*100):0};
+function schedule(o,L){const left=L.filter(t=>!t.done&&!t.marker).reduce((a,t)=>a+(t.h||1),0),H=S.hrs||6,wk=Math.ceil(left/H),start=addD(o.dl,-2-wk*7),ok=start>=today;
+ let ph='';return `<h5>Your schedule</h5><div class="bar"><i style="width:${pct(L)}%"></i></div><p class="note">${pct(L)}% done · about ${left} hours of work left</p>
+ <div class="slider"><label for="hrs">Hours you can give each week: <b id="hrsv">${H}</b></label><input id="hrs" type="range" min="2" max="20" step="1" value="${H}"><p class="msg ${ok?'ok':'bad'}" id="hrsm">${ok?`Healthy buffer: start by ${fmtD(start)} and you finish on the T−2 date.`:`Tight: at ${H} hrs/week you need ${wk} week${wk>1?'s':''}. Give about ${Math.ceil(left/Math.max(1,Math.floor((o.dl-today)/864e5-2)/7))} hrs/week or delegate.`}</p></div>
+ ${L.map((t,i)=>{const p=t.ph!==ph?`<p class="phase">${t.ph}</p>`:'';ph=t.ph;return p+(t.marker?`<p class="note" style="padding:8px 0">${esc(t.t)} · ${fmtD(t.due)}</p>`:`<label class="ck"><input type="checkbox" data-task="${o.id}" data-i="${i}" ${t.done?'checked':''}><span>${esc(t.t)}<em>Due ${fmtD(t.due)} · ~${t.h}h${t.vault?' · from your vault':''}</em></span></label>`)}).join('')}
+ <button class="gen" data-reset="${o.id}">Rebuild schedule</button>`}
+function genList(id){const o=OB[id];const days=o.days;const sc=off=>days>=32?off:Math.round(off*days/32);
+ const due=off=>Math.max(addD(today,off===0?days:Math.min(days,1)).getTime()*0+addD(o.dl,-sc(off)).getTime(),today.getTime());
+ const T=[];const add=(ph,off,t,h,extra={})=>T.push({ph,t,h,due:due(off),done:false,...extra});
+ add('T−30 · Eligibility lock & gap check',30,'Confirm registration, geography and revenue floor against the hard gates',2);
+ add('T−30 · Eligibility lock & gap check',30,'Order anything that takes weeks: tax clearance, bank letters',1);
+ DOCS[o.inst].forEach(([k,d])=>add('T−21 · Document vault pull',21,(S.vault[k]?'Attach from vault: ':'Prepare: ')+d,S.vault[k]?.5:2,{done:!!S.vault[k],vault:!!S.vault[k]}));
+ add('T−14 · Narrative & budget draft',14,o.inst==='Equity'?'Update the deck story and reconcile the model with traction':'Draft rubric-mapped answers: problem, traction, use of funds, impact',6);
+ add('T−14 · Narrative & budget draft',14,'Reconcile budget lines against the funder caps',2);
+ add('T−7 · Review gate',7,'Completeness audit against every requirement, then fix weak points',2);
+ add('T−2 · Internal submission target',2,STEPS[o.inst][4],1);
+ T.push({ph:'T−0 · Official close',t:'Buffer only: portal downtime or sign-offs, never first-time writing',due:o.dl.getTime(),marker:true});
+ S.lists[id]=T;save();toast('Backwards schedule built with a T−2 buffer')}
+
+VIEWS.saved=()=>{const os=S.saved.map(i=>OB[i]).filter(Boolean);frame('Saved calls',os.length?os.map(miniOpp).join(''):'<p>No saved calls yet. Tap the bookmark on any funding sheet to keep it here.</p>')};
+VIEWS.following=()=>{const fs=S.follow.map(i=>FB[i]).filter(Boolean);frame('Funders you follow',fs.length?fs.map(miniF).join(''):'<p>Open any funder profile and tap “Follow this funder”.</p>')};
+const miniOpp=o=>{const f=FB[o.fid];return `<button class="mini" data-open="${o.id}">${logo(f)}<span><h4>${esc(o.title)}</h4><p>${range(o)} · closes ${fmtD(o.dl)}</p></span></button>`};
+VIEWS.lists=()=>{const ids=realLists();
+ frame('My application checklists',ids.length?ids.map(id=>{const o=OB[id],L=S.lists[id],p=pct(L),nx=L.find(x=>!x.done&&!x.marker);return `<div style="padding:14px 0;border-bottom:1px solid var(--line)">${miniOpp(o).replace('class="mini"','class="mini" style="border:0;padding:0"')}<div class="bar"><i style="width:${p}%"></i></div><p class="note">${p}% done${nx?` · next: ${esc(nx.t)}, due ${fmtD(nx.due)}`:' · ready to submit'}</p></div>`}).join(''):'<p>No checklists yet. Open any funding call and tap “Apply / Start checklist”.</p>')};
+VIEWS.sectors=()=>frame('Sector directory',SECTORS.map(([s,d])=>{const n=OPP.filter(o=>o.sector===s).length;return `<button class="mini" data-sector="${esc(s)}"><span class="lg k-gov" style="font-size:13px">${s.split(/[\s&,]+/).filter(Boolean).map(w=>w[0]).join('').slice(0,2)}</span><span><h4>${esc(s)}</h4><p>${d} · ${n} call${n===1?'':'s'}</p></span></button>`}).join(''));
+VIEWS.about=()=>frame('About',`<div class="dh"><img src="logo.png" alt="fundd*" style="height:56px"></div>
+ <h2 style="font-size:24px">People pay for certainty and execution, not another directory.</h2>
+ <p>FUNDD* turns scattered grants and loans into finished applications. Discovery brings you in, fit scoring saves hours of reading, and a backwards schedule keeps you moving until the submission receipt lands.</p>
+ <h5>Six funder classes, one search</h5><div class="cls">${Object.entries(CLASSINFO).map(([k,[a,b]])=>`<div><b>${CLASSES[k]}</b><span>${a}. ${b}.</span></div>`).join('')}</div>
+ <h5>The backwards schedule</h5><ol class="steps"><li><b>T−30</b> Eligibility lock and gap check</li><li><b>T−21</b> Pull documents from your vault</li><li><b>T−14</b> Narrative and budget draft</li><li><b>T−7</b> Review gate and completeness audit</li><li><b>T−2</b> Internal submission target</li><li><b>T−0</b> Official close, buffer only</li></ol>
+ <h5>Plans</h5><div class="plans"><div><small>Starter</small><strong>$0</strong><small>For explorers</small><ul><li>Search all funder classes</li><li>Save up to 3 calls</li><li>Weekly email digest</li></ul></div><div class="hot"><small>Builder</small><strong>$15–29/mo</strong><small>Founders, SMEs, NGOs</small><ul><li>Unlimited scheduled checklists</li><li>Fit score and document vault</li><li>WhatsApp deadline nudges</li></ul></div><div><small>Studio</small><strong>$69–129/mo</strong><small>Incubators and grant teams</small><ul><li>5 to 15 seats</li><li>Client portfolios and delegation</li><li>Post-award reporting</li></ul></div></div>
+ <p class="note" style="margin-top:12px">Price bands are planning ranges from the platform spec. The funder directory holds ${DIR.length} records from the FUNDD* content pack (Dec 2026); the funding calls are samples.</p>`);
+VIEWS.onboard=(a,keep)=>{const p=S.profile||{sec:[],inst:[]};
+ frame('Get started',`<h2 style="font-size:28px;margin-top:6px">What are you raising for?</h2><p>Pick your sectors and the money you want. Every call then shows a fit badge, and the app filters to your matches.</p>
+ <h5>Sectors</h5><div class="chips">${SECTORS.map(([s])=>`<button data-pk="sec" data-fv="${esc(s)}" aria-pressed="${p.sec.includes(s)}">${esc(s)}</button>`).join('')}</div>
+ <h5>Instrument</h5><div class="chips">${INSTR.map(s=>`<button data-pk="inst" data-fv="${s}" aria-pressed="${p.inst.includes(s)}">${s}</button>`).join('')}</div>`,
+ `<button class="cta" id="saveProfile">Save profile & show matches</button>`,null,keep)};
+
+/* ---------- side navigation ---------- */
+const side=$('#side'),sback=$('#sback');
+const NAVOF={dash:'dash',calendar:'calendar',notify:'notify',settings:'settings',support:'support',logout:'logout',onboard:'profile',dir:'directory'};
+let scrollNav='home';
+function setNav(k){const key=k||scrollNav;side.querySelectorAll('.si').forEach(b=>b.dataset.nav===key?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+function toggleSide(on){side.classList.toggle('open',on);side.classList.remove('hid');sback.classList.toggle('on',on);const tg=document.getElementById('stog');if(tg){tg.setAttribute('aria-expanded',on);tg.setAttribute('aria-label',on?'Collapse menu':'Expand menu')}if(on)setTimeout(()=>side.querySelector('.si')?.focus(),80)}
+sback.onclick=()=>toggleSide(false);
+const soon=()=>[...new Set([...S.saved,...realLists()])].map(i=>OB[i]).filter(o=>o&&o.days-2<=7);
+function updNav(){const p=S.profile;$('#pfName').textContent=p&&(p.sec.length||p.inst.length)?'My funding profile':'Guest';
+ $('#pfSub').textContent=p&&(p.sec.length||p.inst.length)?[p.sec.length?`${p.sec.length} sector${p.sec.length>1?'s':''}`:'',p.inst.join(', ')].filter(Boolean).join(' · '):'Set your funding profile';
+ $('#ndot').hidden=!(soon().length||nextTask());if(typeof updDetails==='function')updDetails()}
+const navGo=k=>{const mob=innerWidth<900;if(mob)toggleSide(false);
+ if(k==='home'){close();scrollNav='home';setNav();return scrollTo({top:0,behavior:'smooth'})}
+ if(k==='search'){close();$('#discover').scrollIntoView({behavior:'smooth'});return setTimeout(()=>$('#q').focus({preventScroll:true}),450)}
+ if(k==='calls'){close();return $('#featured').scrollIntoView({behavior:'smooth'})}
+ if(k==='directory')return fresh('dir');
+ if(k==='profile')return fresh('onboard');
+ fresh(k)};
+VIEWS.dash=()=>frame('Dashboard',`<p class="note" style="margin:0 0 12px">Your saved calls, checklists and vault on this device.</p><div class="ov">${overviewHTML()}</div>`);
+VIEWS.calendar=()=>{const ev=[];
+ for(const o of OPP){const mine=S.saved.includes(o.id)||!!S.lists[o.id];if(mine)ev.push({d:addD(o.dl,-2),o,t:'T−2 internal target',t2:1});if(mine||o.days<=45)ev.push({d:o.dl,o,t:mine?'Official close':'Closes · sample call'})}
+ ev.sort((a,b)=>a.d-b.d);let m='';
+ frame('Calendar',`<p class="note" style="margin:0 0 10px">Your T−2 targets and closing dates, plus calls closing in the next 45 days.</p><div class="cal">${ev.map(e=>{const mm=e.d.toLocaleDateString('en-GB',{month:'long',year:'numeric'});const h=mm!==m?`<h5 style="margin:12px 0 2px">${mm}</h5>`:'';m=mm;return h+`<button class="d${e.t2?' t2':''}" data-open="${e.o.id}"><time>${e.d.getDate()}<small>${e.d.toLocaleDateString('en-GB',{weekday:'short'})}</small></time><span><b>${esc(e.o.title)}</b><span>${e.t} · ${range(e.o)}</span></span></button>`}).join('')}</div>`)};
+const IC={bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 20.5a2.2 2.2 0 0 0 4 0"/></svg>',star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>',chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+VIEWS.notify=()=>{const nx=nextTask(),dl=soon(),fresh3=[...OPP].sort((a,b)=>a.posted-b.posted).slice(0,3);
+ frame('Notifications',`${dl.map(o=>`<button class="nt hot" data-open="${o.id}"><span class="ic">${IC.bell}</span><span><b>${esc(o.title)}: T−2 is ${fmtD(addD(o.dl,-2))}</b><span>${o.days-2<=0?'Submit today':`${o.days-2} days to your internal target`}</span></span></button>`).join('')}
+ ${nx?`<button class="nt" data-open="${nx.id}"><span class="ic">${IC.chk}</span><span><b>Next step: ${esc(nx.t.t)}</b><span>${esc(OB[nx.id].title)} · due ${fmtD(nx.due)}</span></span></button>`:''}
+ ${S.follow.map(i=>FB[i]).filter(Boolean).map(f=>`<button class="nt" data-funder="${f.id}"><span class="ic">${IC.star}</span><span><b>${esc(fname(f))}</b><span>Following · no verified calls listed yet</span></span></button>`).join('')}
+ <h5>New on FUNDD*</h5>${fresh3.map(o=>`<button class="nt" data-open="${o.id}"><span class="ic">${IC.star}</span><span><b>${esc(o.title)}</b><span>${esc(FB[o.fid].n)} · ${range(o)} · sample call</span></span></button>`).join('')}
+ ${!dl.length&&!nx&&!S.follow.length?'<p class="note" style="margin-top:12px">Save calls, start a checklist or follow funders to get reminders here.</p>':''}`)};
+const curTheme=()=>{try{return localStorage.getItem('fundd-theme')||'system'}catch(e){return 'system'}};
+VIEWS.settings=(a,keep)=>{const t=curTheme();
+ frame('Settings',`<h5 style="margin-top:4px">Appearance</h5><div class="thm">${[['light','Light','linear-gradient(135deg,#fff 50%,#ECECEC 50%)'],['dark','Dark','linear-gradient(135deg,#2a2525 50%,#151515 50%)'],['system','System','linear-gradient(135deg,#fff 50%,#221E1E 50%)']].map(([k,l,g])=>`<button data-theme-set="${k}" aria-pressed="${t===k}"><i style="background:${g};box-shadow:inset 0 0 0 1px var(--line)"></i>${l}</button>`).join('')}</div>
+ <h5>Your funding profile</h5><button class="mini" data-go="onboard"><span class="lg k-gov">${IC.star}</span><span><h4>${S.profile?'Edit sectors and instruments':'Set sectors and instruments'}</h4><p>Powers the fit badges on every call</p></span></button>
+ <h5>Alerts</h5><button class="mini" data-go="filters"><span class="lg k-gov">${IC.bell}</span><span><h4>Weekly WhatsApp alert</h4><p>Pick filters, then send them to the FUNDD* line</p></span></button>
+ <h5>Data on this device</h5><p>Saved calls, checklists, vault and follows live in this browser only.</p>`,'',null,keep)};
+VIEWS.support=()=>frame('Support us!',`<div class="dh"><img src="logo.png" alt="fundd*" style="height:52px"></div><h2 style="font-size:24px">Help more founders get funded.</h2><p>FUNDD* is building Zimbabwe’s clearest map of funding. Share it with a founder, suggest a funder we’re missing, or partner with us.</p>
+ <a class="alert wa" href="https://wa.me/263774280811?text=${encodeURIComponent('Hi FUNDD*, I would like to support / partner with you.')}" target="_blank" rel="noopener">${I.wa} Message the FUNDD* team</a>
+ <button class="gen" data-copytext="${esc(location.href.split('#')[0])}">Copy link to share FUNDD*</button>
+ <a class="alert" style="background:var(--tag);color:var(--ink);margin-top:10px" href="https://wa.me/263774280811?text=${encodeURIComponent('Suggest a funder for FUNDD*: ')}" target="_blank" rel="noopener">Suggest a funder</a>
+ <p class="note" style="text-align:center;margin-top:10px">WhatsApp +263 77 428 0811</p>`);
+VIEWS.logout=()=>frame('Log out',`<div class="dh"><span class="lg" style="background:light-dark(#FDE2E1,#3D1716);color:var(--sout)"><svg width="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4H19v16h-5.5M10 8l-4 4 4 4M6 12h9.5"/></svg></span><h2>Log out of this device?</h2></div><p>FUNDD* keeps your work in this browser. Logging out clears your profile, saved calls, checklists, vault and follows from this device. This can’t be undone.</p>`,
+ `<button class="sq" style="width:auto;padding:0 18px;font-weight:700" id="pClose2">Cancel</button><button class="cta danger" id="doLogout">Log out</button>`);
+const applyTheme=k=>{try{k==='system'?localStorage.removeItem('fundd-theme'):localStorage.setItem('fundd-theme',k)}catch(e){}k==='system'?delete document.documentElement.dataset.theme:document.documentElement.dataset.theme=k};
+side.addEventListener('click',e=>{const b=e.target.closest('[data-nav]');if(b){e.stopPropagation();navGo(b.dataset.nav)}});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.themeSet){applyTheme(t.dataset.themeSet);updDetails();paint(true);toast(t.dataset.themeSet==='system'?'Following your device theme':`${t.dataset.themeSet[0].toUpperCase()+t.dataset.themeSet.slice(1)} mode on`)}
+ if(t.id==='pClose2')close();
+ if(t.id==='doLogout'){S={saved:[],lists:{},follow:[],vault:{},profile:null,hrs:6,snooze:{}};try{localStorage.removeItem('fundd-v1')}catch(x){}FL.sec.clear();FL.inst.clear();save();render();close();toast('Logged out. This device is clear')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&side.classList.contains('open'))toggleSide(false)});
+{const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){scrollNav={hero:'home',discover:'search',featured:'calls',recent:'calls',funderSecs:'directory'}[x.target.id]||'home';if(!cur)setNav()}},{rootMargin:'-45% 0px -50% 0px'});['hero','discover','featured','recent','funderSecs'].forEach(i=>{const el=document.getElementById(i);if(el)io.observe(el)})}
+
+/* ---------- ministry full-frame profile ---------- */
+const mp=$('#mp');let mpId=null,mpTab=0,mpLast=null;
+const SECMAP=[[/Agricultur|Lands/,'Agritech & Food'],[/Energy|Environment/,'Clean Energy & Climate'],[/Finance/,'Fintech'],[/Health/,'Healthtech'],[/Industry|Mines/,'Manufacturing'],[/Information,|Sports|Arts/,'Creative Economy'],[/Tourism/,'Tourism & Hospitality'],[/Education|Skills|Youth/,'Edtech & Skills'],[/Foreign|Economic|Transport/,'Trade & Logistics'],[/Housing|Local Government/,'Proptech & Infrastructure'],[/Communication Technology/,'Digital, SaaS & AI'],[/Women|Public Service|Veterans/,'Impact & Cross-Cutting']];
+const minSector=f=>(SECMAP.find(([r])=>r.test(f.n))||[0,null])[1];
+const plainName=f=>(f.lead||'').replace(/^Hon\.\s*/,'');
+const mIco={user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.3-3.8 4.2-5.6 7.5-5.6s6.2 1.8 7.5 5.6"/></svg>',mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>',list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>',info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>',plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9.5" cy="8" r="3.5"/><path d="M3 19.5c1-3 3.4-4.6 6.5-4.6 1.6 0 3 .4 4.1 1.2M18 13v6M15 16h6"/></svg>'};
+function openMinistry(id,tab=0){const f=FB[id];if(!f)return;mpId=id;mpTab=tab;if(!mp.classList.contains('on'))mpLast=document.activeElement;
+ const sec=minSector(f),calls=sec?OPP.filter(o=>o.sector===sec):[],fol=S.follow.includes(id);
+ const inits=mono(plainName(f).replace(/\b(Dr|Prof|Sen|Amb|Lt|Gen|Rtd)\.?\s*/g,'').replace(/\(.*?\)/g,''));
+ const kv=r=>r.filter(x=>x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+ mp.innerHTML=`<div class="col">
+ <div class="hero">${f.pic?`<img src="${esc(f.pic)}" alt="Portrait of ${esc(f.lead)}">`:`<div class="ini">${esc(inits)}</div>`}</div>
+ <div class="tb"><button id="mpBack" aria-label="Back">${I.back}</button><button id="mpShare" aria-label="Create a shareable image">${mIco.share}</button></div>
+ <div class="head"><h1 id="mpT">${esc(f.n.replace(/^Ministry of /,''))}</h1>
+  <div class="sub">Ministry · ${esc(plainName(f)||'Minister to be confirmed')}</div>
+  <p class="bio" id="mpBio" title="Tap to read more">${esc(f.sum||'')}</p>
+  <div class="acts"><button class="w" id="mpFollow">${mIco.plus} ${fol?'Following':'Follow'}</button><button data-mt="1">${mIco.mail} Contact</button><button data-mt="0">${mIco.user} Minister</button><button data-mt="2">${mIco.list} Funding</button><a href="${waFunder(f)}" target="_blank" rel="noopener" style="background:#1F9D55">${I.wa} Share</a></div>
+ </div>
+ <nav class="tabs" role="tablist" style="position:sticky">${[['user','Minister'],['mail','Contact'],['list','Funding'],['info','Mandate']].map(([k,l],i)=>`<button role="tab" data-mt="${i}" aria-selected="${i===tab}">${mIco[k]}${l}</button>`).join('')}<i id="mpInd"></i></nav>
+ <div class="pan" id="mpPan">
+  <section aria-label="Minister"><h3>Minister’s information</h3><dl class="kvd">${kv([['Minister',esc(f.lead)],['Deputy minister(s)',esc(f.dep)],['Permanent secretary',esc(f.ps)]])}</dl>
+   <p style="margin-top:16px">${esc(plainName(f))} leads the ${esc(f.n)}. ${esc(f.sum||'')}</p><p class="note" style="color:#777">A fuller biography hasn’t been added to the FUNDD* directory yet.</p></section>
+  <section aria-label="Contact details"><h3>Contact details</h3><dl class="kvd">${kv([['Head office',esc(f.addr)],['Phone',f.ph?`<a href="tel:${esc(f.ph.split('/')[0].replace(/[^+\d]/g,''))}">${esc(f.ph)}</a>`:''],['Email',f.em?`${esc(f.em)} <button class="cpy" data-copytext="${esc(f.em.split(';')[0].trim())}">Copy</button>`:''],['Website',f.web?ext(f.web):''],['Source',f.src?ext(f.src):'']])||'<div><dd>No public contact details listed.</dd></div>'}</dl></section>
+  <section aria-label="Funding programmes"><h3>Funding programmes</h3><p>No verified programmes from this ministry are listed yet. Follow it to hear when one is.</p>${calls.length?`<h3 style="font-size:16px;margin-top:20px">Related calls in ${esc(sec)} <span class="smp">Sample</span></h3>${calls.map(o=>`<button class="card2" data-mpopen="${o.id}">${logo(FB[o.fid])}<span><b>${esc(o.title)}</b><span>${range(o)} · ${o.inst} · closes ${fmtD(o.dl)}</span></span></button>`).join('')}`:''}</section>
+  <section aria-label="Mandate"><h3>Mandate</h3><p>${esc(f.sum||'')}</p><p>${CLASSINFO.gov[0]}. ${CLASSINFO.gov[1]}.</p></section>
+ </div></div>`;
+ if(!mp.classList.contains('on')){mp.classList.add('on');document.body.style.overflow='hidden';mp.scrollTop=0}
+ setHash(id);requestAnimationFrame(()=>{mpGo(tab,false);$('#mpBack').focus()});
+ const pan=$('#mpPan');let t;pan.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(()=>{const i=Math.round(pan.scrollLeft/pan.clientWidth);if(i!==mpTab){mpTab=i;mpMark()}},60)},{passive:true})}
+function mpMark(){mp.querySelectorAll('.tabs [data-mt]').forEach((b,i)=>b.setAttribute('aria-selected',i===mpTab));$('#mpInd').style.transform=`translateX(${mpTab*100}%)`}
+function mpGo(i,smooth=true){mpTab=i;const pan=$('#mpPan');pan.scrollTo({left:i*pan.clientWidth,behavior:smooth?'smooth':'auto'});mpMark()}
+function closeMinistry(){mp.classList.remove('on');document.body.style.overflow='';mpId=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}mpLast?.focus?.()}
+mp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target.id==='mpBio')e.target.classList.toggle('open');return}
+ if(b.id==='mpBack')return closeMinistry();
+ if(b.dataset.mt!=null){mpGo(+b.dataset.mt);if(b.closest('.acts'))$('#mpPan').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(b.id==='mpFollow'){const on=!S.follow.includes(mpId);S.follow=on?[...S.follow,mpId]:S.follow.filter(x=>x!==mpId);save();render();b.innerHTML=`${mIco.plus} ${on?'Following':'Follow'}`;return toast(on?'Following this ministry':'Unfollowed')}
+ if(b.dataset.mpopen){const id=b.dataset.mpopen;closeMinistry();return fresh('opp',id)}
+ if(b.id==='mpShare')return makeShot();
+});
+mp.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();closeMinistry()}if(e.key==='ArrowRight'&&e.target.closest('.tabs'))mpGo(Math.min(3,mpTab+1));if(e.key==='ArrowLeft'&&e.target.closest('.tabs'))mpGo(Math.max(0,mpTab-1))});
+
+/* ---------- share as JPEG ---------- */
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+function wrap(ctx,text,x,y,maxW,lh,maxLines){const words=String(text).split(/\s+/);let line='',n=0;for(let i=0;i<words.length;i++){const test=line?line+' '+words[i]:words[i];if(ctx.measureText(test).width>maxW&&line){if(n===maxLines-1){while(ctx.measureText(line+'…').width>maxW)line=line.slice(0,-1);ctx.fillText(line+'…',x,y);return y+lh}ctx.fillText(line,x,y);y+=lh;n++;line=words[i]}else line=test}if(line){ctx.fillText(line,x,y);y+=lh}return y}
+let shotBlob=null;
+async function makeShot(){const f=FB[mpId];if(!f)return;toast('Creating image…');
+ try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ x.fillStyle='#050505';x.fillRect(0,0,W,H);
+ const ph=Math.round(H*.56);
+ x.save();x.beginPath();x.rect(0,0,W,ph);x.clip();if(f.pic){try{const im=await loadImg(f.pic);const s=Math.max(W/im.width,ph/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,Math.min(0,(ph-h)*.18),w,h)}catch(e){}}
+ else{const g=x.createRadialGradient(W/2,ph*.35,20,W/2,ph*.35,W*.8);g.addColorStop(0,'#1D6670');g.addColorStop(1,'#050505');x.fillStyle=g;x.fillRect(0,0,W,ph)}
+ x.restore();let g=x.createLinearGradient(0,ph*.4,0,ph);g.addColorStop(0,'rgba(5,5,5,0)');g.addColorStop(.7,'rgba(5,5,5,.85)');g.addColorStop(1,'#050505');x.fillStyle=g;x.fillRect(0,ph*.4,W,ph*.6+1);
+ const P=80;let y=ph-170;x.fillStyle='#fff';x.font='800 92px "Plus Jakarta Sans",sans-serif';x.textBaseline='alphabetic';
+ const title=f.n.replace(/^Ministry of /,'');x.font=`800 ${title.length>40?72:92}px "Plus Jakarta Sans",sans-serif`;
+ const lines=[];{const words=title.split(' ');let l='';for(const w of words){const t=l?l+' '+w:w;if(x.measureText(t).width>W-2*P&&l){lines.push(l);l=w}else l=t}lines.push(l)}
+ const lh=title.length>40?78:96;y=ph-60-(lines.length-1)*lh;lines.forEach((l,i)=>x.fillText(l,P,y+i*lh));y+=(lines.length-1)*lh+70;
+ x.fillStyle='#9a9a9a';x.font='500 38px "Plus Jakarta Sans",sans-serif';x.fillText('Ministry · '+(plainName(f)||''),P,y);y+=80;
+ x.fillStyle='#ececec';x.font='400 40px "Plus Jakarta Sans",sans-serif';y=wrap(x,f.sum||'',P,y,W-2*P,58,4)+30;
+ const rows=[['Minister',f.lead],['Phone',f.ph],['Email',(f.em||'').split(';')[0]],['Website',(f.web||'').replace(/^https?:\/\//,'').replace(/\/$/,'')]].filter(r=>r[1]);
+ for(const [k,v] of rows){if(y>H-330)break;x.fillStyle='#1c1c1c';x.fillRect(P,y-44,W-2*P,2);x.fillStyle='#8a8a8a';x.font='600 30px "Plus Jakarta Sans",sans-serif';x.fillText(k,P,y+6);x.fillStyle='#f1f1f1';x.font='600 34px "Plus Jakarta Sans",sans-serif';wrap(x,v,P+260,y+6,W-2*P-260,44,1);y+=86}
+ try{const lg=await loadImg('logo.png');const lw=300,lh2=lw*lg.height/lg.width;x.drawImage(lg,(W-lw)/2,H-120-lh2,lw,lh2)}catch(e){}
+ x.fillStyle='#6f6f6f';x.font='500 28px "Plus Jakarta Sans",sans-serif';x.textAlign='center';x.fillText('Funding discovery · Zimbabwe',W/2,H-72);x.textAlign='left';
+ c.toBlob(b=>{shotBlob=b;const u=URL.createObjectURL(b);$('#shotImg').src=u;$('#shotWa').href=waFunder(f);$('#shot').classList.add('on');$('#shotSave').focus()},'image/jpeg',.9)}
+$('#shotClose').onclick=()=>$('#shot').classList.remove('on');
+$('#shot').addEventListener('click',e=>{if(e.target.id==='shot')$('#shot').classList.remove('on')});
+$('#shotSave').onclick=async()=>{const f=FB[mpId];const name='FUNDD '+(f?f.n.replace(/[^A-Za-z0-9 ,-]/g,''):'profile')+'.jpg';let dl=null;try{dl=await window.claude?.use?.('downloads')}catch(e){}
+ if(!dl||!shotBlob){$('#shotNote').textContent='Saving isn’t available here. Press and hold the image to save it.';return}
+ try{await dl.save({filename:name,data:shotBlob});toast('Image saved')}catch(e){$('#shotNote').textContent=e&&e.code==='declined'?'Not saved.':e&&e.code==='host_unavailable'?'This app can’t save files. Press and hold the image instead.':'Couldn’t save. Press and hold the image to save it.'}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#shot').classList.contains('on')){$('#shot').classList.remove('on');e.stopImmediatePropagation()}},true);
+
+
+$('#stog').onclick=e=>{e.stopPropagation();const on=!side.classList.contains('open');toggleSide(on);$('#stog').setAttribute('aria-expanded',on);$('#stog').setAttribute('aria-label',on?'Collapse menu':'Expand menu')};
+{let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(innerWidth<900&&!side.classList.contains('open')){side.classList.toggle('hid',y>ly+6&&y>200);if(y<ly-6)side.classList.remove('hid')}ly=y},{passive:true})}
+function updDetails(){const set=(k,t)=>{const e=document.getElementById('dt-'+k);if(e)e.textContent=t};
+ const soonN=OPP.filter(o=>o.days<=21).length,dl=soon(),nx=nextTask(),up=[...new Set([...S.saved,...realLists()])].map(i=>OB[i]).filter(Boolean).sort((a,b)=>a.days-b.days)[0];
+ const nN=dl.length+(nx?1:0);
+ set('home','Discover funding');set('search',`${DIR.length||139} funders · ${OPP.length} calls`);set('calls',`${soonN} closing within 3 weeks`);set('directory',`${DIR.filter(f=>f.cls==='gov').length||28} ministries · ${DIR.filter(f=>f.cls==='emb').length||50} embassies`);
+ set('calendar',up?`Next T−2: ${fmtD(addD(up.dl,-2))}`:'Deadlines and T−2 targets');set('notify',nN?`${nN} need${nN>1?'':'s'} attention`:'You’re all caught up');
+ set('dash',`Vault ${vaultPct()}% · ${S.saved.length} saved`);set('settings','Theme: '+({light:'Light',dark:'Dark',system:'System'}[curTheme()]));set('support','Message the FUNDD* team');set('logout','Clear this device');
+ const b=$('#nbdg');b.hidden=!nN;b.textContent=nN}
+/* ---------- 3-dot menu ---------- */
+const menu=$('#menu');let menuFor=null;
+function openMenu(btn,id){const o=OB[id];menuFor=id;menu.innerHTML=`<button role="menuitem" data-open="${id}">${I.eye} View scope</button><a role="menuitem" href="${waHref(o)}" target="_blank" rel="noopener">${I.wa.replace('<svg','<svg style="color:#1F9D55"')} Share via WhatsApp</a><button role="menuitem" data-save="${id}">${isSaved(id)?I.bmf:I.bm} ${isSaved(id)?'Remove bookmark':'Bookmark'}</button>`;
+ menu.classList.add('on');const r=btn.getBoundingClientRect(),mw=menu.offsetWidth,mh=menu.offsetHeight;
+ menu.style.left=Math.max(8,Math.min(innerWidth-mw-8,r.right-mw))+'px';menu.style.top=(r.bottom+mh+8>innerHeight?r.top-mh-6:r.bottom+6)+'px';menu.querySelector('button').focus()}
+const closeMenu=()=>{menu.classList.remove('on');menuFor=null};
+
+/* ---------- events ---------- */
+const inPanel=t=>!!t.closest('#panel');
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a');if(!t){if(!e.target.closest('#menu'))closeMenu();return}
+ if(!t.closest('#menu')&&!t.dataset.menu)closeMenu();
+ const d=t.dataset;
+ if(t.id==='pClose')return close();
+ if(t.id==='pBack')return goBack();
+ if(d.menu){e.stopPropagation();return menuFor===d.menu?closeMenu():openMenu(t,d.menu)}
+ if(d.open){closeMenu();const p=inPanel(t);if(!p)stack=[],cur=null;if(cur)cur.tab=cur.tab;open('opp',d.open);cur.tab='scope';return paint()}
+ if(d.funder){const ff=FB[d.funder];if(ff&&ff.cls==='gov'&&!ff.sample){if(panel.classList.contains('on'))close();return openMinistry(d.funder)}if(!inPanel(t)){stack=[];cur=null}return open('funder',d.funder)}
+ if(d.dir){return fresh('dir',d.dir)}
+ if(d.save){toggleSave(d.save);closeMenu();if(cur&&panel.classList.contains('on'))paint(true);return}
+ if(d.follow){const on=!S.follow.includes(d.follow);S.follow=on?[...S.follow,d.follow]:S.follow.filter(x=>x!==d.follow);save();render();toast(on?'Following. You’ll see new calls first':'Unfollowed');return paint(true)}
+ if(d.copy)return copy(shareURL(d.copy));
+ if(d.copytext)return copy(d.copytext,'Email copied');
+ if(d.tab){cur.tab=d.tab;return drawOpp(cur.a)}
+ if(d.gen||d.reset){genList(d.gen||d.reset);cur.tab='app';return drawOpp(cur.a,true)}
+ if(d.start){if(!S.lists[d.start])genList(d.start);cur.tab='app';drawOpp(cur.a);setTimeout(()=>{const h=[...$('#pb').querySelectorAll('h5')].find(x=>x.textContent==='Your schedule');h?.scrollIntoView({behavior:'smooth'})},50);return}
+ if(d.done){const [id,i]=d.done.split('|');S.lists[id][+i].done=true;save();render();toast('Done. Nice work');return cur&&paint(true)}
+ if(d.snooze){S.snooze[d.snooze.replace('|',':')]=addD(today,1).getTime();save();render();toast('Snoozed for 24 hours');return cur&&paint(true)}
+ if(d.jump){closeMenu();if(panel.classList.contains('on'))close();return document.getElementById(d.jump)?.scrollIntoView({behavior:'smooth'})}
+ if(d.qs){FL.sec.has(d.qs)?FL.sec.delete(d.qs):FL.sec.add(d.qs);render();return}
+ if(d.sc){const r=document.getElementById(d.sc);return r.scrollBy({left:+d.d*r.clientWidth*.8,behavior:'smooth'})}
+ if(d.fk){const s=FL[d.fk];s.has(d.fv)?s.delete(d.fv):s.add(d.fv);render();return paint(true)}
+ if(d.pk){S.profile=S.profile||{sec:[],inst:[]};const a=S.profile[d.pk];const i=a.indexOf(d.fv);i<0?a.push(d.fv):a.splice(i,1);return paint(true)}
+ if(t.id==='ovStart')return fresh('onboard');
+ if(t.id==='saveProfile'){const p=S.profile||{sec:[],inst:[]};FL.sec=new Set(p.sec);FL.inst=new Set(p.inst);save();render();close();toast('Profile saved. Fit badges are on');return $('#recent').scrollIntoView({behavior:'smooth'})}
+ if(d.dl!=null&&inPanel(t)){FL.dl=+d.dl;render();return paint(true)}
+ if(d.rm){const [k,v]=d.rm.split('|');k==='dl'?FL.dl=0:FL[k].delete(v);return render()}
+ if('clear' in d){FL.sec.clear();FL.cls.clear();FL.inst.clear();FL.dl=0;FL.q='';$('#q').value='';render();if(cur&&cur.v==='filters')paint(true);return toast('Filters cleared')}
+ if(t.id==='showRes'){close();return $('#recent').scrollIntoView({behavior:'smooth'})}
+ if(d.sector){FL.sec.clear();FL.sec.add(d.sector);render();close();toast(d.sector+' selected');return $('#recent').scrollIntoView({behavior:'smooth'})}
+ if(d.go){const [g,arg]=d.go.split(':');
+  if(g==='home'){close();return scrollTo({top:0,behavior:'smooth'})}
+  if(g==='all'){close();return $('#recent').scrollIntoView({behavior:'smooth'})}
+  if(g==='directory')return fresh('dir');
+  if(g==='dir')return open('dir',arg);
+  if(inPanel(t))return open(g);return fresh(g)}
+});
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+ if(d.task){S.lists[d.task][+d.i].done=t.checked;save();if(pct(S.lists[d.task])===100)toast('All tasks done. Ready to submit');drawOpp(d.task,true)}
+ if(d.elig){const k='e-'+d.elig;(S.lists[k]=S.lists[k]||[])[+d.i]=t.checked;save()}
+ if(d.vault){S.vault[d.vault]=t.checked;save();paint(true)}
+});
+document.addEventListener('input',e=>{if(e.target.id==='hrs'){S.hrs=+e.target.value;save();const o=OB[cur.a];if(o){drawOpp(o.id,true);$('#hrs')?.focus()}}});
+back.onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(menu.classList.contains('on'))return closeMenu();if(panel.classList.contains('on'))close()}
+ if(e.key==='Tab'&&panel.classList.contains('on')){const f=[...panel.querySelectorAll('button,a,input')].filter(x=>x.offsetParent&&!x.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+document.addEventListener('keydown',e=>{const r=e.target.closest?.('.rail');if(!r)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*260,behavior:'smooth'})}});
+addEventListener('scroll',closeMenu,{passive:true});
+$('#navBtn').onclick=()=>toggleSide(true);
+$('#vaultBtn').onclick=()=>fresh('vault');
+$('#filterBtn').onclick=()=>fresh('filters');
+$('#getStarted').onclick=()=>fresh('onboard');
+$('#home').onclick=e=>{e.preventDefault();scrollTo({top:0,behavior:'smooth'})};
+$('#srch').onsubmit=e=>{e.preventDefault();$('#recent').scrollIntoView({behavior:'smooth'})};
+let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{FL.q=e.target.value.trim();render()},120)});
+$('#fnav').innerHTML=[['all','All calls'],['directory','Directory'],['saved','Saved'],['lists','Checklists'],['sectors','Sectors'],['about','About']].map(([k,t])=>`<button data-go="${k}">${t}</button>`).join('');
+function updVault(){const n=S.saved.length+realLists().length;$('#vaultN').hidden=!n;$('#vaultN').textContent=n}
+
+render();updVault();
+const fromHash=()=>{const h=location.hash.slice(1);if((cur&&cur.a===h)||mpId===h)return;if(OB[h])fresh('opp',h);else if(FB[h])FB[h].cls==='gov'&&!FB[h].sample?openMinistry(h):fresh('funder',h)};
+addEventListener('hashchange',fromHash);
+fetch('directory.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DIR=d;d.forEach(f=>FB[f.id]=f);$('#dirN').textContent=DIR.length;render();fromHash()}).catch(()=>{$('#funderSecs').innerHTML='<p class="wrap note" style="padding:20px 18px">The funder directory could not load. Refresh to try again.</p>';fromHash()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',OPP.map(o=>({Title:o.title,Funder:FB[o.fid].n,Class:CLASSES[FB[o.fid].cls],Sector:o.sector,Instrument:o.inst,Ticket:range(o),Deadline:fmtD(o.dl),Saved:isSaved(o.id)?'Yes':'No',Note:'Sample call'}))));
+}
+</script>
+</body>
+</html>
