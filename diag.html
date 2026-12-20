@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>diag</title><pre id="o">running…</pre><script>
+const A='https://ep-dawn-surf-bhnui577.neonauth.c-10.eu-central-1.aws.neon.tech/neondb/auth';
+const o=document.getElementById('o');const L=[];const log=s=>{L.push(s);o.textContent=L.join('\n')};
+(async()=>{
+ for(const [name,fn] of [
+  ['anon token',()=>fetch(A+'/token/anonymous')],
+  ['get-session (cookies)',()=>fetch(A+'/get-session',{credentials:'include'})],
+  ['sign-up empty body (cookies)',()=>fetch(A+'/sign-up/email',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}'})],
+  ['sign-in empty body (cookies)',()=>fetch(A+'/sign-in/email',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:'{}'})],
+ ]){try{const r=await fn();const t=await r.text();log(name+': HTTP '+r.status+' '+t.slice(0,200)+' | headers: '+[...r.headers.keys()].join(','))}catch(e){log(name+': FAILED '+e)}}
+ log('done');
+})();
+</script>
